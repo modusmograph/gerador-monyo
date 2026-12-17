@@ -1,0 +1,1071 @@
+<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Monyo Icon Studio</title><style>body{background:#19171c;margin:0}#monyoApp{color-scheme:dark;--p:#ED89FF;--line:#363139;--line2:#473f4c;--box:#221f26;--muted:#b5aebd;--pad:clamp(18px,2.25vw,34px);--side:clamp(280px,27vw,400px);--sp:clamp(18px,1.9vw,30px);--gap:clamp(13px,1.39vw,21px);background:#19171c;color:#faf8fc;position:relative;width:100%;font-family:Inter,"Segoe UI Variable","Segoe UI",system-ui,sans-serif;font-size:16px;font-weight:400;line-height:1.35;font-synthesis:none;-webkit-font-smoothing:antialiased;isolation:isolate}
+#monyoApp *{box-sizing:border-box}
+#monyoApp button,#monyoApp input,#monyoApp select,#monyoApp textarea{font:inherit;color:inherit;border:0;background:none;margin:0;padding:0;min-width:0;letter-spacing:normal}
+#monyoApp button{font-size:14px;font-weight:520;line-height:1.1;display:inline-flex;align-items:center;justify-content:center;min-height:36px;gap:8px;border-radius:10px;white-space:nowrap;transition:background-color .15s,border-color .15s,transform .15s,box-shadow .15s;cursor:pointer}
+#monyoApp button:hover{background-color:#ffffff0e}
+#monyoApp button:disabled{opacity:.35}
+#monyoApp button:focus-visible,#monyoApp input:focus-visible,#monyoApp select:focus-visible{outline:2px solid var(--p);outline-offset:2px}
+#monyoApp [hidden]{display:none!important}
+#monyoApp h1,#monyoApp h2,#monyoApp p{padding:0;margin:0;color:inherit;font-family:inherit}
+#monyoApp h1{font-size:18px;font-weight:520;line-height:1.1;letter-spacing:-.035em}
+#monyoApp h2{font-size:17px;font-weight:600;line-height:1.2;letter-spacing:-.025em}
+#monyoApp i{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:18px;height:18px;font-style:normal;line-height:1}
+#monyoApp i svg{width:100%;height:100%}
+#monyoApp .appbar,#monyoApp .identity,#monyoApp nav,#monyoApp .row,#monyoApp .canvas-top,#monyoApp .canvas-tools,#monyoApp .angle-tools,#monyoApp .angle-field,#monyoApp .fileLine,#monyoApp .hex-field{display:flex;align-items:center}
+#monyoApp .row,#monyoApp .appbar,#monyoApp .canvas-top{justify-content:space-between}
+#monyoApp .appbar{height:clamp(65px,5.4vw,82px);padding:0 var(--pad);border-bottom:1px solid var(--line);position:relative;z-index:5;gap:10px}
+#monyoApp .identity{gap:clamp(12px,1.6vw,22px)}
+#monyoApp .identity svg{width:clamp(92px,8.1vw,130px);height:auto}
+#monyoApp .split,#monyoApp .identity span{height:21px;width:1px;background:var(--line2);display:block;flex-shrink:0}
+#monyoApp .identity span{height:24px}
+#monyoApp nav{gap:10px}
+#monyoApp nav>button,#monyoApp nav #export{height:40px;padding:0 15px}
+#monyoApp nav .split{margin-right:9px}
+#monyoApp #history{padding:0 10px;color:#dedbe2}
+#monyoApp .outline{border:1px solid var(--line2);background:#211f25}
+#monyoApp .outline:hover{background:#302d35;border-color:#57525d}
+#monyoApp #export{color:#1b171e;background:#f7f4fa;font-weight:600;gap:10px}
+#monyoApp #export:hover{background:#e8e2ee}
+#monyoApp #export i:last-child{width:14px}
+#monyoApp main{display:grid;grid-template-columns:minmax(0,1fr) var(--side);grid-template-rows:minmax(410px,1fr) clamp(138px,13vw,202px);grid-template-areas:"stage side" "icons side";background:none;color:inherit;margin:0;padding:0;width:100%;max-width:none}
+#monyoApp .canvas{grid-area:stage;position:relative;overflow:hidden;isolation:isolate;background:#110d14 radial-gradient(ellipse at 50% 45%,#35172859,transparent 72%);--dot:#d3b0d11d;container-type:size}
+#monyoApp .canvas:before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle,var(--dot) 1px,transparent 1.15px);background-size:23px 23px;background-position:center}
+#monyoApp .canvas[data-back=light]{background:#f8f5fa;--dot:#2e102c22}
+#monyoApp .canvas[data-back=transparent]{background:repeating-conic-gradient(#eeecf0 0% 25%,#fff 0% 50%) center / 24px 24px;--dot:transparent}
+#monyoApp .artboard{position:absolute;width:min(73cqw,67cqh,600px);aspect-ratio:1;left:50%;top:49.5%;transform:translate(-50%,-50%) translate(var(--x,0px),var(--y,0px)) scale(var(--zoom,1));transform-origin:center;touch-action:none;user-select:none}
+#monyoApp .artboard.can-pan{cursor:grab}
+#monyoApp .artboard.can-pan:active{cursor:grabbing}
+#monyoApp #art,#monyoApp #art svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
+#monyoApp .canvas-top{position:absolute;inset:var(--sp) var(--sp) auto;pointer-events:none}
+#monyoApp .canvas-tools{position:relative;pointer-events:auto;min-height:38px;border:1px solid #ffffff20;background:#201c24f7;color:#e5dfe8;border-radius:11px;box-shadow:0 3px 12px #0001}
+#monyoApp .canvas-tools .split{height:17px;background:#48424c}
+#monyoApp #expand{height:39px;width:39px}
+#monyoApp #expand:hover{background:#302b34}
+#monyoApp #finish[aria-pressed=true]{color:var(--p)}
+#monyoApp #backgrounds{display:flex;align-items:center;padding:0 15px;gap:11px;height:37px}
+#monyoApp #backgrounds button{height:17px;width:17px;min-height:0;position:relative;border-radius:50%;border:1px solid #ffffff40}
+#monyoApp #backgrounds [aria-pressed=true]:after{content:'';position:absolute;inset:-4px;border:1.5px solid #f9eef9;border-radius:50%}
+#monyoApp button[data-back=dark]{background:#110d14}
+#monyoApp button[data-back=light]{background:#fbf8fd}
+#monyoApp button[data-back=transparent]{background:repeating-conic-gradient(#fff 0% 25%,#938c9a 0% 50%) 0 0 / 8px 8px}
+#monyoApp .zoom{position:absolute;bottom:var(--sp);left:50%;transform:translateX(-50%);padding:2px 4px;box-shadow:0 4px 18px #0003;border-radius:13px}
+#monyoApp .zoom button{width:35px;height:34px;min-height:34px;border-radius:8px}
+#monyoApp .zoom .split{margin:0 6px}
+#monyoApp .zoom i{width:17px;height:17px}
+#monyoApp #zoomReset{width:56px;font-variant-numeric:tabular-nums}
+#monyoApp.expanded main{grid-template-areas:"stage";grid-template-columns:1fr;grid-template-rows:clamp(540px,70vw,850px)}
+#monyoApp.expanded .sidebar,#monyoApp.expanded .library{display:none}
+#monyoApp #dropCover{position:absolute;inset:16px;color:var(--p);background:#2d1928ed;display:grid;place-content:center;justify-items:center;gap:16px;border:2px dashed var(--p);border-radius:16px;pointer-events:none;z-index:9}
+#monyoApp .sidebar{grid-area:side;border-left:1px solid var(--line);background:#19171c;min-width:0;padding:0}
+#monyoApp .sidebar section{display:flex;flex-direction:column;gap:var(--gap);padding:var(--sp) var(--pad);margin:0}
+#monyoApp .sidebar section+section{border-top:1px solid var(--line)}
+#monyoApp .sidebar .create h2{font-size:19px;letter-spacing:-.033em}
+#monyoApp .quiet{width:30px;height:30px;min-height:30px;border-radius:8px;color:var(--muted);margin:-3px -5px -3px 0}
+#monyoApp .quiet:hover{color:white}
+#monyoApp .segments{background:#100f13;padding:4px;border-radius:11px;display:flex;gap:3px}
+#monyoApp .segments button{flex:1;min-height:34px;color:#bcb6c2;border-radius:8px;font-weight:500}
+#monyoApp .segments button[aria-pressed=true]{background:#333037;color:white;box-shadow:0 1px 5px #0004,inset 0 0 0 1px #ffffff09}
+#monyoApp .segments i{width:16px;height:16px}
+#monyoApp .anchor{position:relative}
+#monyoApp form{display:grid;gap:12px;margin:0}
+#monyoApp .prompt,#monyoApp .fileLine{height:46px;display:flex;align-items:center;padding:0 5px 0 15px;background:#131216;border:1px solid #423b46;border-radius:11px}
+#monyoApp .prompt:focus-within{border-color:var(--p)}
+#monyoApp .prompt input{min-width:0;flex:1;height:100%;outline:none}
+#monyoApp .prompt button{color:#c0bbc5;min-width:37px}
+#monyoApp .prompt button:hover{color:var(--p)}
+#monyoApp .primary{background:var(--p);color:#24121f;font-weight:620;min-height:44px;width:100%;font-size:15px}
+#monyoApp .primary:hover{background:#f4a3ff}
+#monyoApp .range{display:grid;gap:5px}
+#monyoApp .range .row,#monyoApp .angle-row,#monyoApp .fill label,#monyoApp #uploadTools label,#monyoApp .popover label{color:#e7e1e9;font-size:14px}
+#monyoApp .value,#monyoApp .angle-field,#monyoApp .hex-field,#monyoApp select{background:#211f25;border:1px solid #3c3841;border-radius:8px;font-size:14px;font-variant-numeric:tabular-nums;display:flex;height:29px;align-items:center;justify-content:center}
+#monyoApp .value{width:58px;color:#e4dfe8;padding:0 8px 0 0}
+#monyoApp input[type=number]{appearance:textfield;min-width:0;padding:0;text-align:right;font-variant-numeric:tabular-nums;outline:0}
+#monyoApp .value input{width:31px;margin-right:1px}
+#monyoApp input[type=number]::-webkit-inner-spin-button,#monyoApp input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none}
+#monyoApp .value:focus-within,#monyoApp .angle-field:focus-within,#monyoApp .hex-field:focus-within{border-color:var(--p)}
+#monyoApp input[type=range]{height:16px;width:100%;margin:0;appearance:none;border-radius:0;accent-color:var(--p);--amount:50%;background:linear-gradient(to right,var(--p) var(--amount),#443f49 var(--amount)) no-repeat center / 100% 4px;cursor:pointer}
+#monyoApp input[type=range]::-webkit-slider-thumb{appearance:none;width:15px;height:15px;background:var(--p);border:0;box-shadow:0 1px 5px #0003;border-radius:50%}
+#monyoApp input[type=range]::-moz-range-thumb{width:15px;height:15px;background:var(--p);border:none;border-radius:50%}
+#monyoApp input[type=range]:hover::-webkit-slider-thumb{box-shadow:0 0 0 5px #ED89FF2a}
+#monyoApp input[type=checkbox]{accent-color:var(--p);width:18px;height:18px}
+#monyoApp .segments.small{padding:3px;border-radius:9px}
+#monyoApp .segments.small button{padding:0 12px;font-size:13px;min-height:29px;border-radius:7px}
+#monyoApp #gradSettings{display:grid;gap:var(--gap)}
+#monyoApp #ramp{height:24px;border-radius:7px;box-shadow:inset 0 0 0 1px #fff2}
+#monyoApp .ink-row{color:#e7e1e9;font-size:14px}
+#monyoApp .ink-name{display:inline-flex;gap:7px;align-items:center}
+#monyoApp .ink-name i{color:#ada6b5;height:14px;width:14px}
+#monyoApp .ink-row .hex-field{height:37px;padding:0 10px;gap:10px;font-variant-numeric:tabular-nums;letter-spacing:.015em}
+#monyoApp .ink-row .hex-field input[type=text],#monyoApp #pinkCode{width:78px;text-transform:uppercase;outline:0;text-align:left}
+#monyoApp #pinkCode{user-select:all}
+#monyoApp .locked-ink{background:#211f25;border-color:#37333d;color:#dfdbe3}
+#monyoApp .pink-chip,#monyoApp #secondaryWell{appearance:none;display:block;width:21px;height:21px;min-width:21px;overflow:hidden;border-radius:6px;border:0;padding:0}
+#monyoApp .pink-chip{background:var(--p)}
+#monyoApp #secondaryWell{cursor:pointer}
+#monyoApp #secondaryWell::-webkit-color-swatch-wrapper{padding:0}
+#monyoApp #secondaryWell::-webkit-color-swatch{border:0;border-radius:6px}
+#monyoApp #secondaryWell::-moz-color-swatch{border:0;border-radius:6px}
+#monyoApp .ink-row .hex-field:has(#secondaryWell):hover{border-color:#695d6f}
+#monyoApp .angle-tools{gap:8px}
+#monyoApp .angle-field{height:35px;padding:0 10px}
+#monyoApp .angle-field input{width:35px}
+#monyoApp #dial{width:18px;height:18px;border:1.5px solid #c7c2ce;border-radius:50%;position:relative;cursor:crosshair;touch-action:none}
+#monyoApp #dial b{width:1.5px;height:8px;background:#ece8f0;display:block;position:absolute;left:calc(50% - .75px);top:calc(50% - 8px);transform-origin:50% bottom}
+#monyoApp .angle-tools button{min-height:35px;width:36px;color:#d3cdda;border-radius:8px}
+#monyoApp .angle-tools i{width:16px;height:16px}
+#monyoApp .library{border-top:1px solid var(--line);grid-area:icons;padding:15px var(--pad) 21px;display:flex;flex-direction:column;min-height:0;gap:14px;background:#17151a}
+#monyoApp .library h2{font-size:16px}
+#monyoApp #browse{min-height:26px;gap:8px;font-size:14px;padding:0 6px;margin-right:-6px;color:#cac5cf}
+#monyoApp #browse i{width:16px;height:16px}
+#monyoApp #strip{flex:1;display:grid;grid-template-columns:repeat(var(--tiles,8),minmax(0,1fr));gap:clamp(8px,1vw,18px);min-height:0}
+#monyoApp .tile{background:#232027;border:1px solid #38323e;border-radius:14px;position:relative;overflow:hidden;min-width:0;width:100%;height:100%;container-type:size}
+#monyoApp .tile[aria-pressed=true]{background:#392435;border-color:var(--p);box-shadow:inset 0 0 0 .5px var(--p)}
+#monyoApp .tile:hover{background:#332b38;border-color:#875c85}
+#monyoApp .tile svg{display:block;width:min(60cqw,62cqh);height:min(60cqw,62cqh);transition:transform .2s}
+#monyoApp .tile:hover svg{transform:scale(1.07)}
+#monyoApp #pickFile{width:100%;min-height:114px;border:1px dashed #675a6a;background:#211d25;flex-direction:column;gap:10px}
+#monyoApp #pickFile:hover{border-color:var(--p)}
+#monyoApp #pickFile i{width:24px;height:24px;color:var(--p)}
+#monyoApp #pickFile span{color:var(--muted);font-size:12px}
+#monyoApp .fileLine{gap:12px;height:43px;padding:0 9px 0 13px}
+#monyoApp #changeFile{display:block;text-align:left;flex:1;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#monyoApp #uploadTools{display:grid;gap:14px}
+#monyoApp .error{font-size:14px;color:#ffacd0;line-height:1.4}
+#monyoApp .popover,#monyoApp dialog{background:#242128;border:1px solid #453e4a;box-shadow:0 22px 65px #0006;color:#fbf8fe;border-radius:16px}
+#monyoApp .popover{position:absolute;top:calc(100% + 9px);right:0;z-index:6;width:100%;padding:18px}
+#monyoApp #exportMenu{width:265px}
+#monyoApp #exportMenu>*+*{margin-top:16px}
+#monyoApp .popover p{font-size:14px;color:#c7c2cc;line-height:1.45}
+#monyoApp select{padding:0 10px;height:35px}
+#monyoApp #suggestions{padding:6px;top:calc(100% + 5px);border-radius:12px;max-height:241px;overflow:auto}
+#monyoApp #suggestions button{width:100%;justify-content:start;text-align:left;padding:0 11px;font-weight:450;color:#ddd9e0;overflow:hidden}
+#monyoApp #suggestions button[aria-selected=true]{background:#453547;color:#ffc9f6}
+#monyoApp #suggestions svg{width:21px;height:21px;margin-right:4px;flex-shrink:0}
+#monyoApp dialog{padding:22px;margin:auto;width:min(670px,94%);max-height:85%;overflow:auto;background:#1e1a22}
+#monyoApp dialog::backdrop{background:#09050cb0;backdrop-filter:blur(6px)}
+#monyoApp dialog h2{font-size:19px}
+#monyoApp .modal-top{margin-bottom:20px}
+#monyoApp .modal-top button{margin:0}
+#monyoApp #modalBody p{font-size:16px;line-height:1.55;color:#d4d0da}
+#monyoApp #modalBody p+p{margin-top:12px}
+#monyoApp #modalBody strong{color:#fff;font-weight:600}
+#monyoApp #modalBody textarea{font:14px monospace;resize:vertical;background:#100e12;min-height:140px;width:100%;margin-top:15px}
+#monyoApp #libSearch{display:flex;align-items:center;gap:12px;padding:0 13px;background:#131116;border:1px solid #433b46;border-radius:10px;height:45px;color:#b0a8b8}
+#monyoApp #libSearch input{width:100%;min-width:0;outline:none;color:#fff}
+#monyoApp #libSearch:focus-within{border-color:var(--p)}
+#monyoApp #results{margin-top:14px}
+#monyoApp #allIcons,#monyoApp #historyIcons{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px 12px}
+#monyoApp .library-item{display:flex;flex-direction:column;min-width:0;gap:7px;overflow:hidden}
+#monyoApp .library-item .tile{height:auto;aspect-ratio:1.09;flex-shrink:0}
+#monyoApp .library-item span{font-size:13px;text-overflow:ellipsis;white-space:nowrap;display:block;overflow:hidden;text-align:center;color:#dbd6df}
+#monyoApp #loadMore{width:100%;margin-top:15px}
+#monyoApp #toast{position:absolute;z-index:12;top:75px;left:50%;transform:translate(-50%,6px);pointer-events:none;opacity:0;transition:opacity .18s,transform .18s;box-shadow:0 6px 30px #0004;padding:12px 20px;border-radius:13px;border:1px solid #544755;background:#2a222d;color:#fbf5fd;font-size:14px;text-align:center;max-width:90%}
+#monyoApp #toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media(max-width:940px){#monyoApp{--pad:18px;--side:275px}
+#monyoApp nav{gap:7px}
+#monyoApp nav>button,#monyoApp nav #export{padding-inline:11px}
+#monyoApp .identity{gap:11px}
+#monyoApp .appbar{height:61px}
+#monyoApp .tile{border-radius:10px}
+#monyoApp .artboard{width:min(80cqw,66cqh)}
+}
+@media(max-width:695px){#monyoApp{--pad:17px;--sp:19px;--gap:15px}
+#monyoApp .appbar{height:59px}
+#monyoApp .identity svg{width:79px}
+#monyoApp .identity span{height:18px}
+#monyoApp h1{font-size:15px}
+#monyoApp nav{gap:7px}
+#monyoApp nav .split,#monyoApp nav>button span{display:none}
+#monyoApp nav #history,#monyoApp nav #copy{width:34px;padding:0}
+#monyoApp #export{gap:6px;font-size:14px}
+#monyoApp #export i:first-child{display:none}
+#monyoApp main{grid-template-columns:1fr;grid-template-areas:"stage" "side" "icons";grid-template-rows:clamp(326px,82vw,455px) auto 128px}
+#monyoApp .canvas-top{inset:14px var(--pad) auto}
+#monyoApp .canvas-tools{min-height:34px;border-radius:10px}
+#monyoApp .canvas-tools button,#monyoApp #expand,#monyoApp #backgrounds{min-height:32px;height:32px}
+#monyoApp #expand{width:35px}
+#monyoApp #backgrounds{padding:0 12px}
+#monyoApp #backgrounds button{width:15px;height:15px}
+#monyoApp .artboard{width:min(68cqw,64cqh);top:49.5%}
+#monyoApp .zoom{bottom:13px;padding:1px 4px}
+#monyoApp .zoom button{width:31px}
+#monyoApp .sidebar{border-left:0;border-top:1px solid var(--line)}
+#monyoApp .library{padding:13px var(--pad) 16px;gap:10px}
+#monyoApp .library .tile{width:100%;height:100%}
+#monyoApp #allIcons,#monyoApp #historyIcons{grid-template-columns:repeat(3,minmax(0,1fr))}
+
+}
+@media(max-width:400px){#monyoApp .identity{gap:8px}
+#monyoApp .identity svg{width:66px}
+#monyoApp h1{font-size:14px}
+#monyoApp nav{gap:4px}
+#monyoApp .appbar{gap:6px;padding-inline:12px}
+#monyoApp nav #export{padding-inline:8px}
+#monyoApp #history i,#monyoApp #copy i{width:16px}
+}
+@media(max-width:340px){#monyoApp .identity span,#monyoApp .identity h1{display:none}
+}
+@media(prefers-reduced-motion:reduce){#monyoApp *{transition:none!important;animation:none!important}
+}#monyoApp #exportMenu .extra{width:100%;display:flex;margin-top:10px;color:#f8ecfc}
+#monyoApp #exportMenu #offline{background:none;color:var(--p)}
+#monyoApp #modalBody #manualCopy{max-height:280px;border-radius:8px;padding:12px;color:#f8f6fa}
+#monyoApp #modalBody #manualCopy+button{margin-top:12px}
+#monyoApp i:not(:has(svg)){font:18px "Segoe UI Symbol",system-ui,sans-serif}
+#monyoApp #help i:not(:has(svg)){font:14px system-ui,sans-serif;border:1.6px solid currentColor;border-radius:50%}
+#monyoApp #source i:not(:has(svg)){font:500 15px system-ui,sans-serif}
+#monyoApp main{max-width:none;position:relative}
+#monyoApp #canvas{min-width:0}
+#monyoApp form,#monyoApp .sidebar .range,#monyoApp #uploadTools{grid-template-columns:minmax(0,1fr)}
+#monyoApp #gradSettings{grid-template-columns:minmax(0,1fr)}
+#monyoApp .row label{color:inherit;font-weight:450;margin:0;padding:0}
+#monyoApp svg{display:block}
+#monyoApp .sidebar .error{max-width:100%}
+
+@media(max-width:350px){#monyoApp .angle-tools{gap:5px}
+}
+@media (min-width:696px){#monyoApp main{min-height:calc(100dvh - clamp(65px,5.4vw,82px))}}@media (min-width:696px) and (max-height:785px){#monyoApp{--sp:16px;--gap:13px}#monyoApp main{grid-template-rows:minmax(405px,1fr) 147px}}@media(max-width:695px){#monyoApp .appbar{position:sticky;top:0;background:#19171c}}</style></head><body><div id="monyoApp" lang="en">
+<header class="appbar">
+<div class="identity"><svg viewBox="0 0 819 132" role="img" aria-label="Monyo" fill="#fff"><path d="M0 0Q26 0 44 12C57 3 71 0 88 0S119 3 132 12Q150 0 177 0C220 0 244 24 244 66V127H198V63C198 50 190 42 177 42S155 50 155 63V127H110V63C110 50 102 42 89 42S67 50 67 63V127H21V63Q21 43 0 42Z"/>
+<path id="moO" fill-rule="evenodd" d="M322 0C367 0 391 23 391 66S367 132 322 132 253 109 253 66 277 0 322 0ZM322 42C308 42 299 51 299 66S308 90 322 90 345 81 345 66 336 42 322 42Z"/>
+<path d="M401 127V66C401 23 424 0 468 0S535 23 535 66V127H489V63C489 49 481 42 468 42S447 49 447 63V127ZM541 5H587V35C587 49 594 57 608 57S630 49 630 35V5H675V35C675 69 660 89 631 96V127H585V96C556 89 541 69 541 35Z"/><use href="#moO" x="428"/></svg><span></span><h1>Icon Studio</h1></div>
+<nav aria-label="Icon actions">
+<button id="history" aria-label="History"><i data-icon="History"></i><span>History</span></button><span class="split"></span>
+<button id="copy" class="outline" aria-label="Copy SVG"><i data-icon="Copy"></i><span>Copy SVG</span></button>
+<div class="anchor"><button id="export" aria-controls="exportMenu" aria-expanded="false"><i data-icon="Download"></i>Export<i data-icon="ChevronDown"></i></button>
+<div class="popover" id="exportMenu" hidden>
+<h2>Export icon</h2>
+<div class="segments" id="format"><button data-choice="svg" aria-pressed="true">SVG</button><button data-choice="png" aria-pressed="false">PNG</button></div>
+<label class="row" id="pngSizes" hidden>Image size (px)<select id="pngSize" aria-label="PNG size"><option>24</option><option>32</option><option>48</option><option>64</option><option>128</option><option>256</option><option>512</option><option selected>1024</option><option>2048</option><option>4096</option></select></label>
+<p id="exportInfo">Editable vector with a transparent background.</p>
+<button class="primary" id="download"><i data-icon="Download"></i><span>Download SVG</span></button>
+<button id="showCode" class="outline extra">View SVG code</button><button class="extra" id="offline">Save offline copy</button>
+</div>
+</div></nav></header>
+<main>
+<section class="canvas" id="canvas" aria-label="Icon preview">
+<div class="artboard" id="artboard"><div id="art" role="img" aria-label="Car"></div></div>
+<div class="canvas-top"><div class="canvas-tools">
+<div id="backgrounds" aria-label="Preview background" role="group"><button data-back="dark" aria-label="Dark background" aria-pressed="true"></button><button data-back="light" aria-label="Light background" aria-pressed="false"></button><button data-back="transparent" aria-label="Transparent background" aria-pressed="false"></button></div>
+</div><button id="expand" class="canvas-tools" aria-label="Expand preview" aria-pressed="false"><i data-icon="Maximize"></i></button></div>
+<div class="zoom canvas-tools">
+<button id="zoomOut" aria-label="Zoom out"><i data-icon="Minus"></i></button>
+<button id="zoomReset" aria-label="Reset zoom">100%</button>
+<button id="zoomIn" aria-label="Zoom in"><i data-icon="Plus"></i></button>
+<span class="split"></span><button id="fit" aria-label="Fit to canvas"><i data-icon="Scan"></i></button>
+</div>
+<div id="dropCover" hidden><i data-icon="CloudUpload"></i>Drop an icon to restyle it</div>
+</section>
+<aside class="sidebar" aria-label="Design controls">
+<section class="create">
+<div class="row"><h2>Create icon</h2><button class="quiet" id="help" aria-label="How it works"><i data-icon="CircleHelp"></i></button></div>
+<div class="segments" id="source"><button data-choice="text" aria-pressed="true"><i data-icon="Type"></i>Text</button><button data-choice="upload" aria-pressed="false"><i data-icon="Upload"></i>Upload</button></div>
+<form id="promptForm" autocomplete="off">
+<div class="anchor"><div class="prompt">
+<input name="concept" id="prompt" type="text" aria-label="Icon name" placeholder="Try car, wallet, house…" value="Car" maxlength="90" spellcheck="false" aria-controls="suggestions" aria-autocomplete="list" aria-expanded="false" role="combobox">
+<button type="button" id="random" aria-label="Pick a random icon"><i data-icon="Dices"></i></button></div>
+<div id="suggestions" class="popover" role="listbox" hidden></div></div>
+<div id="promptError" class="error" role="alert" hidden></div><button class="primary" id="generate" type="submit"><i data-icon="Shuffle"></i>Generate</button>
+</form>
+<div id="uploads" hidden>
+<input type="file" accept=".png,.svg,.jpg,.jpeg,.webp" id="file" hidden>
+<button id="pickFile"><i data-icon="CloudUpload"></i><strong>Drop a file or browse</strong><span>SVG, PNG, JPG or WebP · 10 MB</span></button>
+<div id="uploadTools" hidden><div class="fileLine"><i data-icon="FileImage"></i><button id="changeFile"></button><button id="removeFile" class="quiet" aria-label="Remove file"><i data-icon="X"></i></button></div>
+<div class="range" data-for="threshold" data-label="Threshold"></div>
+<div class="range" data-for="detail" data-label="Detail"></div>
+<label class="row">Invert selection<input type="checkbox" id="invert"></label></div>
+<div id="fileError" role="alert" class="error" hidden></div></div>
+</section>
+<section class="shape">
+<div class="row"><h2>Shape</h2><button id="resetShape" class="quiet" aria-label="Reset shape"><i data-icon="RotateCcw"></i></button></div>
+<div class="range" data-for="curve" data-label="O curve"></div>
+<div class="range" data-for="weight" data-label="Weight"></div>
+</section>
+<section class="fill">
+<div class="row"><h2>Fill</h2>
+<div class="segments small" id="fill"><button data-choice="solid" aria-pressed="true">Solid</button><button data-choice="gradient" aria-pressed="false">Gradient</button></div>
+</div>
+<div class="row ink-row">
+  <span class="ink-name">Monyo pink <i data-icon="Lock" aria-hidden="true"></i></span>
+  <div class="hex-field locked-ink" aria-label="Locked Monyo pink"><span class="pink-chip"></span><span id="pinkCode">#ED89FF</span></div>
+</div>
+<div id="gradSettings" hidden>
+  <div class="row ink-row">
+    <label for="secondaryHex">Second color</label>
+    <div class="hex-field"><input type="color" id="secondaryWell" aria-label="Choose second color" title="Choose second color" value="#FF703A"><input type="text" spellcheck="false" autocomplete="off" id="secondaryHex" aria-label="Second color hex" maxlength="7" value="#FF703A"></div>
+  </div>
+  <div id="ramp" aria-hidden="true"></div>
+  <div class="row angle-row"><label for="angle">Angle</label><div class="angle-tools">
+    <div class="angle-field"><div id="dial" aria-hidden="true"><b></b></div><input id="angle" type="number" min="0" max="360" step="1" value="205"><span>°</span></div>
+    <button class="outline" id="reverse" aria-label="Reverse gradient"><i data-icon="ArrowLeftRight"></i></button>
+    <button class="outline" id="finish" aria-label="Curved gradient" aria-pressed="false"><i data-icon="Waves"></i></button>
+  </div></div>
+</div>
+</section>
+</aside>
+<section class="library" aria-label="Icon library">
+<div class="row"><h2>Icon library</h2><button id="browse"><i data-icon="LayoutGrid"></i>View all</button></div><div id="strip"></div>
+</section>
+</main>
+<dialog id="modal"><div class="modal-top row"><h2 id="modalTitle"></h2><button id="close" aria-label="Close" class="quiet"><i data-icon="X"></i></button></div><div id="modalBody"></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div></div><script>
+const exportDocument="\u003c!doctype html>\u003chtml lang=\"en\">\u003chead>\u003cmeta charset=\"UTF-8\">\u003cmeta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\u003ctitle>Monyo Icon Studio\u003c/title>\u003cstyle>body{background:#19171c;margin:0}#monyoApp{color-scheme:dark;--p:#ED89FF;--line:#363139;--line2:#473f4c;--box:#221f26;--muted:#b5aebd;--pad:clamp(18px,2.25vw,34px);--side:clamp(280px,27vw,400px);--sp:clamp(18px,1.9vw,30px);--gap:clamp(13px,1.39vw,21px);background:#19171c;color:#faf8fc;position:relative;width:100%;font-family:Inter,\"Segoe UI Variable\",\"Segoe UI\",system-ui,sans-serif;font-size:16px;font-weight:400;line-height:1.35;font-synthesis:none;-webkit-font-smoothing:antialiased;isolation:isolate}\n#monyoApp *{box-sizing:border-box}\n#monyoApp button,#monyoApp input,#monyoApp select,#monyoApp textarea{font:inherit;color:inherit;border:0;background:none;margin:0;padding:0;min-width:0;letter-spacing:normal}\n#monyoApp button{font-size:14px;font-weight:520;line-height:1.1;display:inline-flex;align-items:center;justify-content:center;min-height:36px;gap:8px;border-radius:10px;white-space:nowrap;transition:background-color .15s,border-color .15s,transform .15s,box-shadow .15s;cursor:pointer}\n#monyoApp button:hover{background-color:#ffffff0e}\n#monyoApp button:disabled{opacity:.35}\n#monyoApp button:focus-visible,#monyoApp input:focus-visible,#monyoApp select:focus-visible{outline:2px solid var(--p);outline-offset:2px}\n#monyoApp [hidden]{display:none!important}\n#monyoApp h1,#monyoApp h2,#monyoApp p{padding:0;margin:0;color:inherit;font-family:inherit}\n#monyoApp h1{font-size:18px;font-weight:520;line-height:1.1;letter-spacing:-.035em}\n#monyoApp h2{font-size:17px;font-weight:600;line-height:1.2;letter-spacing:-.025em}\n#monyoApp i{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:18px;height:18px;font-style:normal;line-height:1}\n#monyoApp i svg{width:100%;height:100%}\n#monyoApp .appbar,#monyoApp .identity,#monyoApp nav,#monyoApp .row,#monyoApp .canvas-top,#monyoApp .canvas-tools,#monyoApp .angle-tools,#monyoApp .angle-field,#monyoApp .fileLine,#monyoApp .hex-field{display:flex;align-items:center}\n#monyoApp .row,#monyoApp .appbar,#monyoApp .canvas-top{justify-content:space-between}\n#monyoApp .appbar{height:clamp(65px,5.4vw,82px);padding:0 var(--pad);border-bottom:1px solid var(--line);position:relative;z-index:5;gap:10px}\n#monyoApp .identity{gap:clamp(12px,1.6vw,22px)}\n#monyoApp .identity svg{width:clamp(92px,8.1vw,130px);height:auto}\n#monyoApp .split,#monyoApp .identity span{height:21px;width:1px;background:var(--line2);display:block;flex-shrink:0}\n#monyoApp .identity span{height:24px}\n#monyoApp nav{gap:10px}\n#monyoApp nav>button,#monyoApp nav #export{height:40px;padding:0 15px}\n#monyoApp nav .split{margin-right:9px}\n#monyoApp #history{padding:0 10px;color:#dedbe2}\n#monyoApp .outline{border:1px solid var(--line2);background:#211f25}\n#monyoApp .outline:hover{background:#302d35;border-color:#57525d}\n#monyoApp #export{color:#1b171e;background:#f7f4fa;font-weight:600;gap:10px}\n#monyoApp #export:hover{background:#e8e2ee}\n#monyoApp #export i:last-child{width:14px}\n#monyoApp main{display:grid;grid-template-columns:minmax(0,1fr) var(--side);grid-template-rows:minmax(410px,1fr) clamp(138px,13vw,202px);grid-template-areas:\"stage side\" \"icons side\";background:none;color:inherit;margin:0;padding:0;width:100%;max-width:none}\n#monyoApp .canvas{grid-area:stage;position:relative;overflow:hidden;isolation:isolate;background:#110d14 radial-gradient(ellipse at 50% 45%,#35172859,transparent 72%);--dot:#d3b0d11d;container-type:size}\n#monyoApp .canvas:before{content:\"\";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle,var(--dot) 1px,transparent 1.15px);background-size:23px 23px;background-position:center}\n#monyoApp .canvas[data-back=light]{background:#f8f5fa;--dot:#2e102c22}\n#monyoApp .canvas[data-back=transparent]{background:repeating-conic-gradient(#eeecf0 0% 25%,#fff 0% 50%) center / 24px 24px;--dot:transparent}\n#monyoApp .artboard{position:absolute;width:min(73cqw,67cqh,600px);aspect-ratio:1;left:50%;top:49.5%;transform:translate(-50%,-50%) translate(var(--x,0px),var(--y,0px)) scale(var(--zoom,1));transform-origin:center;touch-action:none;user-select:none}\n#monyoApp .artboard.can-pan{cursor:grab}\n#monyoApp .artboard.can-pan:active{cursor:grabbing}\n#monyoApp #art,#monyoApp #art svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}\n#monyoApp .canvas-top{position:absolute;inset:var(--sp) var(--sp) auto;pointer-events:none}\n#monyoApp .canvas-tools{position:relative;pointer-events:auto;min-height:38px;border:1px solid #ffffff20;background:#201c24f7;color:#e5dfe8;border-radius:11px;box-shadow:0 3px 12px #0001}\n#monyoApp .canvas-tools .split{height:17px;background:#48424c}\n#monyoApp #expand{height:39px;width:39px}\n#monyoApp #expand:hover{background:#302b34}\n#monyoApp #finish[aria-pressed=true]{color:var(--p)}\n#monyoApp #backgrounds{display:flex;align-items:center;padding:0 15px;gap:11px;height:37px}\n#monyoApp #backgrounds button{height:17px;width:17px;min-height:0;position:relative;border-radius:50%;border:1px solid #ffffff40}\n#monyoApp #backgrounds [aria-pressed=true]:after{content:'';position:absolute;inset:-4px;border:1.5px solid #f9eef9;border-radius:50%}\n#monyoApp button[data-back=dark]{background:#110d14}\n#monyoApp button[data-back=light]{background:#fbf8fd}\n#monyoApp button[data-back=transparent]{background:repeating-conic-gradient(#fff 0% 25%,#938c9a 0% 50%) 0 0 / 8px 8px}\n#monyoApp .zoom{position:absolute;bottom:var(--sp);left:50%;transform:translateX(-50%);padding:2px 4px;box-shadow:0 4px 18px #0003;border-radius:13px}\n#monyoApp .zoom button{width:35px;height:34px;min-height:34px;border-radius:8px}\n#monyoApp .zoom .split{margin:0 6px}\n#monyoApp .zoom i{width:17px;height:17px}\n#monyoApp #zoomReset{width:56px;font-variant-numeric:tabular-nums}\n#monyoApp.expanded main{grid-template-areas:\"stage\";grid-template-columns:1fr;grid-template-rows:clamp(540px,70vw,850px)}\n#monyoApp.expanded .sidebar,#monyoApp.expanded .library{display:none}\n#monyoApp #dropCover{position:absolute;inset:16px;color:var(--p);background:#2d1928ed;display:grid;place-content:center;justify-items:center;gap:16px;border:2px dashed var(--p);border-radius:16px;pointer-events:none;z-index:9}\n#monyoApp .sidebar{grid-area:side;border-left:1px solid var(--line);background:#19171c;min-width:0;padding:0}\n#monyoApp .sidebar section{display:flex;flex-direction:column;gap:var(--gap);padding:var(--sp) var(--pad);margin:0}\n#monyoApp .sidebar section+section{border-top:1px solid var(--line)}\n#monyoApp .sidebar .create h2{font-size:19px;letter-spacing:-.033em}\n#monyoApp .quiet{width:30px;height:30px;min-height:30px;border-radius:8px;color:var(--muted);margin:-3px -5px -3px 0}\n#monyoApp .quiet:hover{color:white}\n#monyoApp .segments{background:#100f13;padding:4px;border-radius:11px;display:flex;gap:3px}\n#monyoApp .segments button{flex:1;min-height:34px;color:#bcb6c2;border-radius:8px;font-weight:500}\n#monyoApp .segments button[aria-pressed=true]{background:#333037;color:white;box-shadow:0 1px 5px #0004,inset 0 0 0 1px #ffffff09}\n#monyoApp .segments i{width:16px;height:16px}\n#monyoApp .anchor{position:relative}\n#monyoApp form{display:grid;gap:12px;margin:0}\n#monyoApp .prompt,#monyoApp .fileLine{height:46px;display:flex;align-items:center;padding:0 5px 0 15px;background:#131216;border:1px solid #423b46;border-radius:11px}\n#monyoApp .prompt:focus-within{border-color:var(--p)}\n#monyoApp .prompt input{min-width:0;flex:1;height:100%;outline:none}\n#monyoApp .prompt button{color:#c0bbc5;min-width:37px}\n#monyoApp .prompt button:hover{color:var(--p)}\n#monyoApp .primary{background:var(--p);color:#24121f;font-weight:620;min-height:44px;width:100%;font-size:15px}\n#monyoApp .primary:hover{background:#f4a3ff}\n#monyoApp .range{display:grid;gap:5px}\n#monyoApp .range .row,#monyoApp .angle-row,#monyoApp .fill label,#monyoApp #uploadTools label,#monyoApp .popover label{color:#e7e1e9;font-size:14px}\n#monyoApp .value,#monyoApp .angle-field,#monyoApp .hex-field,#monyoApp select{background:#211f25;border:1px solid #3c3841;border-radius:8px;font-size:14px;font-variant-numeric:tabular-nums;display:flex;height:29px;align-items:center;justify-content:center}\n#monyoApp .value{width:58px;color:#e4dfe8;padding:0 8px 0 0}\n#monyoApp input[type=number]{appearance:textfield;min-width:0;padding:0;text-align:right;font-variant-numeric:tabular-nums;outline:0}\n#monyoApp .value input{width:31px;margin-right:1px}\n#monyoApp input[type=number]::-webkit-inner-spin-button,#monyoApp input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none}\n#monyoApp .value:focus-within,#monyoApp .angle-field:focus-within,#monyoApp .hex-field:focus-within{border-color:var(--p)}\n#monyoApp input[type=range]{height:16px;width:100%;margin:0;appearance:none;border-radius:0;accent-color:var(--p);--amount:50%;background:linear-gradient(to right,var(--p) var(--amount),#443f49 var(--amount)) no-repeat center / 100% 4px;cursor:pointer}\n#monyoApp input[type=range]::-webkit-slider-thumb{appearance:none;width:15px;height:15px;background:var(--p);border:0;box-shadow:0 1px 5px #0003;border-radius:50%}\n#monyoApp input[type=range]::-moz-range-thumb{width:15px;height:15px;background:var(--p);border:none;border-radius:50%}\n#monyoApp input[type=range]:hover::-webkit-slider-thumb{box-shadow:0 0 0 5px #ED89FF2a}\n#monyoApp input[type=checkbox]{accent-color:var(--p);width:18px;height:18px}\n#monyoApp .segments.small{padding:3px;border-radius:9px}\n#monyoApp .segments.small button{padding:0 12px;font-size:13px;min-height:29px;border-radius:7px}\n#monyoApp #gradSettings{display:grid;gap:var(--gap)}\n#monyoApp #ramp{height:24px;border-radius:7px;box-shadow:inset 0 0 0 1px #fff2}\n#monyoApp .ink-row{color:#e7e1e9;font-size:14px}\n#monyoApp .ink-name{display:inline-flex;gap:7px;align-items:center}\n#monyoApp .ink-name i{color:#ada6b5;height:14px;width:14px}\n#monyoApp .ink-row .hex-field{height:37px;padding:0 10px;gap:10px;font-variant-numeric:tabular-nums;letter-spacing:.015em}\n#monyoApp .ink-row .hex-field input[type=text],#monyoApp #pinkCode{width:78px;text-transform:uppercase;outline:0;text-align:left}\n#monyoApp #pinkCode{user-select:all}\n#monyoApp .locked-ink{background:#211f25;border-color:#37333d;color:#dfdbe3}\n#monyoApp .pink-chip,#monyoApp #secondaryWell{appearance:none;display:block;width:21px;height:21px;min-width:21px;overflow:hidden;border-radius:6px;border:0;padding:0}\n#monyoApp .pink-chip{background:var(--p)}\n#monyoApp #secondaryWell{cursor:pointer}\n#monyoApp #secondaryWell::-webkit-color-swatch-wrapper{padding:0}\n#monyoApp #secondaryWell::-webkit-color-swatch{border:0;border-radius:6px}\n#monyoApp #secondaryWell::-moz-color-swatch{border:0;border-radius:6px}\n#monyoApp .ink-row .hex-field:has(#secondaryWell):hover{border-color:#695d6f}\n#monyoApp .angle-tools{gap:8px}\n#monyoApp .angle-field{height:35px;padding:0 10px}\n#monyoApp .angle-field input{width:35px}\n#monyoApp #dial{width:18px;height:18px;border:1.5px solid #c7c2ce;border-radius:50%;position:relative;cursor:crosshair;touch-action:none}\n#monyoApp #dial b{width:1.5px;height:8px;background:#ece8f0;display:block;position:absolute;left:calc(50% - .75px);top:calc(50% - 8px);transform-origin:50% bottom}\n#monyoApp .angle-tools button{min-height:35px;width:36px;color:#d3cdda;border-radius:8px}\n#monyoApp .angle-tools i{width:16px;height:16px}\n#monyoApp .library{border-top:1px solid var(--line);grid-area:icons;padding:15px var(--pad) 21px;display:flex;flex-direction:column;min-height:0;gap:14px;background:#17151a}\n#monyoApp .library h2{font-size:16px}\n#monyoApp #browse{min-height:26px;gap:8px;font-size:14px;padding:0 6px;margin-right:-6px;color:#cac5cf}\n#monyoApp #browse i{width:16px;height:16px}\n#monyoApp #strip{flex:1;display:grid;grid-template-columns:repeat(var(--tiles,8),minmax(0,1fr));gap:clamp(8px,1vw,18px);min-height:0}\n#monyoApp .tile{background:#232027;border:1px solid #38323e;border-radius:14px;position:relative;overflow:hidden;min-width:0;width:100%;height:100%;container-type:size}\n#monyoApp .tile[aria-pressed=true]{background:#392435;border-color:var(--p);box-shadow:inset 0 0 0 .5px var(--p)}\n#monyoApp .tile:hover{background:#332b38;border-color:#875c85}\n#monyoApp .tile svg{display:block;width:min(60cqw,62cqh);height:min(60cqw,62cqh);transition:transform .2s}\n#monyoApp .tile:hover svg{transform:scale(1.07)}\n#monyoApp #pickFile{width:100%;min-height:114px;border:1px dashed #675a6a;background:#211d25;flex-direction:column;gap:10px}\n#monyoApp #pickFile:hover{border-color:var(--p)}\n#monyoApp #pickFile i{width:24px;height:24px;color:var(--p)}\n#monyoApp #pickFile span{color:var(--muted);font-size:12px}\n#monyoApp .fileLine{gap:12px;height:43px;padding:0 9px 0 13px}\n#monyoApp #changeFile{display:block;text-align:left;flex:1;overflow:hidden;text-overflow:ellipsis;min-width:0}\n#monyoApp #uploadTools{display:grid;gap:14px}\n#monyoApp .error{font-size:14px;color:#ffacd0;line-height:1.4}\n#monyoApp .popover,#monyoApp dialog{background:#242128;border:1px solid #453e4a;box-shadow:0 22px 65px #0006;color:#fbf8fe;border-radius:16px}\n#monyoApp .popover{position:absolute;top:calc(100% + 9px);right:0;z-index:6;width:100%;padding:18px}\n#monyoApp #exportMenu{width:265px}\n#monyoApp #exportMenu>*+*{margin-top:16px}\n#monyoApp .popover p{font-size:14px;color:#c7c2cc;line-height:1.45}\n#monyoApp select{padding:0 10px;height:35px}\n#monyoApp #suggestions{padding:6px;top:calc(100% + 5px);border-radius:12px;max-height:241px;overflow:auto}\n#monyoApp #suggestions button{width:100%;justify-content:start;text-align:left;padding:0 11px;font-weight:450;color:#ddd9e0;overflow:hidden}\n#monyoApp #suggestions button[aria-selected=true]{background:#453547;color:#ffc9f6}\n#monyoApp #suggestions svg{width:21px;height:21px;margin-right:4px;flex-shrink:0}\n#monyoApp dialog{padding:22px;margin:auto;width:min(670px,94%);max-height:85%;overflow:auto;background:#1e1a22}\n#monyoApp dialog::backdrop{background:#09050cb0;backdrop-filter:blur(6px)}\n#monyoApp dialog h2{font-size:19px}\n#monyoApp .modal-top{margin-bottom:20px}\n#monyoApp .modal-top button{margin:0}\n#monyoApp #modalBody p{font-size:16px;line-height:1.55;color:#d4d0da}\n#monyoApp #modalBody p+p{margin-top:12px}\n#monyoApp #modalBody strong{color:#fff;font-weight:600}\n#monyoApp #modalBody textarea{font:14px monospace;resize:vertical;background:#100e12;min-height:140px;width:100%;margin-top:15px}\n#monyoApp #libSearch{display:flex;align-items:center;gap:12px;padding:0 13px;background:#131116;border:1px solid #433b46;border-radius:10px;height:45px;color:#b0a8b8}\n#monyoApp #libSearch input{width:100%;min-width:0;outline:none;color:#fff}\n#monyoApp #libSearch:focus-within{border-color:var(--p)}\n#monyoApp #results{margin-top:14px}\n#monyoApp #allIcons,#monyoApp #historyIcons{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px 12px}\n#monyoApp .library-item{display:flex;flex-direction:column;min-width:0;gap:7px;overflow:hidden}\n#monyoApp .library-item .tile{height:auto;aspect-ratio:1.09;flex-shrink:0}\n#monyoApp .library-item span{font-size:13px;text-overflow:ellipsis;white-space:nowrap;display:block;overflow:hidden;text-align:center;color:#dbd6df}\n#monyoApp #loadMore{width:100%;margin-top:15px}\n#monyoApp #toast{position:absolute;z-index:12;top:75px;left:50%;transform:translate(-50%,6px);pointer-events:none;opacity:0;transition:opacity .18s,transform .18s;box-shadow:0 6px 30px #0004;padding:12px 20px;border-radius:13px;border:1px solid #544755;background:#2a222d;color:#fbf5fd;font-size:14px;text-align:center;max-width:90%}\n#monyoApp #toast.show{opacity:1;transform:translate(-50%,0)}\n\n@media(max-width:940px){#monyoApp{--pad:18px;--side:275px}\n#monyoApp nav{gap:7px}\n#monyoApp nav>button,#monyoApp nav #export{padding-inline:11px}\n#monyoApp .identity{gap:11px}\n#monyoApp .appbar{height:61px}\n#monyoApp .tile{border-radius:10px}\n#monyoApp .artboard{width:min(80cqw,66cqh)}\n}\n@media(max-width:695px){#monyoApp{--pad:17px;--sp:19px;--gap:15px}\n#monyoApp .appbar{height:59px}\n#monyoApp .identity svg{width:79px}\n#monyoApp .identity span{height:18px}\n#monyoApp h1{font-size:15px}\n#monyoApp nav{gap:7px}\n#monyoApp nav .split,#monyoApp nav>button span{display:none}\n#monyoApp nav #history,#monyoApp nav #copy{width:34px;padding:0}\n#monyoApp #export{gap:6px;font-size:14px}\n#monyoApp #export i:first-child{display:none}\n#monyoApp main{grid-template-columns:1fr;grid-template-areas:\"stage\" \"side\" \"icons\";grid-template-rows:clamp(326px,82vw,455px) auto 128px}\n#monyoApp .canvas-top{inset:14px var(--pad) auto}\n#monyoApp .canvas-tools{min-height:34px;border-radius:10px}\n#monyoApp .canvas-tools button,#monyoApp #expand,#monyoApp #backgrounds{min-height:32px;height:32px}\n#monyoApp #expand{width:35px}\n#monyoApp #backgrounds{padding:0 12px}\n#monyoApp #backgrounds button{width:15px;height:15px}\n#monyoApp .artboard{width:min(68cqw,64cqh);top:49.5%}\n#monyoApp .zoom{bottom:13px;padding:1px 4px}\n#monyoApp .zoom button{width:31px}\n#monyoApp .sidebar{border-left:0;border-top:1px solid var(--line)}\n#monyoApp .library{padding:13px var(--pad) 16px;gap:10px}\n#monyoApp .library .tile{width:100%;height:100%}\n#monyoApp #allIcons,#monyoApp #historyIcons{grid-template-columns:repeat(3,minmax(0,1fr))}\n\n}\n@media(max-width:400px){#monyoApp .identity{gap:8px}\n#monyoApp .identity svg{width:66px}\n#monyoApp h1{font-size:14px}\n#monyoApp nav{gap:4px}\n#monyoApp .appbar{gap:6px;padding-inline:12px}\n#monyoApp nav #export{padding-inline:8px}\n#monyoApp #history i,#monyoApp #copy i{width:16px}\n}\n@media(max-width:340px){#monyoApp .identity span,#monyoApp .identity h1{display:none}\n}\n@media(prefers-reduced-motion:reduce){#monyoApp *{transition:none!important;animation:none!important}\n}#monyoApp #exportMenu .extra{width:100%;display:flex;margin-top:10px;color:#f8ecfc}\n#monyoApp #exportMenu #offline{background:none;color:var(--p)}\n#monyoApp #modalBody #manualCopy{max-height:280px;border-radius:8px;padding:12px;color:#f8f6fa}\n#monyoApp #modalBody #manualCopy+button{margin-top:12px}\n#monyoApp i:not(:has(svg)){font:18px \"Segoe UI Symbol\",system-ui,sans-serif}\n#monyoApp #help i:not(:has(svg)){font:14px system-ui,sans-serif;border:1.6px solid currentColor;border-radius:50%}\n#monyoApp #source i:not(:has(svg)){font:500 15px system-ui,sans-serif}\n#monyoApp main{max-width:none;position:relative}\n#monyoApp #canvas{min-width:0}\n#monyoApp form,#monyoApp .sidebar .range,#monyoApp #uploadTools{grid-template-columns:minmax(0,1fr)}\n#monyoApp #gradSettings{grid-template-columns:minmax(0,1fr)}\n#monyoApp .row label{color:inherit;font-weight:450;margin:0;padding:0}\n#monyoApp svg{display:block}\n#monyoApp .sidebar .error{max-width:100%}\n\n@media(max-width:350px){#monyoApp .angle-tools{gap:5px}\n}\n@media (min-width:696px){#monyoApp main{min-height:calc(100dvh - clamp(65px,5.4vw,82px))}}@media (min-width:696px) and (max-height:785px){#monyoApp{--sp:16px;--gap:13px}#monyoApp main{grid-template-rows:minmax(405px,1fr) 147px}}@media(max-width:695px){#monyoApp .appbar{position:sticky;top:0;background:#19171c}}\u003c/style>\u003c/head>\u003cbody>\u003cdiv id=\"monyoApp\" lang=\"en\">\n\u003cheader class=\"appbar\">\n\u003cdiv class=\"identity\">\u003csvg viewBox=\"0 0 819 132\" role=\"img\" aria-label=\"Monyo\" fill=\"#fff\">\u003cpath d=\"M0 0Q26 0 44 12C57 3 71 0 88 0S119 3 132 12Q150 0 177 0C220 0 244 24 244 66V127H198V63C198 50 190 42 177 42S155 50 155 63V127H110V63C110 50 102 42 89 42S67 50 67 63V127H21V63Q21 43 0 42Z\"/>\n\u003cpath id=\"moO\" fill-rule=\"evenodd\" d=\"M322 0C367 0 391 23 391 66S367 132 322 132 253 109 253 66 277 0 322 0ZM322 42C308 42 299 51 299 66S308 90 322 90 345 81 345 66 336 42 322 42Z\"/>\n\u003cpath d=\"M401 127V66C401 23 424 0 468 0S535 23 535 66V127H489V63C489 49 481 42 468 42S447 49 447 63V127ZM541 5H587V35C587 49 594 57 608 57S630 49 630 35V5H675V35C675 69 660 89 631 96V127H585V96C556 89 541 69 541 35Z\"/>\u003cuse href=\"#moO\" x=\"428\"/>\u003c/svg>\u003cspan>\u003c/span>\u003ch1>Icon Studio\u003c/h1>\u003c/div>\n\u003cnav aria-label=\"Icon actions\">\n\u003cbutton id=\"history\" aria-label=\"History\">\u003ci data-icon=\"History\">\u003c/i>\u003cspan>History\u003c/span>\u003c/button>\u003cspan class=\"split\">\u003c/span>\n\u003cbutton id=\"copy\" class=\"outline\" aria-label=\"Copy SVG\">\u003ci data-icon=\"Copy\">\u003c/i>\u003cspan>Copy SVG\u003c/span>\u003c/button>\n\u003cdiv class=\"anchor\">\u003cbutton id=\"export\" aria-controls=\"exportMenu\" aria-expanded=\"false\">\u003ci data-icon=\"Download\">\u003c/i>Export\u003ci data-icon=\"ChevronDown\">\u003c/i>\u003c/button>\n\u003cdiv class=\"popover\" id=\"exportMenu\" hidden>\n\u003ch2>Export icon\u003c/h2>\n\u003cdiv class=\"segments\" id=\"format\">\u003cbutton data-choice=\"svg\" aria-pressed=\"true\">SVG\u003c/button>\u003cbutton data-choice=\"png\" aria-pressed=\"false\">PNG\u003c/button>\u003c/div>\n\u003clabel class=\"row\" id=\"pngSizes\" hidden>Image size (px)\u003cselect id=\"pngSize\" aria-label=\"PNG size\">\u003coption>24\u003c/option>\u003coption>32\u003c/option>\u003coption>48\u003c/option>\u003coption>64\u003c/option>\u003coption>128\u003c/option>\u003coption>256\u003c/option>\u003coption>512\u003c/option>\u003coption selected>1024\u003c/option>\u003coption>2048\u003c/option>\u003coption>4096\u003c/option>\u003c/select>\u003c/label>\n\u003cp id=\"exportInfo\">Editable vector with a transparent background.\u003c/p>\n\u003cbutton class=\"primary\" id=\"download\">\u003ci data-icon=\"Download\">\u003c/i>\u003cspan>Download SVG\u003c/span>\u003c/button>\n\u003cbutton id=\"showCode\" class=\"outline extra\">View SVG code\u003c/button>\n\u003c/div>\n\u003c/div>\u003c/nav>\u003c/header>\n\u003cmain>\n\u003csection class=\"canvas\" id=\"canvas\" aria-label=\"Icon preview\">\n\u003cdiv class=\"artboard\" id=\"artboard\">\u003cdiv id=\"art\" role=\"img\" aria-label=\"Car\">\u003c/div>\u003c/div>\n\u003cdiv class=\"canvas-top\">\u003cdiv class=\"canvas-tools\">\n\u003cdiv id=\"backgrounds\" aria-label=\"Preview background\" role=\"group\">\u003cbutton data-back=\"dark\" aria-label=\"Dark background\" aria-pressed=\"true\">\u003c/button>\u003cbutton data-back=\"light\" aria-label=\"Light background\" aria-pressed=\"false\">\u003c/button>\u003cbutton data-back=\"transparent\" aria-label=\"Transparent background\" aria-pressed=\"false\">\u003c/button>\u003c/div>\n\u003c/div>\u003cbutton id=\"expand\" class=\"canvas-tools\" aria-label=\"Expand preview\" aria-pressed=\"false\">\u003ci data-icon=\"Maximize\">\u003c/i>\u003c/button>\u003c/div>\n\u003cdiv class=\"zoom canvas-tools\">\n\u003cbutton id=\"zoomOut\" aria-label=\"Zoom out\">\u003ci data-icon=\"Minus\">\u003c/i>\u003c/button>\n\u003cbutton id=\"zoomReset\" aria-label=\"Reset zoom\">100%\u003c/button>\n\u003cbutton id=\"zoomIn\" aria-label=\"Zoom in\">\u003ci data-icon=\"Plus\">\u003c/i>\u003c/button>\n\u003cspan class=\"split\">\u003c/span>\u003cbutton id=\"fit\" aria-label=\"Fit to canvas\">\u003ci data-icon=\"Scan\">\u003c/i>\u003c/button>\n\u003c/div>\n\u003cdiv id=\"dropCover\" hidden>\u003ci data-icon=\"CloudUpload\">\u003c/i>Drop an icon to restyle it\u003c/div>\n\u003c/section>\n\u003caside class=\"sidebar\" aria-label=\"Design controls\">\n\u003csection class=\"create\">\n\u003cdiv class=\"row\">\u003ch2>Create icon\u003c/h2>\u003cbutton class=\"quiet\" id=\"help\" aria-label=\"How it works\">\u003ci data-icon=\"CircleHelp\">\u003c/i>\u003c/button>\u003c/div>\n\u003cdiv class=\"segments\" id=\"source\">\u003cbutton data-choice=\"text\" aria-pressed=\"true\">\u003ci data-icon=\"Type\">\u003c/i>Text\u003c/button>\u003cbutton data-choice=\"upload\" aria-pressed=\"false\">\u003ci data-icon=\"Upload\">\u003c/i>Upload\u003c/button>\u003c/div>\n\u003cform id=\"promptForm\" autocomplete=\"off\">\n\u003cdiv class=\"anchor\">\u003cdiv class=\"prompt\">\n\u003cinput name=\"concept\" id=\"prompt\" type=\"text\" aria-label=\"Icon name\" placeholder=\"Try car, wallet, house…\" value=\"Car\" maxlength=\"90\" spellcheck=\"false\" aria-controls=\"suggestions\" aria-autocomplete=\"list\" aria-expanded=\"false\" role=\"combobox\">\n\u003cbutton type=\"button\" id=\"random\" aria-label=\"Pick a random icon\">\u003ci data-icon=\"Dices\">\u003c/i>\u003c/button>\u003c/div>\n\u003cdiv id=\"suggestions\" class=\"popover\" role=\"listbox\" hidden>\u003c/div>\u003c/div>\n\u003cdiv id=\"promptError\" class=\"error\" role=\"alert\" hidden>\u003c/div>\u003cbutton class=\"primary\" id=\"generate\" type=\"submit\">\u003ci data-icon=\"Shuffle\">\u003c/i>Generate\u003c/button>\n\u003c/form>\n\u003cdiv id=\"uploads\" hidden>\n\u003cinput type=\"file\" accept=\".png,.svg,.jpg,.jpeg,.webp\" id=\"file\" hidden>\n\u003cbutton id=\"pickFile\">\u003ci data-icon=\"CloudUpload\">\u003c/i>\u003cstrong>Drop a file or browse\u003c/strong>\u003cspan>SVG, PNG, JPG or WebP · 10 MB\u003c/span>\u003c/button>\n\u003cdiv id=\"uploadTools\" hidden>\u003cdiv class=\"fileLine\">\u003ci data-icon=\"FileImage\">\u003c/i>\u003cbutton id=\"changeFile\">\u003c/button>\u003cbutton id=\"removeFile\" class=\"quiet\" aria-label=\"Remove file\">\u003ci data-icon=\"X\">\u003c/i>\u003c/button>\u003c/div>\n\u003cdiv class=\"range\" data-for=\"threshold\" data-label=\"Threshold\">\u003c/div>\n\u003cdiv class=\"range\" data-for=\"detail\" data-label=\"Detail\">\u003c/div>\n\u003clabel class=\"row\">Invert selection\u003cinput type=\"checkbox\" id=\"invert\">\u003c/label>\u003c/div>\n\u003cdiv id=\"fileError\" role=\"alert\" class=\"error\" hidden>\u003c/div>\u003c/div>\n\u003c/section>\n\u003csection class=\"shape\">\n\u003cdiv class=\"row\">\u003ch2>Shape\u003c/h2>\u003cbutton id=\"resetShape\" class=\"quiet\" aria-label=\"Reset shape\">\u003ci data-icon=\"RotateCcw\">\u003c/i>\u003c/button>\u003c/div>\n\u003cdiv class=\"range\" data-for=\"curve\" data-label=\"O curve\">\u003c/div>\n\u003cdiv class=\"range\" data-for=\"weight\" data-label=\"Weight\">\u003c/div>\n\u003c/section>\n\u003csection class=\"fill\">\n\u003cdiv class=\"row\">\u003ch2>Fill\u003c/h2>\n\u003cdiv class=\"segments small\" id=\"fill\">\u003cbutton data-choice=\"solid\" aria-pressed=\"true\">Solid\u003c/button>\u003cbutton data-choice=\"gradient\" aria-pressed=\"false\">Gradient\u003c/button>\u003c/div>\n\u003c/div>\n\u003cdiv class=\"row ink-row\">\n  \u003cspan class=\"ink-name\">Monyo pink \u003ci data-icon=\"Lock\" aria-hidden=\"true\">\u003c/i>\u003c/span>\n  \u003cdiv class=\"hex-field locked-ink\" aria-label=\"Locked Monyo pink\">\u003cspan class=\"pink-chip\">\u003c/span>\u003cspan id=\"pinkCode\">#ED89FF\u003c/span>\u003c/div>\n\u003c/div>\n\u003cdiv id=\"gradSettings\" hidden>\n  \u003cdiv class=\"row ink-row\">\n    \u003clabel for=\"secondaryHex\">Second color\u003c/label>\n    \u003cdiv class=\"hex-field\">\u003cinput type=\"color\" id=\"secondaryWell\" aria-label=\"Choose second color\" title=\"Choose second color\" value=\"#FF703A\">\u003cinput type=\"text\" spellcheck=\"false\" autocomplete=\"off\" id=\"secondaryHex\" aria-label=\"Second color hex\" maxlength=\"7\" value=\"#FF703A\">\u003c/div>\n  \u003c/div>\n  \u003cdiv id=\"ramp\" aria-hidden=\"true\">\u003c/div>\n  \u003cdiv class=\"row angle-row\">\u003clabel for=\"angle\">Angle\u003c/label>\u003cdiv class=\"angle-tools\">\n    \u003cdiv class=\"angle-field\">\u003cdiv id=\"dial\" aria-hidden=\"true\">\u003cb>\u003c/b>\u003c/div>\u003cinput id=\"angle\" type=\"number\" min=\"0\" max=\"360\" step=\"1\" value=\"205\">\u003cspan>°\u003c/span>\u003c/div>\n    \u003cbutton class=\"outline\" id=\"reverse\" aria-label=\"Reverse gradient\">\u003ci data-icon=\"ArrowLeftRight\">\u003c/i>\u003c/button>\n    \u003cbutton class=\"outline\" id=\"finish\" aria-label=\"Curved gradient\" aria-pressed=\"false\">\u003ci data-icon=\"Waves\">\u003c/i>\u003c/button>\n  \u003c/div>\u003c/div>\n\u003c/div>\n\u003c/section>\n\u003c/aside>\n\u003csection class=\"library\" aria-label=\"Icon library\">\n\u003cdiv class=\"row\">\u003ch2>Icon library\u003c/h2>\u003cbutton id=\"browse\">\u003ci data-icon=\"LayoutGrid\">\u003c/i>View all\u003c/button>\u003c/div>\u003cdiv id=\"strip\">\u003c/div>\n\u003c/section>\n\u003c/main>\n\u003cdialog id=\"modal\">\u003cdiv class=\"modal-top row\">\u003ch2 id=\"modalTitle\">\u003c/h2>\u003cbutton id=\"close\" aria-label=\"Close\" class=\"quiet\">\u003ci data-icon=\"X\">\u003c/i>\u003c/button>\u003c/div>\u003cdiv id=\"modalBody\">\u003c/div>\u003c/dialog>\n\u003cdiv id=\"toast\" role=\"status\" aria-live=\"polite\">\u003c/div>\u003c/div>\u003cscript>(function(){'use strict';\nconst fmt=n=>+n.toFixed(2),clamp=(n,a,b)=>Math.min(b,Math.max(a,n)),rng=s=>()=>((s=Math.imul(1664525,s)+1013904223)>>>0)/4294967296;\nfunction pen(curve){\n const k=.552285+.158*curve/100,soft=.13+.0134*curve,ratio=1+.03941*Math.min(1,curve/65);\n const str=p=>p.map(fmt).join(' ');\n function box(x,y,w,h,r,oval=false){\n  let a=oval?w/2:Math.min(w/2,r*soft),b=oval?h/2:Math.min(h/2,r*soft/ratio),u=x+w,v=y+h,i=a*(1-k),j=b*(1-k), f=fmt;\n  return 'M'+str([x+a,y])+'H'+f(u-a)+'C'+str([u-i,y,u,y+j,u,y+b])+'V'+f(v-b)+'C'+str([u,v-j,u-i,v,u-a,v])+'H'+f(x+a)+'C'+str([x+i,v,x,v-j,x,v-b])+'V'+f(y+b)+'C'+str([x,y+j,x+i,y,x+a,y])+'Z'\n }\n function poly(p,r=7){return p.map(([x,y,R=r],i)=>{\n  let n=p.length,A=p[(i+n-1)%n],B=p[(i+1)%n],a=A[0]-x,b=A[1]-y,c=B[0]-x,d=B[1]-y,u=Math.hypot(a,b)||1,v=Math.hypot(c,d)||1;\n  a/=u;b/=u;c/=v;d/=v;\n  let cos=clamp(a*c+b*d,-.9999,.9999),l=Math.min(.49*u,.49*v,R*soft*Math.sqrt((1+cos)/(1-cos))),g=l*(1-clamp(k+.12*cos,.42,.82));\n  return(i?'L':'M')+str([x+a*l,y+b*l])+'C'+str([x+a*g,y+b*g,x+c*g,y+d*g,x+c*l,y+d*l])\n }).join('')+'Z'}\n const O=(x,y,r,h=r/ratio)=>box(x-r,y-h,r*2,h*2,r,true);\n return {k,ratio,soft,O,box,poly}\n}\nconst vocabulary={\nCar:'carro carros vehicle auto sedan suv transport automovel transporte automobile',\nBolt:'raio energia lightning electric electricity utilities light flash thunder energy zap',\nUmbrella:'guarda-chuva seguro rain insurance chuva protection emergency weather',\nWallet:'carteira payment budget pagamentos finance pay bills pagamento',\nHouse:'casa house home rent aluguel moradia imovel housing mortgage real-estate',\nCalendar:'agenda calendario date schedule appointment dates data time-payment event',\nHeart:'coracao love favorite amor like',\n'Shopping Bag':'sacola shopping bag compras grocery groceries retail purchase store shop loja',\nPlane:'flight viagem aviao travel airplane voo ferias vacation trip jet',\n'Credit Card':'card cartao credit cartao-de-credito debit credito',\nGift:'presente present reward box bonus birthday',\nCamera:'foto fotografia photo picture photograph',\nShield:'seguranca protection escudo security guard safety',\nPhone:'telefone celular smartphone mobile iphone device',\nBriefcase:'business work job office trabalho career',\nBank:'banco institution loan emprestimo banking',\nLock:'cadeado padlock privacy password senha secure',\nBell:'notifications notification sino reminder alert lembrete',\nClock:'relogio time tempo hora timer',\nCoffee:'cup cafe mug tea caneca',\nStar:'estrela rating premium stars',\nChat:'message messages mensagem sms conversation conversa bubble support',\nPin:'marker location localizacao address gps local',\nHeadphones:'audio headset fone fones fone-de-ouvido',\nSuitcase:'luggage mala bagagem baggage',\nTicket:'ingresso boarding-pass pass bilhete passagem coupon',\nBook:'livro reading books read school escola estudar',\nBattery:'charge bateria power charging',\nCloud:'nuvem clouds sky',\nMedical:'medicine meds hospital health saude medical-cross doctor pharmacy medico healthcare remedio',\nPlus:'add cross mais adicionar',\nKey:'chave access keys acesso',\nMoney:'dinheiro cash banknote dollar salary bills income paycheck salario deposit',\nReceipt:'recibo bill invoice tax taxes conta boleto debt expenses',\nUser:'person pessoa profile account perfil usuario man woman avatar people',\nPlay:'video start media',\nEmail:'mail envelope letter carta',\nMoon:'lua night noite',\nPaw:'pets cat dog pet animals paw-print cachorro gato vet patinha',\nDiamond:'gem jewel diamante joia',\nFlag:'bandeira finish',\nBus:'onibus shuttle transit',\n'Monyo O':'monyo o logo brand mark',\nSun:'sol light sunny sunshine day dia',\nFlower:'flor flowers flores nature',\nCoin:'moeda coins currency savings save poupanca',\nSmile:'happy feliz emoji face',\nWater:'drop droplet agua gota',\nCheck:'approved done ok yes correct aprovado success',\nFolder:'pasta files documents archive',\nMonitor:'desktop screen computer computador pc',\nLaptop:'notebook macbook',\nTrain:'railway trem metro subway',\nBag:'backpack mochila schoolbag',\nTag:'sale label price desconto',\nCake:'bolo birthday-cake aniversario',\nClockwise:'reload refresh refresh-arrow cycle',\nDocument:'paper file doc page documento arquivo',\nPicture:'landscape image imagem mountains gallery',\n 'Graduation Cap':'graduation education tuition college degree faculdade formatura student university estudos',\n 'Shopping Cart':'carrinho cart carrinho-de-compras basket',\n Fuel:'gasoline fuel-pump petrol gas gas-station posto gasolina combustivel',\n Pill:'pills capsule medication tablets pilula comprimido',\n Building:'apartment predio building office-building apartamento',\n Sofa:'furniture couch chair movel armchair',\n Tree:'arvore pine plant natureza forest floresta',\n Pizza:'slice italian pizza-slice',\n Apple:'maca fruit fruta',\n Truck:'truck van caminhao delivery entrega',\n Burger:'food meal restaurant comida lunch hamburger dinner lanche restaurante',\n Music:'musica song sound audio-note musical-note musical-notes musica',\n Watch:'wristwatch smartwatch',\n Baby:'bebe childcare child infant',\n Globe:'planet earth world mundo planeta terra',\n Tools:'wrench mechanic maintenance repair conserto manutencao ferramenta repairs',\n Gamepad:'game gaming controller jogo jogos videogame',\n Wifi:'wi-fi internet network wireless connection conexao',\n 'Location Map':'mapa map navigation GPS',\n Rocket:'foguete launch',\n Chart:'growth investment crescimento investment grafico stock graph increase analytics'\n};\nconst featured=Object.keys(vocabulary);\nconst tidy=q=>q.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^0-9a-z]+/g,' ').trim();\nconst available=featured.map(name=>({name,custom:true,terms:[tidy(name),...vocabulary[name].split(' ').map(tidy)]})),catalog=new Map(available.map(it=>[it.name,it]));\nfunction resolveName(q){\n const find=w=>available.find(a=>tidy(a.name)===w)||available.find(a=>a.terms.includes(w));\n q=tidy(q);if(!q)return;\n const simple=q.replace(/\\b(a|please|small|simple|icon|icone|of|pink|blue|big|carro de|create|generate|um|uma|de|the|rounded)\\b/g,' ').replace(/ +/g,' ').trim();\n return (find(q)||find(simple)||find(simple.replace(/s$/,''))||simple.split(' ').reverse().filter(w=>w.length>2).map(find).find(Boolean))?.name\n}\nfunction matches(q){let m=resolveName(q),a=available.filter(v=>v.name===m||v.terms.some(w=>w.includes(tidy(q))));return a.sort((a,b)=>Number(b.name===m)-Number(a.name===m))}\nfunction master(name,seed,curve){\n const {O,box:B,poly:P,k,soft}=pen(curve),rand=rng(seed),vary=n=>seed?fmt((rand()*2-1)*n):0;\n const a=vary(6),b=vary(4),c=vary(3),s=seed?1+seed%4:0;\n let d='';\n const cross=(x,y,z)=>P([[-10,-31],[10,-31],[10,-10],[31,-10],[31,10],[10,10],[10,31],[-10,31],[-10,10],[-31,10],[-31,-10],[-10,-10]].map(([u,v])=>[x+u*z,y+v*z]),5*z);\n switch(name){\n case 'Car':{\n let top=18+b,h=58+c,left=30+a,right=160-left,rad=12.5+vary(1.2),w=clamp(17*soft,5,22),g=h+w,corner=fmt(w*(1-k)),L=22+vary(1.5),R=160-L,f=16+vary(1.7),base=120+vary(3),y=base+20,u=f*(1-k);\n const C=(...p)=>'C'+p.map(fmt).join(' '),M=(x,y)=>'M'+fmt(x)+' '+fmt(y),H=x=>'H'+fmt(x),V=y=>'V'+fmt(y),T=(x,y)=>'L'+fmt(x)+' '+fmt(y);\n d=M(left+25,top)+H(right-25)+C(right-10,top,right-8,top+6,right-5,top+18)+T(right,h)+H(149-w)+C(149-corner,h,149,h+corner,149,g)+V(base-17)+C(149,base-9,148,base-4,R,base)+V(y-f)+C(R,y-u,R-u,y,R-f,y)+C(R-2*f+u,y,R-2*f,y-u,R-2*f,y-f)+V(base+2)+H(L+2*f)+V(y-f)+C(L+2*f,y-u,L+2*f-u,y,L+f,y)+C(L+u,y,L,y-u,L,y-f)+V(base)+C(12,base-4,11,base-9,11,base-17)+V(g)+C(11,h+corner,11+corner,h,11+w,h)+H(left)+T(left+5,top+18)+C(left+8,top+6,left+10,top,left+25,top)+'Z';\n let t=left+14,p=6+vary(2),hh=s===3?8:rad/1.055;\n d+=P([[t+p,top+8],[160-t-p,top+8],[160-t,h-4],[t,h-4]],8+vary(2))+O(34,h+18,rad,hh)+O(126,h+18,rad,hh);\n if(s===1||s===4)d+=B(59+a,100+b,42-2*a,8,5);\n if(s===2)d+=B(71,h+14,18,8,4);\n if(s===3)d+=B(62,96,36,13,4);break\n }\n case 'Bolt':d=P([[92+a,1,6],[85+b,62+c],[136+a,62+c,7],[61+a,159,7],[75+b,93+c],[23+a,93+c,7]],6);break;\n case 'Umbrella':{let low=92+c,x=18-a,z=160-x;d='M'+x+' '+low+'C'+[x,low-63*k,80-62*k,29,80,29,80+62*k,29,z,low-63*k,z,low].map(fmt).join(' ')+'H87V126C87 154 44 154 44 126C44 117 57 117 57 126C57 137 74 137 74 126V'+low+'Z'+O(80,17,8+b/3);break}\n case 'Wallet':{let e=84+a,y=76+b;d=P([[20,48,13],[38,48],[38,26],[110+a,26],[110+a,48],[140,48,13],[140,y],[e,y,13],[e,y+29,13],[140,y+29],[140,134,13],[20,134,13]],6)+O(e+16,y+14.5,7+c/2);if(s%2)d+=B(38,58,44+a,7,4);break}\n case 'House':d=P([[80+a,19+b,5],[150,70,5],[135,72,4],[135,139,5],[100+b,139,2],[100+b,100+c,18],[62+b,100+c,18],[62+b,139,2],[25,139,5],[25,72,4],[10,70,5]],6);if(s%2)d+=O(80+a,66,10);break;\n case 'Calendar':{let l=44+a;d=P([[21,33,11],[l-9,33,1],[l-9,18,10],[l+9,18,10],[l+9,33,1],[151-l,33,1],[151-l,18,10],[169-l,18,10],[169-l,33,1],[139,33,12],[139,142,12],[21,142,12]],11)+B(32,68,96,61,6);for(let i=0;i\u003c(s?2+s:5);i++)d+=O(52+i%3*28,86+Math.floor(i/3)*26,9+c/3);break}\n case 'Heart':d='M80 '+(41+b)+'C'+[57,9+a,12,20+a,12,61+b,12,89+c,32,109,72,137].join(' ')+'Q80 143 88 137C'+[128,109,148,89+c,148,61+b,148,20+a,103,9+a,80,41+b].join(' ')+'Z';if(s===2)d+=cross(80,80,.65);break;\n case 'Shopping Bag':d=P([[27-a,50],[133+a,50],[141+a,141],[19-a,141]],13)+'M47 50C47 '+(3+b)+' 113 '+(3+b)+' 113 50H99C99 '+(21+b)+' 61 '+(21+b)+' 61 50Z';if(s%2)d+=O(53,69,6)+O(107,69,6);else d+='M51 72C51 '+(113+b)+' 109 '+(113+b)+' 109 72Q109 62 98 68C98 '+(98+b)+' 62 '+(98+b)+' 62 68Q51 62 51 72Z';break;\n case 'Plane':d=P([[17,60+a],[29,48+a],[83,51],[119,16+b],[140,13+b],[147,22+b],[142,40+b],[108,77],[111,131-a],[99,143-a],[79,99],[50,123],[49,140],[38,148],[29,130],[11,121],[19,110],[37,109],[61,80]],6);break;\n case 'Credit Card':d=B(10,30+b,140,100-2*b,18)+B(21,52+b,118,13,4)+B(28,97,33+a,12,6)+(s===1?'':O(123,103,9));break;\n case 'Gift':d=B(16,55+b,57,29,7)+B(87,55+b,57,29,7)+B(23,90,50,51,7)+B(87,90,50,51,7)+'M81 51C11 60 35 '+(-8+a)+' 67 21Q75 27 80 39Q85 27 93 21C125 '+(-8+a)+' 149 60 81 51Z'+O(59,35,9,7)+O(101,35,9,7);break;\n case 'Camera':d=P([[13,43],[47-a,43],[57-a,25],[103+a,25],[113+a,43],[147,43],[147,135],[13,135]],14)+O(80,88,29+b)+O(80,88,17+b)+O(124,62,6);break;\n case 'Shield':d='M80 11L'+(138+a)+' 33V67Q'+(138+a)+' 124 80 149Q'+(22-a)+' 124 '+(22-a)+' 67V33Z'+(s===1?cross(80,78,.86):P([[47,74],[59,64],[74,80],[104,52],[115,64],[74,104]],6));break;\n case 'Phone':d=B(37-a,10,86+2*a,140,21)+B(47-a,23+b,66+2*a,91,10)+O(80,132,8);break;\n case 'Briefcase':d=B(12,47,136,88+b,14)+B(43-a,21,74+2*a,26,10)+B(57-a,32,46+2*a,14,4)+P([[22,77],[69,83],[69,78],[91,78],[91,83],[138,77],[138,87],[91,94],[91,103],[69,103],[69,94],[22,87]],4);break;\n case 'Bank':d=P([[80,14+b],[152,55],[8,55]],7)+O(80,37+b,7)+B(16,123,128,18,8);for(let i=0;i\u003c4;i++)d+=B(26+30*i,62,18,54,6+c);break;\n case 'Lock':d=B(25-a,61,110+2*a,81,16)+'M42 61C42 '+(-2+b)+' 118 '+(-2+b)+' 118 61H102C102 '+(19+b)+' 58 '+(19+b)+' 58 61Z'+'M73 103C54 82 106 75 87 103L89 118H71Z';break;\n case 'Bell':d='M70 29C70 10 90 10 90 29Q'+(124+a)+' 34 '+(124+a)+' 78Q124 96 139 109Q146 121 132 121H28Q14 121 21 109Q36 96 '+(36-a)+' 78Q'+(36-a)+' 34 70 29ZM62 128C62 151 98 151 98 128Z';break;\n case 'Clock':d=O(80,80,67)+P([[73,34],[87,34],[87,76],[116+a,91+b],[109+a,104+b],[73,85]],7);break;\n case 'Coffee':d=P([[23,50],[116,50],[116,109,27],[95,128,24],[44,128,24],[23,108,27]],9)+'M116 60H123C163 60 158 112 116 108V96C141 96 141 72 116 72Z'+B(44+a,19,10,24,5)+B(66+a,12,10,31,5)+B(88+a,19,10,24,5);break;\n case 'Star':d=P(Array.from({length:10},(_,i)=>[80+Math.sin(i*Math.PI/5)*(i%2?36+a:76),85-Math.cos(i*Math.PI/5)*(i%2?36+a:76)]),7+b/2);break;\n case 'Chat':d=P([[13,23],[147,23],[147,122],[80,122,5],[36,148,6],[36,122,3],[13,122]],25)+O(51,73,8+c/2)+O(80,73,8+c/2)+O(109,73,8+c/2);break;\n case 'Pin':d='M80 150Q23 97 23 65C23 -6 137 -6 137 65Q137 97 80 150Z'+O(80,65,22+a);break;\n case 'Headphones':d='M18 83C18 '+(-5+a)+' 142 '+(-5+a)+' 142 83V117Q142 135 124 135H110Q101 135 101 124V86Q101 77 111 77H127C127 '+(21+a)+' 33 '+(21+a)+' 33 77H49Q59 77 59 86V124Q59 135 50 135H36Q18 135 18 117Z';break;\n case 'Suitcase':d=B(21,41,118,95,16)+B(48-a,19,64+2*a,22,8)+B(59-a,27,42+2*a,14,4)+B(46,58,12,60,6)+B(102,58,12,60,6)+B(36,136,16,9,4)+B(108,136,16,9,4);break;\n case 'Ticket':d='M22 36H138Q149 36 149 47V64C127 64 127 96 149 96V113Q149 124 138 124H22Q11 124 11 113V96C33 96 33 64 11 64V47Q11 36 22 36Z'+[54,80,106].map(y=>O(96+a,y,6)).join('');break;\n case 'Book':d='M74 39Q53 '+(18+a)+' 15 29V128Q48 116 74 136Z M86 39Q107 '+(18+a)+' 145 29V128Q112 116 86 136Z';break;\n case 'Battery':d=B(10,42,130,76,14)+B(140,63,10,34,4)+B(21,53,108,54,7)+B(28,60,60+a*4,40,5);break;\n case 'Cloud':d='M45 128C7 128 -3 76 31 66C38 '+(14+a)+' 115 '+(14+a)+' 120 59C165 59 166 128 119 128Z';break;\n case 'Medical':d=O(80,80,67)+cross(80,80,1.32+b/25);break;case 'Plus':d=cross(80,80,2.1+b/25);break;\n case 'Key':d='M95 16C147 -2 170 74 121 94Q109 98 90 93L37 146H15V121L66 70Q56 29 95 16Z'+O(113,47,15+c);break;\n case 'Money':d=B(10,36,140,88,13)+O(80,80,25+b)+O(80,80,13+b)+O(34,80,7)+O(126,80,7);break;\n case 'Receipt':d=P([[31,13],[129,13],[129,148],[113,136],[97,148],[80,136],[63,148],[47,136],[31,148]],5)+B(47,41,66,10,5)+B(47,65,66,10,5)+B(47,90,35+a,10,5);break;\n case 'User':d=O(80,46,35+b)+'M20 133Q20 87 80 87Q140 87 140 133Q140 143 130 143H30Q20 143 20 133Z';break;\n case 'Play':d=P([[31-a,11],[148,80],[31-a,149]],15+b);break;\n case 'Email':d=B(12,31,136,98,15)+P([[24,46],[35,42],[80,74+a],[125,42],[136,46],[80,94+a]],5);break;\n case 'Moon':d='M95 16C13 1 -15 120 67 143Q126 156 148 97C'+(84+a)+' 123 40 44 95 16Z';break;\n case 'Paw':d='M41 104Q80 '+(37+a)+' 119 104C145 147 107 142 80 135C53 142 15 147 41 104Z'+O(28,73,15,18)+O(132,73,15,18)+O(58,40,17,20)+O(102,40,17,20);break;\n case 'Diamond':d=P([[9,60],[41,23],[119,23],[151,60],[80,142]],7)+P([[53+a,65],[107-a,65],[80,114]],4);break;\n case 'Flag':d=B(26,15,13,131,7)+'M39 29C72 '+(1+a)+' 105 43 140 20V93C107 119 70 73 39 101Z';break;\n case 'Train':d=B(30,12,100,112,22)+B(41,30,78,46+c,8)+O(55,100,9)+O(105,100,9)+P([[42,126],[62,126],[49,147],[29,147]],4)+P([[98,126],[118,126],[131,147],[111,147]],4);break;\n case 'Bus':d=B(26,13,108,122,20)+B(37,40,86,49,9)+O(49,111,10)+O(111,111,10)+B(55+a,22,50-2*a,9,4)+B(34,135,22,12,6)+B(104,135,22,12,6);break;\n case 'Monyo O':d=O(80,80,69)+O(80,80,24+a,25+b);break;\n case 'Sun':case 'Flower':{const sun=name==='Sun';d=O(80,80,32+a/2);for(let i=0;i\u003c8;i++)d+=O(80+Math.cos(i*Math.PI/4)*55,80+Math.sin(i*Math.PI/4)*55,sun?10:19);break}\n case 'Coin':d=O(80,80,68)+O(80,80,54+b)+O(80,80,45+b)+B(72,49+a,16,62-a*2,8);break;\n case 'Smile':d=O(80,80,66)+O(57-a,61,9)+O(103+a,61,9)+'M43 94C43 135 117 135 117 94Q117 88 108 90C108 119 52 119 52 90Q43 88 43 94Z';break;\n case 'Water':d='M80 9C65 31 27 64 27 93C27 164 133 164 133 93C133 64 95 31 80 9Z'+O(55,102,8+b/2);break;\n case 'Check':d=P([[12,83],[32,63],[65,96+a],[126,30],[148,51],[65,135+a]],8+b);break;\n case 'Folder':d=P([[12,28],[62+a,28],[82+a,46],[148,46],[148,132],[12,132]],13);break;\n case 'Monitor':case 'Laptop':d=B(12,24,136,94,14)+B(23,35,114,72,7)+(name==='Monitor'?B(68-a,118,24+a*2,12,2)+B(45,130,70,10,6):B(7,124,146,13+c,6));break;\n case 'Bag':d=B(22,29,116,114,27)+B(40,85,80,42,12)+B(48,96,64,22,8)+B(64,44,32+a,13,6)+B(59,15,42,14,6);break;\n case 'Tag':d=P([[16,18],[85,18],[149,83],[83,149],[16,83]],11)+O(51,51,14+b);break;\n case 'Cake':d=B(17,65,126,68,12)+B(26,91,108,11,5)+B(71,31+b,18,30-b,8)+O(80,18,8);break;\n case 'Clockwise':d='M130 36L147 '+(21+a)+'V71H94L113 52C50 -7 -2 125 80 125C104 125 117 110 121 96H144C118 188 -14 148 18 54Q50 -14 130 36Z';break;\n case 'Document':d=P([[31,12],[96,12],[129,45],[129,148],[31,148]],10)+B(47,65,66,10,5)+B(47,87,66,10,5)+B(47,109,35+a,10,5);break;\n case 'Graduation Cap':d=P([[6,59],[80,24+a],[154,59],[80,94-a]],5)+'M35 83L80 '+(104-a)+'L125 83V111Q80 140 35 111Z'+B(137,71,11,51,5);break;\n case 'Shopping Cart':d=P([[9,25],[33,25],[43,46],[150,46],[134,105],[47,105],[26,39],[9,39]],7)+B(64,65,50+a,12,6)+O(61,127,13)+O(118,127,13);break;\n case 'Fuel':d=B(26,16,83,121,13)+B(37,29,61,40+a,6)+B(15,137,104,10,4)+'M109 84Q130 84 130 103C130 116 141 116 141 103V67H132L122 38L126 34L151 59V105C151 134 119 134 119 104Q119 95 109 95Z';break;\n case 'Pill':d='M23 134C9 120 9 99 23 85L85 23C118 -10 170 42 137 75L75 137Q48 159 23 134Z'+P([[67,59],[94,32],[109,28],[131,49],[129,64],[101,94]],8+b);break;\n case 'Building':d=B(29,11,102,137,12)+B(69,115,22,33,5);for(let i=0;i\u003c6;i++)d+=B(47+i%2*39,28+Math.floor(i/2)*29,22+a/2,18,4);break;\n case 'Sofa':d=B(28,32+b,104,56-b,16)+P([[13,68],[41,68],[41,94],[119,94],[119,68],[147,68],[147,126],[13,126]],9)+B(27,126,19,10,3)+B(114,126,19,10,3);break;\n case 'Tree':d=P([[80,9],[125+a,67],[109,67],[145,119],[90,119],[90,149],[70,149],[70,119],[15,119],[51,67],[35-a,67]],6);break;\n case 'Pizza':d='M80 148L16 46Q80 -4 144 46Z'+O(59-a,61,10)+O(102,59,9)+O(82,92+b,10);break;\n case 'Apple':d='M80 49C46 30 13 51 24 96C37 148 58 150 80 141C102 150 123 148 136 96C147 51 114 30 80 49Z'+'M80 37Q80 9 '+(116+a)+' 12Q113 38 80 37Z';break;\n case 'Truck':d=B(7,34+b,85,76-b,10)+P([[98,57],[128,57],[152,85],[152,110],[98,110]],6)+P([[106,67],[125,67],[138,84],[106,84]],4)+O(38,120,14)+O(122,120,14);break;\n case 'Burger':d='M18 69C18 '+(11+a)+' 142 '+(11+a)+' 142 69Z'+B(12,76,136,21,11)+P([[19,104],[141,104],[141,133],[19,133]],13)+O(62,49,5)+O(98,49,5);break;\n case 'Music':d=P([[50,40],[137,18],[137,111],[122,111],[122,51+a],[65,66+a],[65,125],[50,125]],5)+O(42,124,23,18)+O(114,110,23,18);break;\n case 'Watch':d=B(33,35,94,90,25)+B(53+a,10,54-2*a,25,6)+B(53+a,125,54-2*a,25,6)+P([[73,51],[87,51],[87,78],[106,88],[99,100],[73,86]],5);break;\n case 'Baby':d=O(80,82,63)+O(55,76,8)+O(105,76,8)+'M56 104C60 127 100 127 104 104Q104 98 96 100Q80 '+(120+a)+' 64 100Q56 98 56 104Z'+O(80,37,10);break;\n case 'Globe':d=O(80,80,67)+B(24,74,112,12,5)+O(80,49+b,16,18)+O(80,111-b,16,18);break;\n case 'Tools':d=P([[15,121],[80,56],[87,26],[120,12],[108,44],[117,53],[148,40],[135,74],[104,79],[40,145]],10)+O(38,121,8+c);break;\n case 'Gamepad':d='M29 54C43 30 63 51 80 51C97 51 117 30 131 54Q172 148 127 124L102 104H58L33 124Q-12 148 29 54Z'+cross(52,77,.5)+O(106,84,7)+O(120,68,7+c/2);break;\n case 'Wifi':d='M10 53Q80 -5 150 53L136 69Q80 22 24 69ZM36 82Q80 42 124 82L110 99Q80 71 50 99Z'+O(80,119,16+b);break;\n case 'Location Map':d=P([[12,38],[51,21],[51,119+a],[12,136]],6)+P([[60,21],[100,38],[100,136],[60,119+a]],6)+P([[109,38],[148,21],[148,119+a],[109,136]],6);break;\n case 'Rocket':d=P([[45,66],[104,17],[148,10],[141,57],[95,114],[91,133],[62,146],[61,111],[47,98],[14,97],[27,69]],9)+O(105,52,16+b)+P([[16,145],[22,115],[46,135]],5);break;\n case 'Chart':d=B(17,89+a,33,50-a,8)+B(64,55+b,33,84-b,8)+B(111,19+c,33,120-c,8);break;\n case 'Picture':d=B(13,25,134,110,18)+P([[25,120],[62,69],[85,93],[104,72+a],[136,120]],6)+O(109,51,11);break;\n }\n return d;\n}\n\nconst N=448;\nfunction context(){\n let c=document.createElement('canvas');c.width=c.height=N;return c.getContext('2d',{willReadFrequently:true})\n}\nfunction vectorWeight(path,w,curve){\n if(w===50)return path;\n const c=context(),p=new Path2D(path);c.scale(N/160,N/160);c.fill(p,'evenodd');c.lineJoin='round';c.lineWidth=.098*Math.abs(w-50);\n if(w\u003c50)c.globalCompositeOperation='destination-out';\n c.stroke(p);\n const a=c.getImageData(0,0,N,N).data,m=new Uint8Array(N*N);\n for(let i=0;i\u003cm.length;i++)m[i]=+(a[4*i+3]>127);\n return trace(m,curve,.53,1.6,160/N,N/2,N/2)\n}\nfunction readPixels(img){\n const ctx=context(),scale=(N-32)/Math.max(img.naturalWidth,img.naturalHeight),w=Math.max(1,Math.round(img.naturalWidth*scale)),h=Math.max(1,Math.round(img.naturalHeight*scale)),x=(N-w)>>1,y=(N-h)>>1;\n ctx.imageSmoothingQuality='high';ctx.drawImage(img,x,y,w,h);\n const a=ctx.getImageData(0,0,N,N).data,corners=[];\n for(let i=0;i\u003c7;i++)for(let j=0;j\u003c7;j++)for(let X of [x+i,x+w-1-i])for(let Y of [y+j,y+h-1-j])corners.push(4*(Y*N+X));\n const bg=[0,1,2,3].map(k=>corners.map(i=>a[i+k]).sort((a,b)=>a-b)[corners.length>>1]),values=new Uint8Array(N*N);\n let max=1;\n for(let j=y;j\u003cy+h;j++)for(let i=x;i\u003cx+w;i++){\n  let k=j*N+i,u=4*k,alpha=a[u+3],v=bg[3]\u003c160?alpha:alpha/255*Math.max(Math.abs(bg[0]-a[u]),Math.abs(bg[1]-a[u+1]),Math.abs(bg[2]-a[u+2]));\n  max=Math.max(v,max);values[k]=v;\n }\n return {x,y,w,h,values,max}\n}\nfunction importPath({values,x,y,w,h,max},{weight,curve,detail,threshold,invert}){\n let m=new Uint8Array(N*N),u=N,v=N,r=0,b=0,n=0;\n for(let j=y;j\u003cy+h;j++)for(let i=x;i\u003cx+w;i++){\n  let k=j*N+i;\n  if((values[k]>max*threshold/100)!==invert){\n   n++;m[k]=1;u=Math.min(i,u);v=Math.min(j,v);r=Math.max(i,r);b=Math.max(j,b)\n  }\n }\n if(n\u003c15)return '';\n let z=136/Math.max(1+r-u,1+b-v);\n return trace(spread(m,Math.round((weight-50)*.19)),curve,.65+(100-detail)*.034,2+curve*.097,z,(u+r+1)/2,(v+b+1)/2)\n}\nfunction spread(m,d){\n if(!d)return m;\n const a=new Int16Array(m.length);\n for(let i=0;i\u003cm.length;i++)a[i]=(!!m[i]===(d>0))?0:2500;\n for(let i=N+1;i\u003ca.length-N-1;i++)a[i]=Math.min(a[i],a[i-1]+3,a[i-N]+3,a[i-N-1]+4,a[i-N+1]+4);\n for(let i=a.length-N-2;i>N;i--)a[i]=Math.min(a[i],a[i+1]+3,a[i+N]+3,a[i+N-1]+4,a[i+N+1]+4);\n for(let i=0;i\u003ca.length;i++)m[i]=+((a[i]\u003c=3*Math.abs(d))===(d>0));\n return m\n}\nfunction simplify(points,tolerance){\n let m=0,max=0;\n points.forEach(([x,y],i)=>{const d=(x-points[0][0])**2+(y-points[0][1])**2;if(d>max){m=i;max=d}});\n let keep=new Uint8Array(points.length),stack=[[0,m],[m,points.length-1]];keep[0]=keep[m]=1;\n while(stack.length){\n  let [a,b]=stack.pop(),[x,y]=points[a],u=points[b][0]-x,v=points[b][1]-y,dist=tolerance*tolerance*(u*u+v*v),pt=-1;\n  for(let i=a+1;i\u003cb;i++){\n   let z=((points[i][0]-x)*v-(points[i][1]-y)*u)**2;\n   if(z>dist){dist=z;pt=i}\n  }\n  if(pt>=0){stack.push([a,pt],[pt,b]);keep[pt]=1}\n }\n return points.filter((p,i)=>keep[i])\n}\nfunction trace(m,curve,tol,radius,z,cx,cy){\n const edges=new Map(),paths=[],{O,poly,soft,ratio}=pen(curve);\n function add(u,v){const old=edges.get(u);edges.set(u,old===undefined?v:[old,v])}\n for(let j=1;j\u003cN-1;j++)for(let i=1;i\u003cN-1;i++){\n  let p=j*N+i;if(!m[p])continue;\n  if(!m[p-N])add(p,p+1);if(!m[p+1])add(p+1,p+N+1);if(!m[p+N])add(p+N+1,p+N);if(!m[p-1])add(p+N,p)\n }\n for(const origin of edges.keys()){\n  let p=origin,pts=[],area=0,x0=N,y0=N,x1=0,y1=0;\n  do{\n   let x=p%N,y=Math.floor(p/N),q=edges.get(p);\n   if(q===undefined)break;\n   if(Array.isArray(q)){edges.set(p,q[0]);q=q[1]}else edges.delete(p);\n   pts.push([x,y]);x0=Math.min(x,x0);x1=Math.max(x,x1);y0=Math.min(y,y0);y1=Math.max(y,y1);area+=x*Math.floor(q/N)-y*(q%N);p=q\n  }while(p!==origin);\n  area=Math.abs(area)*.5;if(area\u003cMath.max(11,tol*13))continue;\n  const width=x1-x0,height=y1-y0,fill=area/width/height,mx=(x0+x1)*.5,my=(y0+y1)*.5,q=width/height;\n  let oval=q>.63&&q\u003c1.59&&fill>.72&&fill\u003c.9;\n  if(oval){\n   let err=0;\n   for(const [x,y] of pts)err+=Math.abs(Math.hypot((x-mx)*2/width,(y-my)*2/height)-1);\n   oval=err/pts.length\u003c.058;\n  }\n  let path;\n  if(oval)path=O(80+z*(mx-cx),80+z*(my-cy),width*z/2,z/2*(Math.abs(1-q)\u003c.135?width/ratio:height));\n  else{\n   const a=simplify(pts.concat([pts[0]]),Math.max(1.1,tol/z*.54)).map(([x,y])=>[80+(x-cx)*z,80+(y-cy)*z]);\n   if(a.length\u003c3)continue;\n   a.forEach((b,i)=>{\n    let c=a[(i+a.length-1)%a.length],d=a[(i+1)%a.length],l=Math.hypot(c[0]-b[0],c[1]-b[1]),r=Math.hypot(d[0]-b[0],d[1]-b[1]),ang=((c[0]-b[0])*(d[0]-b[0])+(c[1]-b[1])*(d[1]-b[1]))/(l*r);\n    b.push(ang\u003c-.59?Math.min(l,r)*11/soft:radius);\n   });\n   path=poly(a,radius)\n  }\n  paths.push({path,area})\n }\n return paths.sort((a,b)=>b.area-a.area).slice(0,180).map(x=>x.path).join('')\n}\n\n// The first stop belongs to the wordmark. Only the second stop is user-defined.\nconst BRAND_PINK='#ED89FF', DEFAULT_SECOND='#FF703A';\nfunction parseHex(value){\n  const str=String(value||'').trim().replace(/^#/,'').toUpperCase();\n  if(!/^(?:[0-9A-F]{3}|[0-9A-F]{6})$/.test(str))return null;\n  return '#'+(str.length===3?[...str].map(n=>n+n).join(''):str);\n}\nfunction svgOf(d,s,id='monyo',size=160){\n  let paint=BRAND_PINK,defs='';\n  if(s.fill==='gradient'){\n    const second=parseHex(s.secondary)||DEFAULT_SECOND;\n    const a=Number.isFinite(s.angle)?s.angle:205;\n    const curve=s.finish==='curved';\n    const tag=curve?'radialGradient':'linearGradient';\n    const params=curve?'cx=\"80\" cy=\"10\" r=\"122\"':'x1=\"80\" y1=\"42\" x2=\"80\" y2=\"125\"';\n    const transform='rotate('+(a-180)+' 80 80)';\n    const stops='\u003cstop offset=\"'+(curve?'19%':'0%')+'\" stop-color=\"'+BRAND_PINK+'\"/>\u003cstop offset=\"100%\" stop-color=\"'+second+'\"/>';\n    defs='\u003cdefs>\u003c'+tag+' id=\"'+id+'\" gradientUnits=\"userSpaceOnUse\" '+params+' gradientTransform=\"'+transform+'\">'+stops+'\u003c/'+tag+'>\u003c/defs>';\n    paint='url(#'+id+')';\n  }\n  return '\u003csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"'+size+'\" height=\"'+size+'\" viewBox=\"0 0 160 160\" fill=\"none\">'+defs+'\u003cpath fill=\"'+paint+'\" fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"'+d+'\"/>\u003c/svg>';\n}\n\n'use strict';\nconst $=id=>document.getElementById(id);\nconst all=(q,scope=root)=>[...scope.querySelectorAll(q)];\nconst root=document.getElementById('monyoApp');\n/*! ISC License\n\nCopyright (c) 2026 Lucide Icons and Contributors\n\nPermission to use, copy, modify, and/or distribute this software for any\npurpose with or without fee is hereby granted, provided that the above\ncopyright notice and this permission notice appear in all copies.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\" AND THE AUTHOR DISCLAIMS ALL WARRANTIES\nWITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF\nMERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR\nANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES\nWHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN\nACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF\nOR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.\n\n---\n\nThe following Lucide icons are derived from the Feather project:\n\nairplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out\n\nThe MIT License (MIT) (for the icons listed above)\n\nCopyright (c) 2013-present Cole Bemis\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n */\nconst shapes={\"Lock\":\"\u003crect width='18' height='11' x='3' y='11' rx='2' ry='2'/>\u003cpath d='M7 11V7a5 5 0 0 1 10 0v4'/>\",\"History\":\"\u003cpath d=\\\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\\\"/>\u003cpath d=\\\"M3 3v5h5\\\"/>\u003cpath d=\\\"M12 7v5l4 2\\\"/>\",\"Copy\":\"\u003crect width=\\\"14\\\" height=\\\"14\\\" x=\\\"8\\\" y=\\\"8\\\" rx=\\\"2\\\" ry=\\\"2\\\"/>\u003cpath d=\\\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\\\"/>\",\"Download\":\"\u003cpath d=\\\"M12 15V3\\\"/>\u003cpath d=\\\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\\\"/>\u003cpath d=\\\"m7 10 5 5 5-5\\\"/>\",\"ChevronDown\":\"\u003cpath d=\\\"m6 9 6 6 6-6\\\"/>\",\"Maximize\":\"\u003cpath d=\\\"M8 3H5a2 2 0 0 0-2 2v3\\\"/>\u003cpath d=\\\"M21 8V5a2 2 0 0 0-2-2h-3\\\"/>\u003cpath d=\\\"M3 16v3a2 2 0 0 0 2 2h3\\\"/>\u003cpath d=\\\"M16 21h3a2 2 0 0 0 2-2v-3\\\"/>\",\"Minus\":\"\u003cpath d=\\\"M5 12h14\\\"/>\",\"Plus\":\"\u003cpath d=\\\"M5 12h14\\\"/>\u003cpath d=\\\"M12 5v14\\\"/>\",\"Scan\":\"\u003cpath d=\\\"M3 7V5a2 2 0 0 1 2-2h2\\\"/>\u003cpath d=\\\"M17 3h2a2 2 0 0 1 2 2v2\\\"/>\u003cpath d=\\\"M21 17v2a2 2 0 0 1-2 2h-2\\\"/>\u003cpath d=\\\"M7 21H5a2 2 0 0 1-2-2v-2\\\"/>\",\"CloudUpload\":\"\u003cpath d=\\\"M12 13v8\\\"/>\u003cpath d=\\\"M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242\\\"/>\u003cpath d=\\\"m8 17 4-4 4 4\\\"/>\",\"CircleHelp\":\"\u003ccircle cx=\\\"12\\\" cy=\\\"12\\\" r=\\\"10\\\"/>\u003cpath d=\\\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\\\"/>\u003cpath d=\\\"M12 17h.01\\\"/>\",\"Type\":\"\u003cpath d=\\\"M12 4v16\\\"/>\u003cpath d=\\\"M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2\\\"/>\u003cpath d=\\\"M9 20h6\\\"/>\",\"Upload\":\"\u003cpath d=\\\"M12 3v12\\\"/>\u003cpath d=\\\"m17 8-5-5-5 5\\\"/>\u003cpath d=\\\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\\\"/>\",\"Dices\":\"\u003crect width=\\\"12\\\" height=\\\"12\\\" x=\\\"2\\\" y=\\\"10\\\" rx=\\\"2\\\" ry=\\\"2\\\"/>\u003cpath d=\\\"m17.92 14 3.5-3.5a2.24 2.24 0 0 0 0-3l-5-4.92a2.24 2.24 0 0 0-3 0L10 6\\\"/>\u003cpath d=\\\"M6 18h.01\\\"/>\u003cpath d=\\\"M10 14h.01\\\"/>\u003cpath d=\\\"M15 6h.01\\\"/>\u003cpath d=\\\"M18 9h.01\\\"/>\",\"Shuffle\":\"\u003cpath d=\\\"m18 14 4 4-4 4\\\"/>\u003cpath d=\\\"m18 2 4 4-4 4\\\"/>\u003cpath d=\\\"M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22\\\"/>\u003cpath d=\\\"M2 6h1.972a4 4 0 0 1 3.6 2.2\\\"/>\u003cpath d=\\\"M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45\\\"/>\",\"FileImage\":\"\u003cpath d=\\\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\\\"/>\u003cpath d=\\\"M14 2v5a1 1 0 0 0 1 1h5\\\"/>\u003ccircle cx=\\\"10\\\" cy=\\\"12\\\" r=\\\"2\\\"/>\u003cpath d=\\\"m20 17-1.296-1.296a2.41 2.41 0 0 0-3.408 0L9 22\\\"/>\",\"X\":\"\u003cpath d=\\\"M18 6 6 18\\\"/>\u003cpath d=\\\"m6 6 12 12\\\"/>\",\"RotateCcw\":\"\u003cpath d=\\\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\\\"/>\u003cpath d=\\\"M3 3v5h5\\\"/>\",\"ArrowLeftRight\":\"\u003cpath d=\\\"M8 3 4 7l4 4\\\"/>\u003cpath d=\\\"M4 7h16\\\"/>\u003cpath d=\\\"m16 21 4-4-4-4\\\"/>\u003cpath d=\\\"M20 17H4\\\"/>\",\"Waves\":\"\u003cpath d=\\\"M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1\\\"/>\u003cpath d=\\\"M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1\\\"/>\u003cpath d=\\\"M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1\\\"/>\",\"LayoutGrid\":\"\u003crect width=\\\"7\\\" height=\\\"7\\\" x=\\\"3\\\" y=\\\"3\\\" rx=\\\"1\\\"/>\u003crect width=\\\"7\\\" height=\\\"7\\\" x=\\\"14\\\" y=\\\"3\\\" rx=\\\"1\\\"/>\u003crect width=\\\"7\\\" height=\\\"7\\\" x=\\\"14\\\" y=\\\"14\\\" rx=\\\"1\\\"/>\u003crect width=\\\"7\\\" height=\\\"7\\\" x=\\\"3\\\" y=\\\"14\\\" rx=\\\"1\\\"/>\",\"Search\":\"\u003cpath d=\\\"m21 21-4.34-4.34\\\"/>\u003ccircle cx=\\\"11\\\" cy=\\\"11\\\" r=\\\"8\\\"/>\",\"Minimize\":\"\u003cpath d=\\\"M8 3v3a2 2 0 0 1-2 2H3\\\"/>\u003cpath d=\\\"M21 8h-3a2 2 0 0 1-2-2V3\\\"/>\u003cpath d=\\\"M3 16h3a2 2 0 0 1 2 2v3\\\"/>\u003cpath d=\\\"M16 21v-3a2 2 0 0 1 2-2h3\\\"/>\"};\nconst icon=k=>'\u003csvg viewBox=\"0 0 24 24\" aria-hidden=\"true\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\">'+shapes[k]+'\u003c/svg>';\nall('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon));\nconst defaults={name:'Car',seed:0,curve:65,weight:50,fill:'solid',secondary:DEFAULT_SECOND,angle:205,finish:'linear',threshold:42,detail:58,invert:false};\nlet st={...defaults},source='text',fileData=null,currentPath='',previewTimer=0,noticeTimer,serial=0,format='svg';\nlet zoom=100,dx=0,dy=0;\nconst recent=[], fileCache=new Map();\ntry{\n  const old=JSON.parse(localStorage.getItem('monyo-history-v1')||'[]');\n  // Keep prior drawings, translating their color settings to the current brand rule.\n  for(const item of old.slice(0,36)){\n    if(!item||item.fileId||!catalog.has(item.name)||![item.seed,item.curve,item.weight,item.angle].every(Number.isFinite))continue;\n    const {name,seed,curve,weight,angle}=item;\n    const gradient=item.fill==='gradient';\n    const secondary=parseHex(item.secondary)||(gradient?parseHex(item.colors?.[1]):null)||DEFAULT_SECOND;\n    recent.push({...defaults,name,seed,curve,weight,angle,fill:gradient?'gradient':'solid',secondary,finish:item.finish==='curved'?'curved':'linear'});\n  }\n}catch{}\nfunction tell(t){$('toast').textContent=t;$('toast').classList.add('show');clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>$('toast').classList.remove('show'),2250)}\nfunction error(el,t=''){el.hidden=!t;el.textContent=t}\nfunction pressed(el,yes){el.setAttribute('aria-pressed',String(yes))}\nfunction segments(id,value){for(const b of $(id).children)pressed(b,b.dataset.choice===value)}\nfunction choices(id,fn){for(const b of $(id).children)b.onclick=()=>{segments(id,b.dataset.choice);fn(b.dataset.choice)}}\nconst seed=()=>Math.floor(Math.random()*2147483646)+1;\nfunction snapshot(){\n  if(!currentPath)return;\n  let item={...st};\n  if(st.fileId){item.savedPath=currentPath;fileCache.set(st.fileId,fileData)}\n  const same=recent.findIndex(r=>r.name===item.name&&r.seed===item.seed&&r.fileId===item.fileId&&r.curve===item.curve&&r.weight===item.weight&&r.fill===item.fill&&(item.fill==='solid'||(r.angle===item.angle&&r.finish===item.finish&&r.secondary===item.secondary))&&r.savedPath===item.savedPath);\n  if(same>=0)recent.splice(same,1);\n  recent.unshift(item);recent.length=Math.min(recent.length,36);\n  for(let id of fileCache.keys())if(!recent.some(v=>v.fileId===id))fileCache.delete(id);\n  try{localStorage.setItem('monyo-history-v1',JSON.stringify(recent.filter(x=>!x.fileId)))}catch{}\n}\nfunction design(s){\n  if(s.fileId)return fileData?importPath(fileData,s):s.savedPath;\n  const item=catalog.get(s.name);\n  if(!item)return '';\n  if(item.custom)return vectorWeight(master(s.name,s.seed,s.curve),s.weight,s.curve);\n  return '';\n}\nfunction render(refresh=true){\n  if(refresh)currentPath=design(st);\n\n  $('art').innerHTML=currentPath?svgOf(currentPath,st,'mainPaint'):'';$('art').setAttribute('aria-label',st.name);\n  $('copy').disabled=$('export').disabled=!currentPath;\n  if(st.fileId)error($('fileError'),currentPath?'':'No visible shape. Try a lower threshold or invert the selection.');\n}\nfunction renderSoon(){cancelAnimationFrame(previewTimer);previewTimer=requestAnimationFrame(()=>{render();previewTimer=0})}\nfunction tile(path,s,name,active,fn){\n  const b=document.createElement('button');b.className='tile';b.title=name;b.setAttribute('aria-label',name);\n  pressed(b,active);b.innerHTML=svgOf(path,s,'paint'+(++serial));b.onclick=fn;return b;\n}\nfunction strip(){\n  const n=clamp(Math.round(($('strip').clientWidth+10)/(innerWidth\u003c940?77:109)),4,10);\n  $('strip').style.setProperty('--tiles',n);$('strip').replaceChildren();\n  for(const name of featured.slice(0,n)){\n    $('strip').append(tile(master(name,0,65),st,name,st.name===name&&!st.fileId,()=>select(name,false)));\n  }\n}\nlet windowTimer;\nwindow.addEventListener('resize',()=>{clearTimeout(windowTimer);windowTimer=setTimeout(strip,75)});\nfunction chooseSource(mode){\n  source=mode;segments('source',mode);\n  $('promptForm').hidden=mode!=='text';$('uploads').hidden=mode!=='upload';\n  $('pickFile').hidden=!!st.fileId;$('uploadTools').hidden=!st.fileId;\n  if(st.fileId)$('changeFile').textContent=st.name;\n  if(mode==='text')error($('promptError'));\n  hideSuggestions();\n}\nchoices('source',chooseSource);\nfunction sync(){\n  chooseSource(st.fileId?'upload':'text');$('prompt').value=st.fileId?'':st.name;\n  for(let range of all('.range'))setRange(range.dataset.for,st[range.dataset.for]);\n  $('invert').checked=!!st.invert;\n  updatePaint();render();strip();\n}\nfunction select(name,randomize){\n  if(!catalog.has(name))return;\n  snapshot();let newSeed=randomize?seed():0;\n  if(randomize&&name===st.name&&newSeed%4===st.seed%4)newSeed++;\n  st={...st,name,seed:newSeed};delete st.fileId;delete st.savedPath;fileData=null;\n  sync();snapshot();animateIcon();if(innerWidth\u003c=800&&window.scrollY>140)window.scrollTo({top:0,behavior:'smooth'});\n}\nfunction animateIcon(){\n  if(!$('art').animate||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;\n  $('art').animate([{opacity:.6,transform:'scale(.94)'},{opacity:1,transform:'scale(1)'}],{duration:230,easing:'cubic-bezier(.18,.82,.24,1)'});\n}\nfunction setRange(key,n){\n  const input=$(key);st[key]=clamp(Math.round(+n),+input.min,+input.max);input.value=$(key+'Num').value=st[key];\n  input.style.setProperty('--amount',((st[key]-input.min)/(input.max-input.min))*100+'%');\n}\nfor(let range of all('.range')){\n  const key=range.dataset.for,label=range.dataset.label;\n  const min=key==='threshold'?1:0,max=key==='threshold'?99:100;\n  range.innerHTML='\u003cdiv class=\"row\">\u003clabel for=\"'+key+'\">'+label+'\u003c/label>\u003cdiv class=\"value\">\u003cinput aria-label=\"'+label+' percentage\" type=\"number\" id=\"'+key+'Num\" min=\"'+min+'\" max=\"'+max+'\">%\u003c/div>\u003c/div>\u003cinput type=\"range\" id=\"'+key+'\" min=\"'+min+'\" max=\"'+max+'\" step=\"1\">';\n  $(key).oninput=e=>{setRange(key,e.target.value);renderSoon()};\n  $(key+'Num').onchange=e=>{setRange(key,e.target.value||st[key]);render()};\n}\n$('resetShape').onclick=()=>{setRange('curve',65);setRange('weight',50);render();tell('Shape reset')};\n$('invert').onchange=e=>{st.invert=e.target.checked;render()};\nlet activeSuggestion=-1,suggestions=[];\nfunction hideSuggestions(){\n  $('suggestions').hidden=true;$('prompt').setAttribute('aria-expanded','false');\n  $('prompt').removeAttribute('aria-activedescendant');activeSuggestion=-1;\n}\nfunction suggestionItems(){\n  const q=$('prompt').value.trim();error($('promptError'));hideSuggestions();if(!q)return;\n  suggestions=matches(q).slice(0,6);\n  if(!suggestions.length)return;\n  $('suggestions').replaceChildren();\n  for(let [i,item] of suggestions.entries()){\n    const b=document.createElement('button');b.type='button';b.id='suggestion'+i;b.setAttribute('role','option');\n    b.innerHTML=item.custom?svgOf(master(item.name,0,65),st,'preview'+i):icon(item.key);\n    b.append(document.createTextNode(item.name));\n    b.onpointerdown=e=>e.preventDefault();b.onclick=()=>{hideSuggestions();select(item.name,true)};\n    $('suggestions').append(b);\n  }\n  $('suggestions').hidden=false;$('prompt').setAttribute('aria-expanded','true');\n}\n$('prompt').oninput=suggestionItems;\n$('prompt').onfocus=e=>e.target.select();\n$('prompt').onblur=()=>setTimeout(hideSuggestions,120);\n$('prompt').onkeydown=e=>{\n  if(e.key==='Escape')hideSuggestions();\n  if(e.key==='ArrowDown'||e.key==='ArrowUp'){\n    e.preventDefault();\n    if($('suggestions').hidden)suggestionItems();\n    if($('suggestions').hidden)return;\n    activeSuggestion=(activeSuggestion+(e.key==='ArrowDown'?1:-1)+suggestions.length)%suggestions.length;\n    all('button',$('suggestions')).forEach((b,i)=>b.setAttribute('aria-selected',i===activeSuggestion));\n    $('prompt').setAttribute('aria-activedescendant','suggestion'+activeSuggestion);\n    $('suggestion'+activeSuggestion).scrollIntoView({block:'nearest'});\n  }\n};\n$('promptForm').onsubmit=e=>{\n  e.preventDefault();\n  const q=$('prompt').value.trim();\n  const name=activeSuggestion>=0?suggestions[activeSuggestion].name:resolveName(q);\n  hideSuggestions();\n  if(!name){error($('promptError'),q?'No match yet. Try a simpler noun, browse the library or upload an icon.':'Enter an icon name, like “car” or “wallet”.');return}\n  select(name,true);\n};\n$('random').onclick=()=>{let pool=featured.filter(n=>n!==st.name);select(pool[Math.floor(Math.random()*pool.length)],true)};\nfunction updatePaint(){\n  segments('fill',st.fill);\n  $('gradSettings').hidden=st.fill!=='gradient';\n  $('secondaryWell').value=st.secondary;\n  $('secondaryHex').value=st.secondary;\n  $('ramp').style.background='linear-gradient(90deg,'+BRAND_PINK+', '+st.secondary+')';\n  $('angle').value=st.angle;\n  $('dial').firstElementChild.style.transform='rotate('+st.angle+'deg)';\n  pressed($('finish'),st.finish==='curved');\n}\nfunction repaint(){updatePaint();render(false);strip()}\nchoices('fill',v=>{st.fill=v;repaint()});\n$('secondaryWell').oninput=e=>{\n  st.secondary=parseHex(e.target.value)||DEFAULT_SECOND;\n  $('secondaryHex').value=st.secondary;\n  $('ramp').style.background='linear-gradient(90deg,'+BRAND_PINK+', '+st.secondary+')';\n  render(false);strip();\n};\n$('secondaryHex').onfocus=e=>e.target.select();\n$('secondaryHex').oninput=e=>{\n  const hex=parseHex(e.target.value);\n  if(!hex||e.target.value.trim().replace(/^#/,'').length!==6)return;\n  st.secondary=hex;\n  $('secondaryWell').value=hex;\n  $('ramp').style.background='linear-gradient(90deg,'+BRAND_PINK+', '+hex+')';\n  render(false);strip();\n};\n$('secondaryHex').onchange=e=>{\n  const hex=parseHex(e.target.value);\n  if(hex)st.secondary=hex;\n  else tell('Enter a valid hex color, like #FF703A.');\n  repaint();\n};\n$('secondaryHex').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();e.target.blur()}};\n$('reverse').onclick=()=>rotateGradient((st.angle+180)%360);\n$('finish').onclick=()=>{st.finish=st.finish==='curved'?'linear':'curved';repaint();tell(st.finish==='curved'?'Curved gradient':'Linear gradient')};\nfunction rotateGradient(a,fromField=false){\n  const n=Math.round(a);\n  st.angle=n>=0&&n\u003c=360?n:((n%360)+360)%360;\n  $('dial').firstElementChild.style.transform='rotate('+st.angle+'deg)';\n  if(!fromField)$('angle').value=st.angle;\n  render(false);strip();\n}\n$('angle').oninput=e=>{if(e.target.value!=='')rotateGradient(+e.target.value,true)};\n$('angle').onchange=e=>rotateGradient(+e.target.value||0);\n$('dial').onpointerdown=e=>{e.preventDefault();$('dial').setPointerCapture(e.pointerId);dragAngle(e)};\n$('dial').onpointermove=e=>{if($('dial').hasPointerCapture(e.pointerId))dragAngle(e)};\nfunction dragAngle(e){let r=$('dial').getBoundingClientRect();rotateGradient(90+Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2)*180/Math.PI)}\nfunction showModal(title,content){\n  $('modalTitle').textContent=title;$('modalBody').innerHTML=content;\n  $('modal').showModal();$('modalBody').scrollTop=0;\n}\n$('close').onclick=()=>$('modal').close();\n$('modal').onclick=e=>{if(e.target===$('modal')&&!e.target.getBoundingClientRect().width)return;\n  if(e.target===$('modal')){const r=e.target.getBoundingClientRect();if(e.clientX\u003cr.left||e.clientX>r.right||e.clientY\u003cr.top||e.clientY>r.bottom)$('modal').close()}\n};\n$('help').onclick=()=>showModal('How it works','\u003cp>\u003cstrong>Start with a word.\u003c/strong> Enter a subject such as “car” and select Generate. Generate again for a new variation, or use the dice for a different subject. Common Portuguese words work too.\u003c/p>\u003cp>\u003cstrong>Bring your own icon.\u003c/strong> Upload a simple SVG, PNG, JPG or WebP. High contrast and a clear background work best. Threshold separates the subject from the background. Detail keeps more of the original edges.\u003c/p>\u003cp>\u003cstrong>Match the wordmark.\u003c/strong> The O curve control changes the smoothness of corners and counters. At 65% the curve approximates the 211 × 203 reference. Weight adjusts the thickness of the silhouette.\u003c/p>\u003cp>\u003cstrong>Finish and export.\u003c/strong> Solid uses Monyo pink (#ED89FF). Choose Gradient to add one color. Click the second swatch or enter a hex value. Drag the dial to rotate and use the wave button to curve the gradient. The preview background stays out of exports.\u003c/p>\u003cp>Press F for a larger canvas. Zoom in and drag to pan.\u003c/p>\u003cp>The built-in library uses parametric drawings. Uploaded images stay in this tab.\u003c/p>');\nfunction libraryItem(el,item,s,path,fn){\n  const div=document.createElement('div');div.className='library-item';\n  const selected=el.id==='historyIcons'?s===recent[0]:st.name===item.name&&s.seed===st.seed;\n  const b=tile(path,s,item.name,selected,fn);\n  if(!path&&item.key){b.innerHTML=icon(item.key);b.style.color=BRAND_PINK;b.firstElementChild.setAttribute('stroke-width',3)}\n  const span=document.createElement('span');span.textContent=item.name;div.append(b,span);el.append(div);\n}\n$('browse').onclick=()=>{\n  showModal('Icon library','\u003clabel id=\"libSearch\">'+icon('Search')+'\u003cinput type=\"search\" id=\"findIcon\" aria-label=\"Search icons\" placeholder=\"Search icons\" autocomplete=\"off\">\u003c/label>\u003cdiv id=\"results\">\u003cdiv id=\"allIcons\">\u003c/div>\u003cbutton id=\"loadMore\" class=\"outline\">Show more\u003c/button>\u003cp id=\"empty\" hidden>No matches. Try another name or upload your own icon.\u003c/p>\u003c/div>');\n  let list=[],done=0;\n  function page(){\n    for(let item of list.slice(done,done+40)){\n      let s={...st,name:item.name,weight:50,seed:0};delete s.fileId;\n      const path=item.custom?master(item.name,0,s.curve):'';\n      libraryItem($('allIcons'),item,s,path,()=>{$('modal').close();select(item.name,false)});\n    }\n    done+=40;$('loadMore').hidden=done>=list.length;$('empty').hidden=!!list.length;\n  }\n  function filter(){list=matches($('findIcon').value);done=0;$('allIcons').replaceChildren();$('results').scrollTop=0;page()}\n  $('findIcon').oninput=filter;$('loadMore').onclick=page;filter();$('findIcon').focus();\n};\n$('history').onclick=()=>{\n  snapshot();showModal('History','\u003cdiv id=\"historyIcons\">\u003c/div>');\n  for(const version of [...recent]){\n    const path=version.savedPath||design(version);\n    libraryItem($('historyIcons'),version,version,path,()=>{\n      snapshot();st={...version};fileData=fileCache.get(st.fileId)||null;\n      $('modal').close();sync();animateIcon();\n    });\n  }\n};\nasync function imageFrom(blob){\n  const url=URL.createObjectURL(blob);\n  try{\n    const img=new Image();img.src=url;await img.decode();\n    if(!img.naturalWidth||!img.naturalHeight)throw Error('No image');\n    return img;\n  }finally{URL.revokeObjectURL(url)}\n}\nasync function upload(file){\n  if(!file)return;\n  chooseSource('upload');error($('fileError'));\n  if(file.size>10*1024*1024){error($('fileError'),'Choose a file under 10 MB.');return}\n  if(!/\\.(svg|png|jpe?g|webp)$/i.test(file.name)&&!/^image\\/(svg\\+xml|png|jpeg|webp)$/i.test(file.type)){error($('fileError'),'Choose an SVG, PNG, JPG or WebP icon.');return}\n  try{\n    let blob=file;\n    if(/\\.svg$/i.test(file.name)||file.type==='image/svg+xml'){\n      const raw=await file.text();\n      if(/\u003c!ENTITY/i.test(raw))throw Error('Invalid SVG');\n      const svg=new DOMParser().parseFromString(raw,'image/svg+xml').documentElement;\n      if(svg.localName!=='svg'||svg.querySelector('parsererror'))throw Error('Invalid SVG');\n      svg.querySelectorAll('script,foreignObject,iframe,audio,video,animate,animateTransform,animateMotion,set').forEach(el=>el.remove());\n      for(let el of [svg,...svg.querySelectorAll('*')])for(let attr of [...el.attributes]){\n        if(/^on/i.test(attr.name)||(attr.localName==='href'&&!/^(#|data:image\\/(png|jpe?g|webp);)/i.test(attr.value)))el.removeAttribute(attr.name);\n      }\n      const width=parseFloat(svg.getAttribute('width')),height=parseFloat(svg.getAttribute('height'));\n      if(!svg.hasAttribute('viewBox')&&width&&height)svg.setAttribute('viewBox','0 0 '+width+' '+height);\n      let view=(svg.getAttribute('viewBox')||'').trim().split(/[ ,]+/).map(Number);\n      const ratio=view[2]&&view[3]?clamp(view[2]/view[3],.05,20):1;\n      svg.setAttribute('width',Math.round(Math.min(1,ratio)*1024));svg.setAttribute('height',Math.round(Math.min(1,1/ratio)*1024));\n      svg.setAttribute('xmlns','http://www.w3.org/2000/svg');\n      blob=new Blob([new XMLSerializer().serializeToString(svg)],{type:'image/svg+xml'});\n    }\n    const img=await imageFrom(blob), data=readPixels(img);\n    if(data.max\u003c5){error($('fileError'),'No contrast found. Choose an icon with a clear background.');return}\n    snapshot();fileData=data;st={...st,seed:0,name:file.name.slice(0,100),fileId:Date.now()+'-'+seed(),threshold:42,detail:58,invert:false};delete st.savedPath;\n    sync();snapshot();animateIcon();if(innerWidth\u003c=800)window.scrollTo({top:0,behavior:'smooth'});\n  }catch{error($('fileError'),'Could not read this image. Try a standalone SVG or a transparent PNG.')}\n}\n$('pickFile').onclick=$('changeFile').onclick=()=>$('file').click();\n$('file').onchange=e=>{upload(e.target.files[0]);e.target.value=''};\n$('removeFile').onclick=()=>{\n  snapshot();delete st.fileId;delete st.savedPath;fileData=null;st.name='Car';st.seed=0;\n  error($('fileError'));sync();chooseSource('upload');\n};\nfor(let t of ['dragenter','dragover'])window.addEventListener(t,e=>{\n  if(!e.dataTransfer.types.includes('Files'))return;\n  e.preventDefault();$('dropCover').hidden=false;\n});\nwindow.addEventListener('dragleave',e=>{if(!e.relatedTarget)$('dropCover').hidden=true});\nwindow.addEventListener('drop',e=>{\n  e.preventDefault();$('dropCover').hidden=true;if(!e.dataTransfer.files.length)return;\n  if(root.classList.contains('expanded'))$('expand').click();\n  upload(e.dataTransfer.files[0]);\n});\nwindow.addEventListener('paste',e=>{const file=e.clipboardData?.files?.[0];if(file){e.preventDefault();upload(file)}});\nfunction position(){\n  let board=$('artboard'),limit=(zoom-100)*board.offsetWidth/180;\n  dx=clamp(dx,-Math.max(0,limit),Math.max(0,limit));dy=clamp(dy,-Math.max(0,limit),Math.max(0,limit));\n  board.style.setProperty('--x',dx+'px');board.style.setProperty('--y',dy+'px');\n  board.style.setProperty('--zoom',zoom/100);board.classList.toggle('can-pan',zoom>100);\n  $('zoomReset').textContent=zoom+'%';$('zoomIn').disabled=zoom>=350;$('zoomOut').disabled=zoom\u003c=25;\n}\nfunction setZoom(n){zoom=clamp(Math.round(n),25,350);dx=dy=0;position()}\n$('zoomIn').onclick=()=>setZoom(zoom+25);$('zoomOut').onclick=()=>setZoom(zoom-25);\n$('zoomReset').onclick=()=>setZoom(100);\n$('fit').onclick=()=>setZoom(100*Math.min($('canvas').clientHeight*.85,$('canvas').clientWidth*.90)/$('artboard').offsetWidth);\nlet pan;\n$('artboard').onpointerdown=e=>{if(zoom\u003c=100)return;pan=[e.clientX-dx,e.clientY-dy];$('artboard').setPointerCapture(e.pointerId)};\n$('artboard').onpointermove=e=>{\n  if(!$('artboard').hasPointerCapture(e.pointerId)||!pan)return;\n  dx=e.clientX-pan[0];dy=e.clientY-pan[1];position();\n};\n$('expand').onclick=()=>{\n  const on=root.classList.toggle('expanded');pressed($('expand'),on);\n  $('expand').innerHTML='\u003ci>'+icon(on?'Minimize':'Maximize')+'\u003c/i>';\n  $('expand').title=on?'Exit expanded view (Esc)':'Expand preview (F)';\n  $('expand').setAttribute('aria-label',$('expand').title);position();\n};\nfor(let b of all('#backgrounds button'))b.onclick=()=>{\n  $('canvas').dataset.back=b.dataset.back;all('#backgrounds button').forEach(c=>pressed(c,b===c));\n};\nfunction exportMenu(show){\n  $('exportMenu').hidden=!show;$('export').setAttribute('aria-expanded',show);\n}\n$('export').onclick=()=>exportMenu($('exportMenu').hidden);\ndocument.addEventListener('click',e=>{\n  if(!$('export').parentElement.contains(e.target))exportMenu(false);\n  if(!$('promptForm').contains(e.target))hideSuggestions();\n});\nchoices('format',f=>{\n  format=f;$('pngSizes').hidden=f==='svg';\n  $('exportInfo').textContent=f==='svg'?'Editable vector with a transparent background.':'Square PNG with a transparent background.';\n  $('download').lastElementChild.textContent='Download '+f.toUpperCase();\n});\nfunction makeSVG(dim=160){\n  return svgOf(currentPath,st,'monyo'+Math.random().toString(36).slice(2,10),dim);\n}\n$('copy').onclick=async()=>{\n  const data=makeSVG();snapshot();\n  try{await navigator.clipboard.writeText(data);tell('SVG copied')}\n  catch{\n    const field=document.createElement('textarea');field.value=data;field.style.position='fixed';field.style.left='-9999px';document.body.append(field);field.select();\n    let done=false;try{done=document.execCommand('copy')}catch{}field.remove();\n    if(done)tell('SVG copied');else{\n      showModal('Copy SVG','\u003cp>Select and copy the SVG below.\u003c/p>\u003ctextarea id=\"manualCopy\" readonly>\u003c/textarea>');\n      $('manualCopy').value=data;$('manualCopy').select();\n    }\n  }\n};\n$('download').onclick=async()=>{\n  const kind=format,dim=kind==='png'?+$('pngSize').value:160;\n  const name='monyo-'+(tidy(st.name.replace(/\\.[a-z]+$/i,'')).replace(/ /g,'-')||'icon')+'.'+kind;\n  const sourceBlob=new Blob([makeSVG(dim)],{type:'image/svg+xml;charset=utf-8'});\n  exportMenu(false);snapshot();\n  try{\n    let blob=sourceBlob;\n    if(kind==='png'){\n      const img=await imageFrom(sourceBlob);\n      const c=document.createElement('canvas');c.width=c.height=dim;c.getContext('2d').drawImage(img,0,0,dim,dim);\n      blob=await new Promise(resolve=>c.toBlob(resolve,'image/png'));\n    }\n    const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;\n    document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),15000);\n    tell('Exported '+name);\n  }catch{tell('Export failed. Try a smaller size or SVG.')}\n};\ndocument.addEventListener('keydown',e=>{\n  if(e.altKey||e.ctrlKey||e.metaKey||document.querySelector('dialog[open]'))return;\n  if(e.key==='Escape'){\n    exportMenu(false);hideSuggestions();if(root.classList.contains('expanded'))$('expand').click();\n  }\n  if(['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName))return;\n\n  if(e.key.toLowerCase()==='f')$('expand').click();\n  if(e.key==='+'||e.key==='=')$('zoomIn').click();\n  if(e.key==='-')$('zoomOut').click();\n  if(e.key==='0')setZoom(100);\n});\nwindow.addEventListener('pagehide',snapshot);\n$('showCode').onclick=()=>{\n exportMenu(false);showModal('SVG code','\u003cp>Copy the vector into Figma or save it as an SVG file.\u003c/p>\u003ctextarea id=\"manualCopy\" aria-label=\"SVG code\" readonly>\u003c/textarea>\u003cbutton class=\"primary\" id=\"selectSVG\">Select all\u003c/button>');\n $('manualCopy').value=makeSVG();$('manualCopy').select();\n $('selectSVG').onclick=()=>{$('manualCopy').focus();$('manualCopy').select()};\n};\nfor(const b of all('button[aria-label]')){if(!b.title)b.title=b.getAttribute('aria-label')}\nif(window.ResizeObserver)new window.ResizeObserver(()=>{clearTimeout(windowTimer);windowTimer=setTimeout(strip,60)}).observe($('strip'));\n\nsync();position();\n\n})();\u003c/script>\u003c/body>\u003c/html>";
+(function(){'use strict';
+const fmt=n=>+n.toFixed(2),clamp=(n,a,b)=>Math.min(b,Math.max(a,n)),rng=s=>()=>((s=Math.imul(1664525,s)+1013904223)>>>0)/4294967296;
+function pen(curve){
+ const k=.552285+.158*curve/100,soft=.13+.0134*curve,ratio=1+.03941*Math.min(1,curve/65);
+ const str=p=>p.map(fmt).join(' ');
+ function box(x,y,w,h,r,oval=false){
+  let a=oval?w/2:Math.min(w/2,r*soft),b=oval?h/2:Math.min(h/2,r*soft/ratio),u=x+w,v=y+h,i=a*(1-k),j=b*(1-k), f=fmt;
+  return 'M'+str([x+a,y])+'H'+f(u-a)+'C'+str([u-i,y,u,y+j,u,y+b])+'V'+f(v-b)+'C'+str([u,v-j,u-i,v,u-a,v])+'H'+f(x+a)+'C'+str([x+i,v,x,v-j,x,v-b])+'V'+f(y+b)+'C'+str([x,y+j,x+i,y,x+a,y])+'Z'
+ }
+ function poly(p,r=7){return p.map(([x,y,R=r],i)=>{
+  let n=p.length,A=p[(i+n-1)%n],B=p[(i+1)%n],a=A[0]-x,b=A[1]-y,c=B[0]-x,d=B[1]-y,u=Math.hypot(a,b)||1,v=Math.hypot(c,d)||1;
+  a/=u;b/=u;c/=v;d/=v;
+  let cos=clamp(a*c+b*d,-.9999,.9999),l=Math.min(.49*u,.49*v,R*soft*Math.sqrt((1+cos)/(1-cos))),g=l*(1-clamp(k+.12*cos,.42,.82));
+  return(i?'L':'M')+str([x+a*l,y+b*l])+'C'+str([x+a*g,y+b*g,x+c*g,y+d*g,x+c*l,y+d*l])
+ }).join('')+'Z'}
+ const O=(x,y,r,h=r/ratio)=>box(x-r,y-h,r*2,h*2,r,true);
+ return {k,ratio,soft,O,box,poly}
+}
+const vocabulary={
+Car:'carro carros vehicle auto sedan suv transport automovel transporte automobile',
+Bolt:'raio energia lightning electric electricity utilities light flash thunder energy zap',
+Umbrella:'guarda-chuva seguro rain insurance chuva protection emergency weather',
+Wallet:'carteira payment budget pagamentos finance pay bills pagamento',
+House:'casa house home rent aluguel moradia imovel housing mortgage real-estate',
+Calendar:'agenda calendario date schedule appointment dates data time-payment event',
+Heart:'coracao love favorite amor like',
+'Shopping Bag':'sacola shopping bag compras grocery groceries retail purchase store shop loja',
+Plane:'flight viagem aviao travel airplane voo ferias vacation trip jet',
+'Credit Card':'card cartao credit cartao-de-credito debit credito',
+Gift:'presente present reward box bonus birthday',
+Camera:'foto fotografia photo picture photograph',
+Shield:'seguranca protection escudo security guard safety',
+Phone:'telefone celular smartphone mobile iphone device',
+Briefcase:'business work job office trabalho career',
+Bank:'banco institution loan emprestimo banking',
+Lock:'cadeado padlock privacy password senha secure',
+Bell:'notifications notification sino reminder alert lembrete',
+Clock:'relogio time tempo hora timer',
+Coffee:'cup cafe mug tea caneca',
+Star:'estrela rating premium stars',
+Chat:'message messages mensagem sms conversation conversa bubble support',
+Pin:'marker location localizacao address gps local',
+Headphones:'audio headset fone fones fone-de-ouvido',
+Suitcase:'luggage mala bagagem baggage',
+Ticket:'ingresso boarding-pass pass bilhete passagem coupon',
+Book:'livro reading books read school escola estudar',
+Battery:'charge bateria power charging',
+Cloud:'nuvem clouds sky',
+Medical:'medicine meds hospital health saude medical-cross doctor pharmacy medico healthcare remedio',
+Plus:'add cross mais adicionar',
+Key:'chave access keys acesso',
+Money:'dinheiro cash banknote dollar salary bills income paycheck salario deposit',
+Receipt:'recibo bill invoice tax taxes conta boleto debt expenses',
+User:'person pessoa profile account perfil usuario man woman avatar people',
+Play:'video start media',
+Email:'mail envelope letter carta',
+Moon:'lua night noite',
+Paw:'pets cat dog pet animals paw-print cachorro gato vet patinha',
+Diamond:'gem jewel diamante joia',
+Flag:'bandeira finish',
+Bus:'onibus shuttle transit',
+'Monyo O':'monyo o logo brand mark',
+Sun:'sol light sunny sunshine day dia',
+Flower:'flor flowers flores nature',
+Coin:'moeda coins currency savings save poupanca',
+Smile:'happy feliz emoji face',
+Water:'drop droplet agua gota',
+Check:'approved done ok yes correct aprovado success',
+Folder:'pasta files documents archive',
+Monitor:'desktop screen computer computador pc',
+Laptop:'notebook macbook',
+Train:'railway trem metro subway',
+Bag:'backpack mochila schoolbag',
+Tag:'sale label price desconto',
+Cake:'bolo birthday-cake aniversario',
+Clockwise:'reload refresh refresh-arrow cycle',
+Document:'paper file doc page documento arquivo',
+Picture:'landscape image imagem mountains gallery',
+ 'Graduation Cap':'graduation education tuition college degree faculdade formatura student university estudos',
+ 'Shopping Cart':'carrinho cart carrinho-de-compras basket',
+ Fuel:'gasoline fuel-pump petrol gas gas-station posto gasolina combustivel',
+ Pill:'pills capsule medication tablets pilula comprimido',
+ Building:'apartment predio building office-building apartamento',
+ Sofa:'furniture couch chair movel armchair',
+ Tree:'arvore pine plant natureza forest floresta',
+ Pizza:'slice italian pizza-slice',
+ Apple:'maca fruit fruta',
+ Truck:'truck van caminhao delivery entrega',
+ Burger:'food meal restaurant comida lunch hamburger dinner lanche restaurante',
+ Music:'musica song sound audio-note musical-note musical-notes musica',
+ Watch:'wristwatch smartwatch',
+ Baby:'bebe childcare child infant',
+ Globe:'planet earth world mundo planeta terra',
+ Tools:'wrench mechanic maintenance repair conserto manutencao ferramenta repairs',
+ Gamepad:'game gaming controller jogo jogos videogame',
+ Wifi:'wi-fi internet network wireless connection conexao',
+ 'Location Map':'mapa map navigation GPS',
+ Rocket:'foguete launch',
+ Chart:'growth investment crescimento investment grafico stock graph increase analytics'
+};
+const featured=Object.keys(vocabulary);
+const tidy=q=>q.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^0-9a-z]+/g,' ').trim();
+const available=featured.map(name=>({name,custom:true,terms:[tidy(name),...vocabulary[name].split(' ').map(tidy)]})),catalog=new Map(available.map(it=>[it.name,it]));
+function resolveName(q){
+ const find=w=>available.find(a=>tidy(a.name)===w)||available.find(a=>a.terms.includes(w));
+ q=tidy(q);if(!q)return;
+ const simple=q.replace(/\b(a|please|small|simple|icon|icone|of|pink|blue|big|carro de|create|generate|um|uma|de|the|rounded)\b/g,' ').replace(/ +/g,' ').trim();
+ return (find(q)||find(simple)||find(simple.replace(/s$/,''))||simple.split(' ').reverse().filter(w=>w.length>2).map(find).find(Boolean))?.name
+}
+function matches(q){let m=resolveName(q),a=available.filter(v=>v.name===m||v.terms.some(w=>w.includes(tidy(q))));return a.sort((a,b)=>Number(b.name===m)-Number(a.name===m))}
+function master(name,seed,curve){
+ const {O,box:B,poly:P,k,soft}=pen(curve),rand=rng(seed),vary=n=>seed?fmt((rand()*2-1)*n):0;
+ const a=vary(6),b=vary(4),c=vary(3),s=seed?1+seed%4:0;
+ let d='';
+ const cross=(x,y,z)=>P([[-10,-31],[10,-31],[10,-10],[31,-10],[31,10],[10,10],[10,31],[-10,31],[-10,10],[-31,10],[-31,-10],[-10,-10]].map(([u,v])=>[x+u*z,y+v*z]),5*z);
+ switch(name){
+ case 'Car':{
+ let top=18+b,h=58+c,left=30+a,right=160-left,rad=12.5+vary(1.2),w=clamp(17*soft,5,22),g=h+w,corner=fmt(w*(1-k)),L=22+vary(1.5),R=160-L,f=16+vary(1.7),base=120+vary(3),y=base+20,u=f*(1-k);
+ const C=(...p)=>'C'+p.map(fmt).join(' '),M=(x,y)=>'M'+fmt(x)+' '+fmt(y),H=x=>'H'+fmt(x),V=y=>'V'+fmt(y),T=(x,y)=>'L'+fmt(x)+' '+fmt(y);
+ d=M(left+25,top)+H(right-25)+C(right-10,top,right-8,top+6,right-5,top+18)+T(right,h)+H(149-w)+C(149-corner,h,149,h+corner,149,g)+V(base-17)+C(149,base-9,148,base-4,R,base)+V(y-f)+C(R,y-u,R-u,y,R-f,y)+C(R-2*f+u,y,R-2*f,y-u,R-2*f,y-f)+V(base+2)+H(L+2*f)+V(y-f)+C(L+2*f,y-u,L+2*f-u,y,L+f,y)+C(L+u,y,L,y-u,L,y-f)+V(base)+C(12,base-4,11,base-9,11,base-17)+V(g)+C(11,h+corner,11+corner,h,11+w,h)+H(left)+T(left+5,top+18)+C(left+8,top+6,left+10,top,left+25,top)+'Z';
+ let t=left+14,p=6+vary(2),hh=s===3?8:rad/1.055;
+ d+=P([[t+p,top+8],[160-t-p,top+8],[160-t,h-4],[t,h-4]],8+vary(2))+O(34,h+18,rad,hh)+O(126,h+18,rad,hh);
+ if(s===1||s===4)d+=B(59+a,100+b,42-2*a,8,5);
+ if(s===2)d+=B(71,h+14,18,8,4);
+ if(s===3)d+=B(62,96,36,13,4);break
+ }
+ case 'Bolt':d=P([[92+a,1,6],[85+b,62+c],[136+a,62+c,7],[61+a,159,7],[75+b,93+c],[23+a,93+c,7]],6);break;
+ case 'Umbrella':{let low=92+c,x=18-a,z=160-x;d='M'+x+' '+low+'C'+[x,low-63*k,80-62*k,29,80,29,80+62*k,29,z,low-63*k,z,low].map(fmt).join(' ')+'H87V126C87 154 44 154 44 126C44 117 57 117 57 126C57 137 74 137 74 126V'+low+'Z'+O(80,17,8+b/3);break}
+ case 'Wallet':{let e=84+a,y=76+b;d=P([[20,48,13],[38,48],[38,26],[110+a,26],[110+a,48],[140,48,13],[140,y],[e,y,13],[e,y+29,13],[140,y+29],[140,134,13],[20,134,13]],6)+O(e+16,y+14.5,7+c/2);if(s%2)d+=B(38,58,44+a,7,4);break}
+ case 'House':d=P([[80+a,19+b,5],[150,70,5],[135,72,4],[135,139,5],[100+b,139,2],[100+b,100+c,18],[62+b,100+c,18],[62+b,139,2],[25,139,5],[25,72,4],[10,70,5]],6);if(s%2)d+=O(80+a,66,10);break;
+ case 'Calendar':{let l=44+a;d=P([[21,33,11],[l-9,33,1],[l-9,18,10],[l+9,18,10],[l+9,33,1],[151-l,33,1],[151-l,18,10],[169-l,18,10],[169-l,33,1],[139,33,12],[139,142,12],[21,142,12]],11)+B(32,68,96,61,6);for(let i=0;i<(s?2+s:5);i++)d+=O(52+i%3*28,86+Math.floor(i/3)*26,9+c/3);break}
+ case 'Heart':d='M80 '+(41+b)+'C'+[57,9+a,12,20+a,12,61+b,12,89+c,32,109,72,137].join(' ')+'Q80 143 88 137C'+[128,109,148,89+c,148,61+b,148,20+a,103,9+a,80,41+b].join(' ')+'Z';if(s===2)d+=cross(80,80,.65);break;
+ case 'Shopping Bag':d=P([[27-a,50],[133+a,50],[141+a,141],[19-a,141]],13)+'M47 50C47 '+(3+b)+' 113 '+(3+b)+' 113 50H99C99 '+(21+b)+' 61 '+(21+b)+' 61 50Z';if(s%2)d+=O(53,69,6)+O(107,69,6);else d+='M51 72C51 '+(113+b)+' 109 '+(113+b)+' 109 72Q109 62 98 68C98 '+(98+b)+' 62 '+(98+b)+' 62 68Q51 62 51 72Z';break;
+ case 'Plane':d=P([[17,60+a],[29,48+a],[83,51],[119,16+b],[140,13+b],[147,22+b],[142,40+b],[108,77],[111,131-a],[99,143-a],[79,99],[50,123],[49,140],[38,148],[29,130],[11,121],[19,110],[37,109],[61,80]],6);break;
+ case 'Credit Card':d=B(10,30+b,140,100-2*b,18)+B(21,52+b,118,13,4)+B(28,97,33+a,12,6)+(s===1?'':O(123,103,9));break;
+ case 'Gift':d=B(16,55+b,57,29,7)+B(87,55+b,57,29,7)+B(23,90,50,51,7)+B(87,90,50,51,7)+'M81 51C11 60 35 '+(-8+a)+' 67 21Q75 27 80 39Q85 27 93 21C125 '+(-8+a)+' 149 60 81 51Z'+O(59,35,9,7)+O(101,35,9,7);break;
+ case 'Camera':d=P([[13,43],[47-a,43],[57-a,25],[103+a,25],[113+a,43],[147,43],[147,135],[13,135]],14)+O(80,88,29+b)+O(80,88,17+b)+O(124,62,6);break;
+ case 'Shield':d='M80 11L'+(138+a)+' 33V67Q'+(138+a)+' 124 80 149Q'+(22-a)+' 124 '+(22-a)+' 67V33Z'+(s===1?cross(80,78,.86):P([[47,74],[59,64],[74,80],[104,52],[115,64],[74,104]],6));break;
+ case 'Phone':d=B(37-a,10,86+2*a,140,21)+B(47-a,23+b,66+2*a,91,10)+O(80,132,8);break;
+ case 'Briefcase':d=B(12,47,136,88+b,14)+B(43-a,21,74+2*a,26,10)+B(57-a,32,46+2*a,14,4)+P([[22,77],[69,83],[69,78],[91,78],[91,83],[138,77],[138,87],[91,94],[91,103],[69,103],[69,94],[22,87]],4);break;
+ case 'Bank':d=P([[80,14+b],[152,55],[8,55]],7)+O(80,37+b,7)+B(16,123,128,18,8);for(let i=0;i<4;i++)d+=B(26+30*i,62,18,54,6+c);break;
+ case 'Lock':d=B(25-a,61,110+2*a,81,16)+'M42 61C42 '+(-2+b)+' 118 '+(-2+b)+' 118 61H102C102 '+(19+b)+' 58 '+(19+b)+' 58 61Z'+'M73 103C54 82 106 75 87 103L89 118H71Z';break;
+ case 'Bell':d='M70 29C70 10 90 10 90 29Q'+(124+a)+' 34 '+(124+a)+' 78Q124 96 139 109Q146 121 132 121H28Q14 121 21 109Q36 96 '+(36-a)+' 78Q'+(36-a)+' 34 70 29ZM62 128C62 151 98 151 98 128Z';break;
+ case 'Clock':d=O(80,80,67)+P([[73,34],[87,34],[87,76],[116+a,91+b],[109+a,104+b],[73,85]],7);break;
+ case 'Coffee':d=P([[23,50],[116,50],[116,109,27],[95,128,24],[44,128,24],[23,108,27]],9)+'M116 60H123C163 60 158 112 116 108V96C141 96 141 72 116 72Z'+B(44+a,19,10,24,5)+B(66+a,12,10,31,5)+B(88+a,19,10,24,5);break;
+ case 'Star':d=P(Array.from({length:10},(_,i)=>[80+Math.sin(i*Math.PI/5)*(i%2?36+a:76),85-Math.cos(i*Math.PI/5)*(i%2?36+a:76)]),7+b/2);break;
+ case 'Chat':d=P([[13,23],[147,23],[147,122],[80,122,5],[36,148,6],[36,122,3],[13,122]],25)+O(51,73,8+c/2)+O(80,73,8+c/2)+O(109,73,8+c/2);break;
+ case 'Pin':d='M80 150Q23 97 23 65C23 -6 137 -6 137 65Q137 97 80 150Z'+O(80,65,22+a);break;
+ case 'Headphones':d='M18 83C18 '+(-5+a)+' 142 '+(-5+a)+' 142 83V117Q142 135 124 135H110Q101 135 101 124V86Q101 77 111 77H127C127 '+(21+a)+' 33 '+(21+a)+' 33 77H49Q59 77 59 86V124Q59 135 50 135H36Q18 135 18 117Z';break;
+ case 'Suitcase':d=B(21,41,118,95,16)+B(48-a,19,64+2*a,22,8)+B(59-a,27,42+2*a,14,4)+B(46,58,12,60,6)+B(102,58,12,60,6)+B(36,136,16,9,4)+B(108,136,16,9,4);break;
+ case 'Ticket':d='M22 36H138Q149 36 149 47V64C127 64 127 96 149 96V113Q149 124 138 124H22Q11 124 11 113V96C33 96 33 64 11 64V47Q11 36 22 36Z'+[54,80,106].map(y=>O(96+a,y,6)).join('');break;
+ case 'Book':d='M74 39Q53 '+(18+a)+' 15 29V128Q48 116 74 136Z M86 39Q107 '+(18+a)+' 145 29V128Q112 116 86 136Z';break;
+ case 'Battery':d=B(10,42,130,76,14)+B(140,63,10,34,4)+B(21,53,108,54,7)+B(28,60,60+a*4,40,5);break;
+ case 'Cloud':d='M45 128C7 128 -3 76 31 66C38 '+(14+a)+' 115 '+(14+a)+' 120 59C165 59 166 128 119 128Z';break;
+ case 'Medical':d=O(80,80,67)+cross(80,80,1.32+b/25);break;case 'Plus':d=cross(80,80,2.1+b/25);break;
+ case 'Key':d='M95 16C147 -2 170 74 121 94Q109 98 90 93L37 146H15V121L66 70Q56 29 95 16Z'+O(113,47,15+c);break;
+ case 'Money':d=B(10,36,140,88,13)+O(80,80,25+b)+O(80,80,13+b)+O(34,80,7)+O(126,80,7);break;
+ case 'Receipt':d=P([[31,13],[129,13],[129,148],[113,136],[97,148],[80,136],[63,148],[47,136],[31,148]],5)+B(47,41,66,10,5)+B(47,65,66,10,5)+B(47,90,35+a,10,5);break;
+ case 'User':d=O(80,46,35+b)+'M20 133Q20 87 80 87Q140 87 140 133Q140 143 130 143H30Q20 143 20 133Z';break;
+ case 'Play':d=P([[31-a,11],[148,80],[31-a,149]],15+b);break;
+ case 'Email':d=B(12,31,136,98,15)+P([[24,46],[35,42],[80,74+a],[125,42],[136,46],[80,94+a]],5);break;
+ case 'Moon':d='M95 16C13 1 -15 120 67 143Q126 156 148 97C'+(84+a)+' 123 40 44 95 16Z';break;
+ case 'Paw':d='M41 104Q80 '+(37+a)+' 119 104C145 147 107 142 80 135C53 142 15 147 41 104Z'+O(28,73,15,18)+O(132,73,15,18)+O(58,40,17,20)+O(102,40,17,20);break;
+ case 'Diamond':d=P([[9,60],[41,23],[119,23],[151,60],[80,142]],7)+P([[53+a,65],[107-a,65],[80,114]],4);break;
+ case 'Flag':d=B(26,15,13,131,7)+'M39 29C72 '+(1+a)+' 105 43 140 20V93C107 119 70 73 39 101Z';break;
+ case 'Train':d=B(30,12,100,112,22)+B(41,30,78,46+c,8)+O(55,100,9)+O(105,100,9)+P([[42,126],[62,126],[49,147],[29,147]],4)+P([[98,126],[118,126],[131,147],[111,147]],4);break;
+ case 'Bus':d=B(26,13,108,122,20)+B(37,40,86,49,9)+O(49,111,10)+O(111,111,10)+B(55+a,22,50-2*a,9,4)+B(34,135,22,12,6)+B(104,135,22,12,6);break;
+ case 'Monyo O':d=O(80,80,69)+O(80,80,24+a,25+b);break;
+ case 'Sun':case 'Flower':{const sun=name==='Sun';d=O(80,80,32+a/2);for(let i=0;i<8;i++)d+=O(80+Math.cos(i*Math.PI/4)*55,80+Math.sin(i*Math.PI/4)*55,sun?10:19);break}
+ case 'Coin':d=O(80,80,68)+O(80,80,54+b)+O(80,80,45+b)+B(72,49+a,16,62-a*2,8);break;
+ case 'Smile':d=O(80,80,66)+O(57-a,61,9)+O(103+a,61,9)+'M43 94C43 135 117 135 117 94Q117 88 108 90C108 119 52 119 52 90Q43 88 43 94Z';break;
+ case 'Water':d='M80 9C65 31 27 64 27 93C27 164 133 164 133 93C133 64 95 31 80 9Z'+O(55,102,8+b/2);break;
+ case 'Check':d=P([[12,83],[32,63],[65,96+a],[126,30],[148,51],[65,135+a]],8+b);break;
+ case 'Folder':d=P([[12,28],[62+a,28],[82+a,46],[148,46],[148,132],[12,132]],13);break;
+ case 'Monitor':case 'Laptop':d=B(12,24,136,94,14)+B(23,35,114,72,7)+(name==='Monitor'?B(68-a,118,24+a*2,12,2)+B(45,130,70,10,6):B(7,124,146,13+c,6));break;
+ case 'Bag':d=B(22,29,116,114,27)+B(40,85,80,42,12)+B(48,96,64,22,8)+B(64,44,32+a,13,6)+B(59,15,42,14,6);break;
+ case 'Tag':d=P([[16,18],[85,18],[149,83],[83,149],[16,83]],11)+O(51,51,14+b);break;
+ case 'Cake':d=B(17,65,126,68,12)+B(26,91,108,11,5)+B(71,31+b,18,30-b,8)+O(80,18,8);break;
+ case 'Clockwise':d='M130 36L147 '+(21+a)+'V71H94L113 52C50 -7 -2 125 80 125C104 125 117 110 121 96H144C118 188 -14 148 18 54Q50 -14 130 36Z';break;
+ case 'Document':d=P([[31,12],[96,12],[129,45],[129,148],[31,148]],10)+B(47,65,66,10,5)+B(47,87,66,10,5)+B(47,109,35+a,10,5);break;
+ case 'Graduation Cap':d=P([[6,59],[80,24+a],[154,59],[80,94-a]],5)+'M35 83L80 '+(104-a)+'L125 83V111Q80 140 35 111Z'+B(137,71,11,51,5);break;
+ case 'Shopping Cart':d=P([[9,25],[33,25],[43,46],[150,46],[134,105],[47,105],[26,39],[9,39]],7)+B(64,65,50+a,12,6)+O(61,127,13)+O(118,127,13);break;
+ case 'Fuel':d=B(26,16,83,121,13)+B(37,29,61,40+a,6)+B(15,137,104,10,4)+'M109 84Q130 84 130 103C130 116 141 116 141 103V67H132L122 38L126 34L151 59V105C151 134 119 134 119 104Q119 95 109 95Z';break;
+ case 'Pill':d='M23 134C9 120 9 99 23 85L85 23C118 -10 170 42 137 75L75 137Q48 159 23 134Z'+P([[67,59],[94,32],[109,28],[131,49],[129,64],[101,94]],8+b);break;
+ case 'Building':d=B(29,11,102,137,12)+B(69,115,22,33,5);for(let i=0;i<6;i++)d+=B(47+i%2*39,28+Math.floor(i/2)*29,22+a/2,18,4);break;
+ case 'Sofa':d=B(28,32+b,104,56-b,16)+P([[13,68],[41,68],[41,94],[119,94],[119,68],[147,68],[147,126],[13,126]],9)+B(27,126,19,10,3)+B(114,126,19,10,3);break;
+ case 'Tree':d=P([[80,9],[125+a,67],[109,67],[145,119],[90,119],[90,149],[70,149],[70,119],[15,119],[51,67],[35-a,67]],6);break;
+ case 'Pizza':d='M80 148L16 46Q80 -4 144 46Z'+O(59-a,61,10)+O(102,59,9)+O(82,92+b,10);break;
+ case 'Apple':d='M80 49C46 30 13 51 24 96C37 148 58 150 80 141C102 150 123 148 136 96C147 51 114 30 80 49Z'+'M80 37Q80 9 '+(116+a)+' 12Q113 38 80 37Z';break;
+ case 'Truck':d=B(7,34+b,85,76-b,10)+P([[98,57],[128,57],[152,85],[152,110],[98,110]],6)+P([[106,67],[125,67],[138,84],[106,84]],4)+O(38,120,14)+O(122,120,14);break;
+ case 'Burger':d='M18 69C18 '+(11+a)+' 142 '+(11+a)+' 142 69Z'+B(12,76,136,21,11)+P([[19,104],[141,104],[141,133],[19,133]],13)+O(62,49,5)+O(98,49,5);break;
+ case 'Music':d=P([[50,40],[137,18],[137,111],[122,111],[122,51+a],[65,66+a],[65,125],[50,125]],5)+O(42,124,23,18)+O(114,110,23,18);break;
+ case 'Watch':d=B(33,35,94,90,25)+B(53+a,10,54-2*a,25,6)+B(53+a,125,54-2*a,25,6)+P([[73,51],[87,51],[87,78],[106,88],[99,100],[73,86]],5);break;
+ case 'Baby':d=O(80,82,63)+O(55,76,8)+O(105,76,8)+'M56 104C60 127 100 127 104 104Q104 98 96 100Q80 '+(120+a)+' 64 100Q56 98 56 104Z'+O(80,37,10);break;
+ case 'Globe':d=O(80,80,67)+B(24,74,112,12,5)+O(80,49+b,16,18)+O(80,111-b,16,18);break;
+ case 'Tools':d=P([[15,121],[80,56],[87,26],[120,12],[108,44],[117,53],[148,40],[135,74],[104,79],[40,145]],10)+O(38,121,8+c);break;
+ case 'Gamepad':d='M29 54C43 30 63 51 80 51C97 51 117 30 131 54Q172 148 127 124L102 104H58L33 124Q-12 148 29 54Z'+cross(52,77,.5)+O(106,84,7)+O(120,68,7+c/2);break;
+ case 'Wifi':d='M10 53Q80 -5 150 53L136 69Q80 22 24 69ZM36 82Q80 42 124 82L110 99Q80 71 50 99Z'+O(80,119,16+b);break;
+ case 'Location Map':d=P([[12,38],[51,21],[51,119+a],[12,136]],6)+P([[60,21],[100,38],[100,136],[60,119+a]],6)+P([[109,38],[148,21],[148,119+a],[109,136]],6);break;
+ case 'Rocket':d=P([[45,66],[104,17],[148,10],[141,57],[95,114],[91,133],[62,146],[61,111],[47,98],[14,97],[27,69]],9)+O(105,52,16+b)+P([[16,145],[22,115],[46,135]],5);break;
+ case 'Chart':d=B(17,89+a,33,50-a,8)+B(64,55+b,33,84-b,8)+B(111,19+c,33,120-c,8);break;
+ case 'Picture':d=B(13,25,134,110,18)+P([[25,120],[62,69],[85,93],[104,72+a],[136,120]],6)+O(109,51,11);break;
+ }
+ return d;
+}
+
+const N=448;
+function context(){
+ let c=document.createElement('canvas');c.width=c.height=N;return c.getContext('2d',{willReadFrequently:true})
+}
+function vectorWeight(path,w,curve){
+ if(w===50)return path;
+ const c=context(),p=new Path2D(path);c.scale(N/160,N/160);c.fill(p,'evenodd');c.lineJoin='round';c.lineWidth=.098*Math.abs(w-50);
+ if(w<50)c.globalCompositeOperation='destination-out';
+ c.stroke(p);
+ const a=c.getImageData(0,0,N,N).data,m=new Uint8Array(N*N);
+ for(let i=0;i<m.length;i++)m[i]=+(a[4*i+3]>127);
+ return trace(m,curve,.53,1.6,160/N,N/2,N/2)
+}
+function readPixels(img){
+ const ctx=context(),scale=(N-32)/Math.max(img.naturalWidth,img.naturalHeight),w=Math.max(1,Math.round(img.naturalWidth*scale)),h=Math.max(1,Math.round(img.naturalHeight*scale)),x=(N-w)>>1,y=(N-h)>>1;
+ ctx.imageSmoothingQuality='high';ctx.drawImage(img,x,y,w,h);
+ const a=ctx.getImageData(0,0,N,N).data,corners=[];
+ for(let i=0;i<7;i++)for(let j=0;j<7;j++)for(let X of [x+i,x+w-1-i])for(let Y of [y+j,y+h-1-j])corners.push(4*(Y*N+X));
+ const bg=[0,1,2,3].map(k=>corners.map(i=>a[i+k]).sort((a,b)=>a-b)[corners.length>>1]),values=new Uint8Array(N*N);
+ let max=1;
+ for(let j=y;j<y+h;j++)for(let i=x;i<x+w;i++){
+  let k=j*N+i,u=4*k,alpha=a[u+3],v=bg[3]<160?alpha:alpha/255*Math.max(Math.abs(bg[0]-a[u]),Math.abs(bg[1]-a[u+1]),Math.abs(bg[2]-a[u+2]));
+  max=Math.max(v,max);values[k]=v;
+ }
+ return {x,y,w,h,values,max}
+}
+function importPath({values,x,y,w,h,max},{weight,curve,detail,threshold,invert}){
+ let m=new Uint8Array(N*N),u=N,v=N,r=0,b=0,n=0;
+ for(let j=y;j<y+h;j++)for(let i=x;i<x+w;i++){
+  let k=j*N+i;
+  if((values[k]>max*threshold/100)!==invert){
+   n++;m[k]=1;u=Math.min(i,u);v=Math.min(j,v);r=Math.max(i,r);b=Math.max(j,b)
+  }
+ }
+ if(n<15)return '';
+ let z=136/Math.max(1+r-u,1+b-v);
+ return trace(spread(m,Math.round((weight-50)*.19)),curve,.65+(100-detail)*.034,2+curve*.097,z,(u+r+1)/2,(v+b+1)/2)
+}
+function spread(m,d){
+ if(!d)return m;
+ const a=new Int16Array(m.length);
+ for(let i=0;i<m.length;i++)a[i]=(!!m[i]===(d>0))?0:2500;
+ for(let i=N+1;i<a.length-N-1;i++)a[i]=Math.min(a[i],a[i-1]+3,a[i-N]+3,a[i-N-1]+4,a[i-N+1]+4);
+ for(let i=a.length-N-2;i>N;i--)a[i]=Math.min(a[i],a[i+1]+3,a[i+N]+3,a[i+N-1]+4,a[i+N+1]+4);
+ for(let i=0;i<a.length;i++)m[i]=+((a[i]<=3*Math.abs(d))===(d>0));
+ return m
+}
+function simplify(points,tolerance){
+ let m=0,max=0;
+ points.forEach(([x,y],i)=>{const d=(x-points[0][0])**2+(y-points[0][1])**2;if(d>max){m=i;max=d}});
+ let keep=new Uint8Array(points.length),stack=[[0,m],[m,points.length-1]];keep[0]=keep[m]=1;
+ while(stack.length){
+  let [a,b]=stack.pop(),[x,y]=points[a],u=points[b][0]-x,v=points[b][1]-y,dist=tolerance*tolerance*(u*u+v*v),pt=-1;
+  for(let i=a+1;i<b;i++){
+   let z=((points[i][0]-x)*v-(points[i][1]-y)*u)**2;
+   if(z>dist){dist=z;pt=i}
+  }
+  if(pt>=0){stack.push([a,pt],[pt,b]);keep[pt]=1}
+ }
+ return points.filter((p,i)=>keep[i])
+}
+function trace(m,curve,tol,radius,z,cx,cy){
+ const edges=new Map(),paths=[],{O,poly,soft,ratio}=pen(curve);
+ function add(u,v){const old=edges.get(u);edges.set(u,old===undefined?v:[old,v])}
+ for(let j=1;j<N-1;j++)for(let i=1;i<N-1;i++){
+  let p=j*N+i;if(!m[p])continue;
+  if(!m[p-N])add(p,p+1);if(!m[p+1])add(p+1,p+N+1);if(!m[p+N])add(p+N+1,p+N);if(!m[p-1])add(p+N,p)
+ }
+ for(const origin of edges.keys()){
+  let p=origin,pts=[],area=0,x0=N,y0=N,x1=0,y1=0;
+  do{
+   let x=p%N,y=Math.floor(p/N),q=edges.get(p);
+   if(q===undefined)break;
+   if(Array.isArray(q)){edges.set(p,q[0]);q=q[1]}else edges.delete(p);
+   pts.push([x,y]);x0=Math.min(x,x0);x1=Math.max(x,x1);y0=Math.min(y,y0);y1=Math.max(y,y1);area+=x*Math.floor(q/N)-y*(q%N);p=q
+  }while(p!==origin);
+  area=Math.abs(area)*.5;if(area<Math.max(11,tol*13))continue;
+  const width=x1-x0,height=y1-y0,fill=area/width/height,mx=(x0+x1)*.5,my=(y0+y1)*.5,q=width/height;
+  let oval=q>.63&&q<1.59&&fill>.72&&fill<.9;
+  if(oval){
+   let err=0;
+   for(const [x,y] of pts)err+=Math.abs(Math.hypot((x-mx)*2/width,(y-my)*2/height)-1);
+   oval=err/pts.length<.058;
+  }
+  let path;
+  if(oval)path=O(80+z*(mx-cx),80+z*(my-cy),width*z/2,z/2*(Math.abs(1-q)<.135?width/ratio:height));
+  else{
+   const a=simplify(pts.concat([pts[0]]),Math.max(1.1,tol/z*.54)).map(([x,y])=>[80+(x-cx)*z,80+(y-cy)*z]);
+   if(a.length<3)continue;
+   a.forEach((b,i)=>{
+    let c=a[(i+a.length-1)%a.length],d=a[(i+1)%a.length],l=Math.hypot(c[0]-b[0],c[1]-b[1]),r=Math.hypot(d[0]-b[0],d[1]-b[1]),ang=((c[0]-b[0])*(d[0]-b[0])+(c[1]-b[1])*(d[1]-b[1]))/(l*r);
+    b.push(ang<-.59?Math.min(l,r)*11/soft:radius);
+   });
+   path=poly(a,radius)
+  }
+  paths.push({path,area})
+ }
+ return paths.sort((a,b)=>b.area-a.area).slice(0,180).map(x=>x.path).join('')
+}
+
+// The first stop belongs to the wordmark. Only the second stop is user-defined.
+const BRAND_PINK='#ED89FF', DEFAULT_SECOND='#FF703A';
+function parseHex(value){
+  const str=String(value||'').trim().replace(/^#/,'').toUpperCase();
+  if(!/^(?:[0-9A-F]{3}|[0-9A-F]{6})$/.test(str))return null;
+  return '#'+(str.length===3?[...str].map(n=>n+n).join(''):str);
+}
+function svgOf(d,s,id='monyo',size=160){
+  let paint=BRAND_PINK,defs='';
+  if(s.fill==='gradient'){
+    const second=parseHex(s.secondary)||DEFAULT_SECOND;
+    const a=Number.isFinite(s.angle)?s.angle:205;
+    const curve=s.finish==='curved';
+    const tag=curve?'radialGradient':'linearGradient';
+    const params=curve?'cx="80" cy="10" r="122"':'x1="80" y1="42" x2="80" y2="125"';
+    const transform='rotate('+(a-180)+' 80 80)';
+    const stops='<stop offset="'+(curve?'19%':'0%')+'" stop-color="'+BRAND_PINK+'"/><stop offset="100%" stop-color="'+second+'"/>';
+    defs='<defs><'+tag+' id="'+id+'" gradientUnits="userSpaceOnUse" '+params+' gradientTransform="'+transform+'">'+stops+'</'+tag+'></defs>';
+    paint='url(#'+id+')';
+  }
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="'+size+'" height="'+size+'" viewBox="0 0 160 160" fill="none">'+defs+'<path fill="'+paint+'" fill-rule="evenodd" clip-rule="evenodd" d="'+d+'"/></svg>';
+}
+
+'use strict';
+const $=id=>document.getElementById(id);
+const all=(q,scope=root)=>[...scope.querySelectorAll(q)];
+const root=document.getElementById('monyoApp');
+/*! ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+ */
+const shapes={"Lock":"<rect width='18' height='11' x='3' y='11' rx='2' ry='2'/><path d='M7 11V7a5 5 0 0 1 10 0v4'/>","History":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/><path d=\"M12 7v5l4 2\"/>","Copy":"<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/>","Download":"<path d=\"M12 15V3\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m7 10 5 5 5-5\"/>","ChevronDown":"<path d=\"m6 9 6 6 6-6\"/>","Maximize":"<path d=\"M8 3H5a2 2 0 0 0-2 2v3\"/><path d=\"M21 8V5a2 2 0 0 0-2-2h-3\"/><path d=\"M3 16v3a2 2 0 0 0 2 2h3\"/><path d=\"M16 21h3a2 2 0 0 0 2-2v-3\"/>","Minus":"<path d=\"M5 12h14\"/>","Plus":"<path d=\"M5 12h14\"/><path d=\"M12 5v14\"/>","Scan":"<path d=\"M3 7V5a2 2 0 0 1 2-2h2\"/><path d=\"M17 3h2a2 2 0 0 1 2 2v2\"/><path d=\"M21 17v2a2 2 0 0 1-2 2h-2\"/><path d=\"M7 21H5a2 2 0 0 1-2-2v-2\"/>","CloudUpload":"<path d=\"M12 13v8\"/><path d=\"M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242\"/><path d=\"m8 17 4-4 4 4\"/>","CircleHelp":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"/><path d=\"M12 17h.01\"/>","Type":"<path d=\"M12 4v16\"/><path d=\"M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2\"/><path d=\"M9 20h6\"/>","Upload":"<path d=\"M12 3v12\"/><path d=\"m17 8-5-5-5 5\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/>","Dices":"<rect width=\"12\" height=\"12\" x=\"2\" y=\"10\" rx=\"2\" ry=\"2\"/><path d=\"m17.92 14 3.5-3.5a2.24 2.24 0 0 0 0-3l-5-4.92a2.24 2.24 0 0 0-3 0L10 6\"/><path d=\"M6 18h.01\"/><path d=\"M10 14h.01\"/><path d=\"M15 6h.01\"/><path d=\"M18 9h.01\"/>","Shuffle":"<path d=\"m18 14 4 4-4 4\"/><path d=\"m18 2 4 4-4 4\"/><path d=\"M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22\"/><path d=\"M2 6h1.972a4 4 0 0 1 3.6 2.2\"/><path d=\"M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45\"/>","FileImage":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><circle cx=\"10\" cy=\"12\" r=\"2\"/><path d=\"m20 17-1.296-1.296a2.41 2.41 0 0 0-3.408 0L9 22\"/>","X":"<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>","RotateCcw":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/>","ArrowLeftRight":"<path d=\"M8 3 4 7l4 4\"/><path d=\"M4 7h16\"/><path d=\"m16 21 4-4-4-4\"/><path d=\"M20 17H4\"/>","Waves":"<path d=\"M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1\"/><path d=\"M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1\"/><path d=\"M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1\"/>","LayoutGrid":"<rect width=\"7\" height=\"7\" x=\"3\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"14\" y=\"14\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"3\" y=\"14\" rx=\"1\"/>","Search":"<path d=\"m21 21-4.34-4.34\"/><circle cx=\"11\" cy=\"11\" r=\"8\"/>","Minimize":"<path d=\"M8 3v3a2 2 0 0 1-2 2H3\"/><path d=\"M21 8h-3a2 2 0 0 1-2-2V3\"/><path d=\"M3 16h3a2 2 0 0 1 2 2v3\"/><path d=\"M16 21v-3a2 2 0 0 1 2-2h3\"/>"};
+const icon=k=>'<svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+shapes[k]+'</svg>';
+all('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon));
+const defaults={name:'Car',seed:0,curve:65,weight:50,fill:'solid',secondary:DEFAULT_SECOND,angle:205,finish:'linear',threshold:42,detail:58,invert:false};
+let st={...defaults},source='text',fileData=null,currentPath='',previewTimer=0,noticeTimer,serial=0,format='svg';
+let zoom=100,dx=0,dy=0;
+const recent=[], fileCache=new Map();
+try{
+  const old=JSON.parse(localStorage.getItem('monyo-history-v1')||'[]');
+  // Keep prior drawings, translating their color settings to the current brand rule.
+  for(const item of old.slice(0,36)){
+    if(!item||item.fileId||!catalog.has(item.name)||![item.seed,item.curve,item.weight,item.angle].every(Number.isFinite))continue;
+    const {name,seed,curve,weight,angle}=item;
+    const gradient=item.fill==='gradient';
+    const secondary=parseHex(item.secondary)||(gradient?parseHex(item.colors?.[1]):null)||DEFAULT_SECOND;
+    recent.push({...defaults,name,seed,curve,weight,angle,fill:gradient?'gradient':'solid',secondary,finish:item.finish==='curved'?'curved':'linear'});
+  }
+}catch{}
+function tell(t){$('toast').textContent=t;$('toast').classList.add('show');clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>$('toast').classList.remove('show'),2250)}
+function error(el,t=''){el.hidden=!t;el.textContent=t}
+function pressed(el,yes){el.setAttribute('aria-pressed',String(yes))}
+function segments(id,value){for(const b of $(id).children)pressed(b,b.dataset.choice===value)}
+function choices(id,fn){for(const b of $(id).children)b.onclick=()=>{segments(id,b.dataset.choice);fn(b.dataset.choice)}}
+const seed=()=>Math.floor(Math.random()*2147483646)+1;
+function snapshot(){
+  if(!currentPath)return;
+  let item={...st};
+  if(st.fileId){item.savedPath=currentPath;fileCache.set(st.fileId,fileData)}
+  const same=recent.findIndex(r=>r.name===item.name&&r.seed===item.seed&&r.fileId===item.fileId&&r.curve===item.curve&&r.weight===item.weight&&r.fill===item.fill&&(item.fill==='solid'||(r.angle===item.angle&&r.finish===item.finish&&r.secondary===item.secondary))&&r.savedPath===item.savedPath);
+  if(same>=0)recent.splice(same,1);
+  recent.unshift(item);recent.length=Math.min(recent.length,36);
+  for(let id of fileCache.keys())if(!recent.some(v=>v.fileId===id))fileCache.delete(id);
+  try{localStorage.setItem('monyo-history-v1',JSON.stringify(recent.filter(x=>!x.fileId)))}catch{}
+}
+function design(s){
+  if(s.fileId)return fileData?importPath(fileData,s):s.savedPath;
+  const item=catalog.get(s.name);
+  if(!item)return '';
+  if(item.custom)return vectorWeight(master(s.name,s.seed,s.curve),s.weight,s.curve);
+  return '';
+}
+function render(refresh=true){
+  if(refresh)currentPath=design(st);
+
+  $('art').innerHTML=currentPath?svgOf(currentPath,st,'mainPaint'):'';$('art').setAttribute('aria-label',st.name);
+  $('copy').disabled=$('export').disabled=!currentPath;
+  if(st.fileId)error($('fileError'),currentPath?'':'No visible shape. Try a lower threshold or invert the selection.');
+}
+function renderSoon(){cancelAnimationFrame(previewTimer);previewTimer=requestAnimationFrame(()=>{render();previewTimer=0})}
+function tile(path,s,name,active,fn){
+  const b=document.createElement('button');b.className='tile';b.title=name;b.setAttribute('aria-label',name);
+  pressed(b,active);b.innerHTML=svgOf(path,s,'paint'+(++serial));b.onclick=fn;return b;
+}
+function strip(){
+  const n=clamp(Math.round(($('strip').clientWidth+10)/(innerWidth<940?77:109)),4,10);
+  $('strip').style.setProperty('--tiles',n);$('strip').replaceChildren();
+  for(const name of featured.slice(0,n)){
+    $('strip').append(tile(master(name,0,65),st,name,st.name===name&&!st.fileId,()=>select(name,false)));
+  }
+}
+let windowTimer;
+window.addEventListener('resize',()=>{clearTimeout(windowTimer);windowTimer=setTimeout(strip,75)});
+function chooseSource(mode){
+  source=mode;segments('source',mode);
+  $('promptForm').hidden=mode!=='text';$('uploads').hidden=mode!=='upload';
+  $('pickFile').hidden=!!st.fileId;$('uploadTools').hidden=!st.fileId;
+  if(st.fileId)$('changeFile').textContent=st.name;
+  if(mode==='text')error($('promptError'));
+  hideSuggestions();
+}
+choices('source',chooseSource);
+function sync(){
+  chooseSource(st.fileId?'upload':'text');$('prompt').value=st.fileId?'':st.name;
+  for(let range of all('.range'))setRange(range.dataset.for,st[range.dataset.for]);
+  $('invert').checked=!!st.invert;
+  updatePaint();render();strip();
+}
+function select(name,randomize){
+  if(!catalog.has(name))return;
+  snapshot();let newSeed=randomize?seed():0;
+  if(randomize&&name===st.name&&newSeed%4===st.seed%4)newSeed++;
+  st={...st,name,seed:newSeed};delete st.fileId;delete st.savedPath;fileData=null;
+  sync();snapshot();animateIcon();if(innerWidth<=800&&window.scrollY>140)window.scrollTo({top:0,behavior:'smooth'});
+}
+function animateIcon(){
+  if(!$('art').animate||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  $('art').animate([{opacity:.6,transform:'scale(.94)'},{opacity:1,transform:'scale(1)'}],{duration:230,easing:'cubic-bezier(.18,.82,.24,1)'});
+}
+function setRange(key,n){
+  const input=$(key);st[key]=clamp(Math.round(+n),+input.min,+input.max);input.value=$(key+'Num').value=st[key];
+  input.style.setProperty('--amount',((st[key]-input.min)/(input.max-input.min))*100+'%');
+}
+for(let range of all('.range')){
+  const key=range.dataset.for,label=range.dataset.label;
+  const min=key==='threshold'?1:0,max=key==='threshold'?99:100;
+  range.innerHTML='<div class="row"><label for="'+key+'">'+label+'</label><div class="value"><input aria-label="'+label+' percentage" type="number" id="'+key+'Num" min="'+min+'" max="'+max+'">%</div></div><input type="range" id="'+key+'" min="'+min+'" max="'+max+'" step="1">';
+  $(key).oninput=e=>{setRange(key,e.target.value);renderSoon()};
+  $(key+'Num').onchange=e=>{setRange(key,e.target.value||st[key]);render()};
+}
+$('resetShape').onclick=()=>{setRange('curve',65);setRange('weight',50);render();tell('Shape reset')};
+$('invert').onchange=e=>{st.invert=e.target.checked;render()};
+let activeSuggestion=-1,suggestions=[];
+function hideSuggestions(){
+  $('suggestions').hidden=true;$('prompt').setAttribute('aria-expanded','false');
+  $('prompt').removeAttribute('aria-activedescendant');activeSuggestion=-1;
+}
+function suggestionItems(){
+  const q=$('prompt').value.trim();error($('promptError'));hideSuggestions();if(!q)return;
+  suggestions=matches(q).slice(0,6);
+  if(!suggestions.length)return;
+  $('suggestions').replaceChildren();
+  for(let [i,item] of suggestions.entries()){
+    const b=document.createElement('button');b.type='button';b.id='suggestion'+i;b.setAttribute('role','option');
+    b.innerHTML=item.custom?svgOf(master(item.name,0,65),st,'preview'+i):icon(item.key);
+    b.append(document.createTextNode(item.name));
+    b.onpointerdown=e=>e.preventDefault();b.onclick=()=>{hideSuggestions();select(item.name,true)};
+    $('suggestions').append(b);
+  }
+  $('suggestions').hidden=false;$('prompt').setAttribute('aria-expanded','true');
+}
+$('prompt').oninput=suggestionItems;
+$('prompt').onfocus=e=>e.target.select();
+$('prompt').onblur=()=>setTimeout(hideSuggestions,120);
+$('prompt').onkeydown=e=>{
+  if(e.key==='Escape')hideSuggestions();
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+    e.preventDefault();
+    if($('suggestions').hidden)suggestionItems();
+    if($('suggestions').hidden)return;
+    activeSuggestion=(activeSuggestion+(e.key==='ArrowDown'?1:-1)+suggestions.length)%suggestions.length;
+    all('button',$('suggestions')).forEach((b,i)=>b.setAttribute('aria-selected',i===activeSuggestion));
+    $('prompt').setAttribute('aria-activedescendant','suggestion'+activeSuggestion);
+    $('suggestion'+activeSuggestion).scrollIntoView({block:'nearest'});
+  }
+};
+$('promptForm').onsubmit=e=>{
+  e.preventDefault();
+  const q=$('prompt').value.trim();
+  const name=activeSuggestion>=0?suggestions[activeSuggestion].name:resolveName(q);
+  hideSuggestions();
+  if(!name){error($('promptError'),q?'No match yet. Try a simpler noun, browse the library or upload an icon.':'Enter an icon name, like “car” or “wallet”.');return}
+  select(name,true);
+};
+$('random').onclick=()=>{let pool=featured.filter(n=>n!==st.name);select(pool[Math.floor(Math.random()*pool.length)],true)};
+function updatePaint(){
+  segments('fill',st.fill);
+  $('gradSettings').hidden=st.fill!=='gradient';
+  $('secondaryWell').value=st.secondary;
+  $('secondaryHex').value=st.secondary;
+  $('ramp').style.background='linear-gradient(90deg,'+BRAND_PINK+', '+st.secondary+')';
+  $('angle').value=st.angle;
+  $('dial').firstElementChild.style.transform='rotate('+st.angle+'deg)';
+  pressed($('finish'),st.finish==='curved');
+}
+function repaint(){updatePaint();render(false);strip()}
+choices('fill',v=>{st.fill=v;repaint()});
+$('secondaryWell').oninput=e=>{
+  st.secondary=parseHex(e.target.value)||DEFAULT_SECOND;
+  $('secondaryHex').value=st.secondary;
+  $('ramp').style.background='linear-gradient(90deg,'+BRAND_PINK+', '+st.secondary+')';
+  render(false);strip();
+};
+$('secondaryHex').onfocus=e=>e.target.select();
+$('secondaryHex').oninput=e=>{
+  const hex=parseHex(e.target.value);
+  if(!hex||e.target.value.trim().replace(/^#/,'').length!==6)return;
+  st.secondary=hex;
+  $('secondaryWell').value=hex;
+  $('ramp').style.background='linear-gradient(90deg,'+BRAND_PINK+', '+hex+')';
+  render(false);strip();
+};
+$('secondaryHex').onchange=e=>{
+  const hex=parseHex(e.target.value);
+  if(hex)st.secondary=hex;
+  else tell('Enter a valid hex color, like #FF703A.');
+  repaint();
+};
+$('secondaryHex').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();e.target.blur()}};
+$('reverse').onclick=()=>rotateGradient((st.angle+180)%360);
+$('finish').onclick=()=>{st.finish=st.finish==='curved'?'linear':'curved';repaint();tell(st.finish==='curved'?'Curved gradient':'Linear gradient')};
+function rotateGradient(a,fromField=false){
+  const n=Math.round(a);
+  st.angle=n>=0&&n<=360?n:((n%360)+360)%360;
+  $('dial').firstElementChild.style.transform='rotate('+st.angle+'deg)';
+  if(!fromField)$('angle').value=st.angle;
+  render(false);strip();
+}
+$('angle').oninput=e=>{if(e.target.value!=='')rotateGradient(+e.target.value,true)};
+$('angle').onchange=e=>rotateGradient(+e.target.value||0);
+$('dial').onpointerdown=e=>{e.preventDefault();$('dial').setPointerCapture(e.pointerId);dragAngle(e)};
+$('dial').onpointermove=e=>{if($('dial').hasPointerCapture(e.pointerId))dragAngle(e)};
+function dragAngle(e){let r=$('dial').getBoundingClientRect();rotateGradient(90+Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2)*180/Math.PI)}
+function showModal(title,content){
+  $('modalTitle').textContent=title;$('modalBody').innerHTML=content;
+  $('modal').showModal();$('modalBody').scrollTop=0;
+}
+$('close').onclick=()=>$('modal').close();
+$('modal').onclick=e=>{if(e.target===$('modal')&&!e.target.getBoundingClientRect().width)return;
+  if(e.target===$('modal')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('modal').close()}
+};
+$('help').onclick=()=>showModal('How it works','<p><strong>Start with a word.</strong> Enter a subject such as “car” and select Generate. Generate again for a new variation, or use the dice for a different subject. Common Portuguese words work too.</p><p><strong>Bring your own icon.</strong> Upload a simple SVG, PNG, JPG or WebP. High contrast and a clear background work best. Threshold separates the subject from the background. Detail keeps more of the original edges.</p><p><strong>Match the wordmark.</strong> The O curve control changes the smoothness of corners and counters. At 65% the curve approximates the 211 × 203 reference. Weight adjusts the thickness of the silhouette.</p><p><strong>Finish and export.</strong> Solid uses Monyo pink (#ED89FF). Choose Gradient to add one color. Click the second swatch or enter a hex value. Drag the dial to rotate and use the wave button to curve the gradient. The preview background stays out of exports.</p><p>Press F for a larger canvas. Zoom in and drag to pan.</p><p>The built-in library uses parametric drawings. Uploaded images stay in this tab.</p>');
+function libraryItem(el,item,s,path,fn){
+  const div=document.createElement('div');div.className='library-item';
+  const selected=el.id==='historyIcons'?s===recent[0]:st.name===item.name&&s.seed===st.seed;
+  const b=tile(path,s,item.name,selected,fn);
+  if(!path&&item.key){b.innerHTML=icon(item.key);b.style.color=BRAND_PINK;b.firstElementChild.setAttribute('stroke-width',3)}
+  const span=document.createElement('span');span.textContent=item.name;div.append(b,span);el.append(div);
+}
+$('browse').onclick=()=>{
+  showModal('Icon library','<label id="libSearch">'+icon('Search')+'<input type="search" id="findIcon" aria-label="Search icons" placeholder="Search icons" autocomplete="off"></label><div id="results"><div id="allIcons"></div><button id="loadMore" class="outline">Show more</button><p id="empty" hidden>No matches. Try another name or upload your own icon.</p></div>');
+  let list=[],done=0;
+  function page(){
+    for(let item of list.slice(done,done+40)){
+      let s={...st,name:item.name,weight:50,seed:0};delete s.fileId;
+      const path=item.custom?master(item.name,0,s.curve):'';
+      libraryItem($('allIcons'),item,s,path,()=>{$('modal').close();select(item.name,false)});
+    }
+    done+=40;$('loadMore').hidden=done>=list.length;$('empty').hidden=!!list.length;
+  }
+  function filter(){list=matches($('findIcon').value);done=0;$('allIcons').replaceChildren();$('results').scrollTop=0;page()}
+  $('findIcon').oninput=filter;$('loadMore').onclick=page;filter();$('findIcon').focus();
+};
+$('history').onclick=()=>{
+  snapshot();showModal('History','<div id="historyIcons"></div>');
+  for(const version of [...recent]){
+    const path=version.savedPath||design(version);
+    libraryItem($('historyIcons'),version,version,path,()=>{
+      snapshot();st={...version};fileData=fileCache.get(st.fileId)||null;
+      $('modal').close();sync();animateIcon();
+    });
+  }
+};
+async function imageFrom(blob){
+  const url=URL.createObjectURL(blob);
+  try{
+    const img=new Image();img.src=url;await img.decode();
+    if(!img.naturalWidth||!img.naturalHeight)throw Error('No image');
+    return img;
+  }finally{URL.revokeObjectURL(url)}
+}
+async function upload(file){
+  if(!file)return;
+  chooseSource('upload');error($('fileError'));
+  if(file.size>10*1024*1024){error($('fileError'),'Choose a file under 10 MB.');return}
+  if(!/\.(svg|png|jpe?g|webp)$/i.test(file.name)&&!/^image\/(svg\+xml|png|jpeg|webp)$/i.test(file.type)){error($('fileError'),'Choose an SVG, PNG, JPG or WebP icon.');return}
+  try{
+    let blob=file;
+    if(/\.svg$/i.test(file.name)||file.type==='image/svg+xml'){
+      const raw=await file.text();
+      if(/<!ENTITY/i.test(raw))throw Error('Invalid SVG');
+      const svg=new DOMParser().parseFromString(raw,'image/svg+xml').documentElement;
+      if(svg.localName!=='svg'||svg.querySelector('parsererror'))throw Error('Invalid SVG');
+      svg.querySelectorAll('script,foreignObject,iframe,audio,video,animate,animateTransform,animateMotion,set').forEach(el=>el.remove());
+      for(let el of [svg,...svg.querySelectorAll('*')])for(let attr of [...el.attributes]){
+        if(/^on/i.test(attr.name)||(attr.localName==='href'&&!/^(#|data:image\/(png|jpe?g|webp);)/i.test(attr.value)))el.removeAttribute(attr.name);
+      }
+      const width=parseFloat(svg.getAttribute('width')),height=parseFloat(svg.getAttribute('height'));
+      if(!svg.hasAttribute('viewBox')&&width&&height)svg.setAttribute('viewBox','0 0 '+width+' '+height);
+      let view=(svg.getAttribute('viewBox')||'').trim().split(/[ ,]+/).map(Number);
+      const ratio=view[2]&&view[3]?clamp(view[2]/view[3],.05,20):1;
+      svg.setAttribute('width',Math.round(Math.min(1,ratio)*1024));svg.setAttribute('height',Math.round(Math.min(1,1/ratio)*1024));
+      svg.setAttribute('xmlns','http://www.w3.org/2000/svg');
+      blob=new Blob([new XMLSerializer().serializeToString(svg)],{type:'image/svg+xml'});
+    }
+    const img=await imageFrom(blob), data=readPixels(img);
+    if(data.max<5){error($('fileError'),'No contrast found. Choose an icon with a clear background.');return}
+    snapshot();fileData=data;st={...st,seed:0,name:file.name.slice(0,100),fileId:Date.now()+'-'+seed(),threshold:42,detail:58,invert:false};delete st.savedPath;
+    sync();snapshot();animateIcon();if(innerWidth<=800)window.scrollTo({top:0,behavior:'smooth'});
+  }catch{error($('fileError'),'Could not read this image. Try a standalone SVG or a transparent PNG.')}
+}
+$('pickFile').onclick=$('changeFile').onclick=()=>$('file').click();
+$('file').onchange=e=>{upload(e.target.files[0]);e.target.value=''};
+$('removeFile').onclick=()=>{
+  snapshot();delete st.fileId;delete st.savedPath;fileData=null;st.name='Car';st.seed=0;
+  error($('fileError'));sync();chooseSource('upload');
+};
+for(let t of ['dragenter','dragover'])window.addEventListener(t,e=>{
+  if(!e.dataTransfer.types.includes('Files'))return;
+  e.preventDefault();$('dropCover').hidden=false;
+});
+window.addEventListener('dragleave',e=>{if(!e.relatedTarget)$('dropCover').hidden=true});
+window.addEventListener('drop',e=>{
+  e.preventDefault();$('dropCover').hidden=true;if(!e.dataTransfer.files.length)return;
+  if(root.classList.contains('expanded'))$('expand').click();
+  upload(e.dataTransfer.files[0]);
+});
+window.addEventListener('paste',e=>{const file=e.clipboardData?.files?.[0];if(file){e.preventDefault();upload(file)}});
+function position(){
+  let board=$('artboard'),limit=(zoom-100)*board.offsetWidth/180;
+  dx=clamp(dx,-Math.max(0,limit),Math.max(0,limit));dy=clamp(dy,-Math.max(0,limit),Math.max(0,limit));
+  board.style.setProperty('--x',dx+'px');board.style.setProperty('--y',dy+'px');
+  board.style.setProperty('--zoom',zoom/100);board.classList.toggle('can-pan',zoom>100);
+  $('zoomReset').textContent=zoom+'%';$('zoomIn').disabled=zoom>=350;$('zoomOut').disabled=zoom<=25;
+}
+function setZoom(n){zoom=clamp(Math.round(n),25,350);dx=dy=0;position()}
+$('zoomIn').onclick=()=>setZoom(zoom+25);$('zoomOut').onclick=()=>setZoom(zoom-25);
+$('zoomReset').onclick=()=>setZoom(100);
+$('fit').onclick=()=>setZoom(100*Math.min($('canvas').clientHeight*.85,$('canvas').clientWidth*.90)/$('artboard').offsetWidth);
+let pan;
+$('artboard').onpointerdown=e=>{if(zoom<=100)return;pan=[e.clientX-dx,e.clientY-dy];$('artboard').setPointerCapture(e.pointerId)};
+$('artboard').onpointermove=e=>{
+  if(!$('artboard').hasPointerCapture(e.pointerId)||!pan)return;
+  dx=e.clientX-pan[0];dy=e.clientY-pan[1];position();
+};
+$('expand').onclick=()=>{
+  const on=root.classList.toggle('expanded');pressed($('expand'),on);
+  $('expand').innerHTML='<i>'+icon(on?'Minimize':'Maximize')+'</i>';
+  $('expand').title=on?'Exit expanded view (Esc)':'Expand preview (F)';
+  $('expand').setAttribute('aria-label',$('expand').title);position();
+};
+for(let b of all('#backgrounds button'))b.onclick=()=>{
+  $('canvas').dataset.back=b.dataset.back;all('#backgrounds button').forEach(c=>pressed(c,b===c));
+};
+function exportMenu(show){
+  $('exportMenu').hidden=!show;$('export').setAttribute('aria-expanded',show);
+}
+$('export').onclick=()=>exportMenu($('exportMenu').hidden);
+document.addEventListener('click',e=>{
+  if(!$('export').parentElement.contains(e.target))exportMenu(false);
+  if(!$('promptForm').contains(e.target))hideSuggestions();
+});
+choices('format',f=>{
+  format=f;$('pngSizes').hidden=f==='svg';
+  $('exportInfo').textContent=f==='svg'?'Editable vector with a transparent background.':'Square PNG with a transparent background.';
+  $('download').lastElementChild.textContent='Download '+f.toUpperCase();
+});
+function makeSVG(dim=160){
+  return svgOf(currentPath,st,'monyo'+Math.random().toString(36).slice(2,10),dim);
+}
+$('copy').onclick=async()=>{
+  const data=makeSVG();snapshot();
+  try{await navigator.clipboard.writeText(data);tell('SVG copied')}
+  catch{
+    const field=document.createElement('textarea');field.value=data;field.style.position='fixed';field.style.left='-9999px';document.body.append(field);field.select();
+    let done=false;try{done=document.execCommand('copy')}catch{}field.remove();
+    if(done)tell('SVG copied');else{
+      showModal('Copy SVG','<p>Select and copy the SVG below.</p><textarea id="manualCopy" readonly></textarea>');
+      $('manualCopy').value=data;$('manualCopy').select();
+    }
+  }
+};
+$('download').onclick=async()=>{
+  const kind=format,dim=kind==='png'?+$('pngSize').value:160;
+  const name='monyo-'+(tidy(st.name.replace(/\.[a-z]+$/i,'')).replace(/ /g,'-')||'icon')+'.'+kind;
+  const sourceBlob=new Blob([makeSVG(dim)],{type:'image/svg+xml;charset=utf-8'});
+  exportMenu(false);snapshot();
+  try{
+    let blob=sourceBlob;
+    if(kind==='png'){
+      const img=await imageFrom(sourceBlob);
+      const c=document.createElement('canvas');c.width=c.height=dim;c.getContext('2d').drawImage(img,0,0,dim,dim);
+      blob=await new Promise(resolve=>c.toBlob(resolve,'image/png'));
+    }
+    const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;
+    document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),15000);
+    tell('Exported '+name);
+  }catch{tell('Export failed. Try a smaller size or SVG.')}
+};
+document.addEventListener('keydown',e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey||document.querySelector('dialog[open]'))return;
+  if(e.key==='Escape'){
+    exportMenu(false);hideSuggestions();if(root.classList.contains('expanded'))$('expand').click();
+  }
+  if(['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName))return;
+
+  if(e.key.toLowerCase()==='f')$('expand').click();
+  if(e.key==='+'||e.key==='=')$('zoomIn').click();
+  if(e.key==='-')$('zoomOut').click();
+  if(e.key==='0')setZoom(100);
+});
+window.addEventListener('pagehide',snapshot);
+$('showCode').onclick=()=>{
+ exportMenu(false);showModal('SVG code','<p>Copy the vector into Figma or save it as an SVG file.</p><textarea id="manualCopy" aria-label="SVG code" readonly></textarea><button class="primary" id="selectSVG">Select all</button>');
+ $('manualCopy').value=makeSVG();$('manualCopy').select();
+ $('selectSVG').onclick=()=>{$('manualCopy').focus();$('manualCopy').select()};
+};
+for(const b of all('button[aria-label]')){if(!b.title)b.title=b.getAttribute('aria-label')}
+if(window.ResizeObserver)new window.ResizeObserver(()=>{clearTimeout(windowTimer);windowTimer=setTimeout(strip,60)}).observe($('strip'));
+
+sync();position();
+
+})();document.getElementById('offline').onclick=()=>{const b=new Blob([exportDocument],{type:'text/html;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='Monyo-Icon-Studio.html';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),20000);document.getElementById('exportMenu').hidden=true;document.getElementById('export').setAttribute('aria-expanded','false');};</script></body></html>
