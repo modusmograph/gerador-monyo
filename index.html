@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+<title>Gradient generator</title>
+<meta name="claude:search" content="Gradient background generator for the monyo brand, with the logo fixed on top. Six animated looping shapes, controls for density, motion, gradient, heat and speed, and SVG, PNG or video output.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* layout: artwork fills the screen, compact controls below */
+:root{--bg:#FFFEE9;--fg:#140014;--line:#14001426;--pink:#E68BFB;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#140014;--fg:#FFFEE9;--line:#FFFEE92b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#140014;--fg:#FFFEE9;--line:#FFFEE92b;color-scheme:dark}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font:13px/1.4 "Inter",system-ui,sans-serif}
+.app{min-height:100%;box-sizing:border-box;display:flex;flex-direction:column;gap:10px;padding-block:14px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.stage{flex:1;min-height:260px;position:relative}
+canvas{position:absolute;inset:0;margin:auto;display:block}
+.bar{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;justify-content:center}
+.seg{display:flex;flex-wrap:wrap;justify-content:center;border:1px solid var(--line);border-radius:20px;padding:3px}
+button{font:inherit;color:inherit;background:none;border:0;border-radius:99px;padding:6px 12px;cursor:pointer}
+button:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+button:disabled{opacity:.3;cursor:default}
+.solid{border:1px solid var(--line);padding:8px 15px}
+#gen,#copy{background:var(--pink);color:#140014;border-color:var(--pink);font-weight:600}
+label{display:flex;align-items:center;gap:6px;font-size:12px}
+input[type=range]{width:90px;accent-color:var(--pink)}
+#msg{text-align:center;font-size:12px;min-height:1.4em;opacity:.65}
+#code{width:100%;height:70px;font:11px ui-monospace,monospace;box-sizing:border-box;background:var(--bg);color:var(--fg);border:1px solid var(--line)}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="stage"><canvas id="c" aria-label="Gradient background with the monyo logo"></canvas></div>
+  <div class="bar">
+    <div class="seg" id="shape" role="group" aria-label="Shape"><button data-v="stripes">Stripes</button><button data-v="waves">Waves</button><button data-v="arcs">Arcs</button><button data-v="circles">Circles</button><button data-v="rays">Rays</button><button data-v="mist">Mist</button></div>
+    <div class="seg" id="dir" role="group" aria-label="Direction"><button data-v="v">Vertical</button><button data-v="h">Horizontal</button><button data-v="d">Diagonal</button></div>
+    <div class="seg" id="fmt" role="group" aria-label="Format"><button data-v="16:9">16:9</button><button data-v="1:1">1:1</button><button data-v="4:5">4:5</button><button data-v="9:16">9:16</button></div>
+  </div>
+  <div class="bar">
+    <label>Density <input type="range" id="den" min="0" max="100" value="45"></label>
+    <label>Motion <input type="range" id="mov" min="0" max="100" value="75"></label>
+    <label>Gradient <input type="range" id="sua" min="0" max="100" value="70"></label>
+    <label>Heat <input type="range" id="cal" min="0" max="100" value="65"></label>
+    <label>Speed <input type="range" id="vel" min="1" max="3" step="1" value="1"></label>
+  </div>
+  <div class="bar">
+    <button class="solid" id="prev" disabled>Previous</button>
+    <button class="solid" id="gen">Generate</button>
+    <button class="solid" id="anim">Pause</button>
+    <button class="solid" id="copy">Copy SVG</button>
+    <button class="solid" id="dsvg" hidden>Download SVG</button>
+    <button class="solid" id="dpng" hidden>Download PNG</button>
+    <button class="solid" id="vid" hidden>Download video</button>
+  </div>
+  <div id="msg" aria-live="polite"></div>
+  <textarea id="code" aria-label="SVG code" readonly hidden></textarea>
+</div>
+<script>
+const LOGO=["M1099.4 0C1035.95 0 998.805 37.1485 998.805 96.6151C998.805 156.082 1033.51 193.23 1099.4 193.23C1165.29 193.23 1200 156.082 1200 96.6151C1200 37.1485 1163.54 0 1099.4 0ZM1099.4 130.43C1080.89 130.43 1065.87 115.286 1065.87 96.6151C1065.87 77.9443 1080.89 62.7998 1099.4 62.7998C1117.92 62.7998 1132.94 77.9443 1132.94 96.6151C1132.94 115.286 1117.92 130.43 1099.4 130.43Z", "M471.828 0C408.381 0 371.232 37.1485 371.232 96.6151C371.232 156.082 405.938 193.23 471.828 193.23C537.718 193.23 572.423 156.082 572.423 96.6151C572.423 37.1485 535.97 0 471.828 0ZM471.828 130.43C453.314 130.43 438.296 115.286 438.296 96.6151C438.296 77.9443 453.314 62.7998 471.828 62.7998C490.342 62.7998 505.36 77.9443 505.36 96.6151C505.36 115.286 490.342 130.43 471.828 130.43Z", "M685.013 0C622.404 0 586.812 36.2307 586.812 94.1997V185.984H653.877V92.9921C653.612 75.9636 668.224 61.3265 685.013 61.5921C701.803 61.3265 716.413 75.9636 716.15 92.9921V185.984H783.214V94.1997C783.214 36.2307 747.622 0 685.013 0Z", "M922.147 7.25391V51.9384C922.41 68.9669 907.799 83.604 891.009 83.3384C874.22 83.604 859.609 68.9669 859.873 51.9384V7.25391H792.809V50.7307C792.809 97.3718 815.874 129.931 857.478 140.873V185.992H924.542V140.873C966.146 129.931 989.206 97.3718 989.206 50.7307V7.25391H922.147Z", "M258.675 0C231.969 0 210.222 6.61814 194.006 18.6709C177.791 6.61814 156.043 0 129.337 0C102.632 0 80.8838 6.61814 64.6688 18.6709C48.4536 6.61814 26.7058 0 0 0V61.5921C16.79 61.3265 31.4003 75.9636 31.1368 92.9921V185.984H98.2008V92.9921C97.9374 75.9636 112.548 61.3265 129.337 61.5921C146.127 61.3265 160.737 75.9636 160.474 92.9921V185.984H227.538V92.9921C227.275 75.9636 241.885 61.3265 258.675 61.5921C275.464 61.3265 290.076 75.9636 289.811 92.9921V185.984H356.875V94.1998C356.875 36.2307 321.284 0 258.675 0Z"];
+const $=id=>document.getElementById(id), cv=$('c'), ctx=cv.getContext('2d');
+const TAU=Math.PI*2, LOOP=6000;
+const hex=c=>'#'+c.map(v=>Math.round(v).toString(16).padStart(2,'0')).join('');
+const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
+const lerp=(a,b,t)=>a+(b-a)*t;
+const mod=(a,n)=>((a%n)+n)%n;
+const PINK=[230,139,251], VIO=[198,105,250];
+let ORG, RED, soft=.7;
+function palette(heat){
+  const k=(soft,full)=>heat<=.65?mix(PINK,soft,heat/.65):mix(soft,full,(heat-.65)/.35);
+  ORG=k([247,142,88],[246,119,55]); RED=k([243,92,82],[242,48,41]);
+}
+/* color cycle: pink, orange, red, violet, pink */
+function cycle(){
+  const p=.09*(1-soft);
+  return [[0,PINK],[.27+p,PINK],[.43,ORG],[.52,RED],[.65,VIO],[.77-p,PINK],[1,PINK]];
+}
+function at(stops,x){
+  for(let i=1;i<stops.length;i++) if(x<=stops[i][0]){
+    const [a,ca]=stops[i-1],[b,cb]=stops[i];
+    return mix(ca,cb,b>a?(x-a)/(b-a):1);
+  }
+  return stops[stops.length-1][1];
+}
+/* stops of a repeating cycle between parameters a and b */
+function wave(a,b,period,phase=0){
+  const C=cycle(), sa=a/period+phase, sb=b/period+phase, span=sb-sa||1;
+  const out=[[0,at(C,mod(sa,1))]];
+  for(let k=Math.floor(sa);k<=sb;k++) for(let i=0;i<C.length-1;i++){
+    const s=k+C[i][0]; if(s>sa&&s<sb) out.push([(s-sa)/span,C[i][1]]);
+  }
+  out.push([1,at(C,mod(sb,1))]);
+  return out;
+}
+const lin=(x1,y1,x2,y2,s)=>({t:'l',c:[x1,y1,x2,y2],s});
+const rad=(x,y,r,s)=>({t:'r',c:[x,y,Math.max(r,1)],s});
+const poly=pts=>'M'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L')+'Z';
+const rect=(x,y,w,h)=>poly([[x,y],[x+w,y],[x+w,y+h],[x,y+h]]);
+const circle=(x,y,r)=>`M${(x-r).toFixed(1)} ${y.toFixed(1)}a${r.toFixed(1)} ${r.toFixed(1)} 0 1 0 ${(2*r).toFixed(1)} 0a${r.toFixed(1)} ${r.toFixed(1)} 0 1 0 ${(-2*r).toFixed(1)} 0Z`;
+function rng(seed){ let [a,b,c,d]=seed; const f=()=>{a|=0;b|=0;c|=0;d|=0;const t=(a+b|0)+d|0;d=d+1|0;a=b^b>>>9;b=c+(c<<3)|0;c=c<<21|c>>>11;c=c+t|0;return (t>>>0)/4294967296;}; for(let i=0;i<15;i++)f(); return f; }
+
+/* each shape returns a list of {d, f} in a w x h frame; t goes from 0 to 1 */
+const FORMS={
+  stripes(o,{w,h,R,rand,den,mv,t,v}){
+    const n=Math.max(4,Math.min(30,Math.round((5+den*15)*rand(.85,1.2)*Math.sqrt(w/h/1.78))));
+    const even=R()<.55, ws=Array.from({length:n},()=>even?1:rand(.45,1.7)), sum=ws.reduce((a,b)=>a+b,0);
+    const P=h*rand(1.15,1.5), shape=R(), f=rand(.6,2.2), ph=rand(0,TAU), k=rand(.45,1.1), sense=R()<.5?1:-1;
+    const offs=[]; let base=rand(.3,.7);
+    for(let i=0;i<n;i++){
+      if(i&&R()<.2) base+=rand(-.04,.04);
+      else if(shape<.45) base=.5+Math.sin(ph+i/n*TAU*f)*.34+rand(-.12,.12);
+      else base=R()<.2?rand(.75,1):rand(.12,.75);
+      offs.push(base*h+P*(.52+sense*t*v)+mv*h*.28*Math.sin(TAU*t*v+i*k));
+    }
+    let x=0;
+    for(let i=0;i<n;i++){
+      const cw=ws[i]/sum*w, off=offs[i], sl=rand(.14,.45), use=R()<.7;
+      let prev=i?offs[i-1]:off;
+      prev=off+(mod(prev-off+P/2,P)-P/2);
+      const piece=(xa,xb,oa,ob)=>{
+        const m=(ob-oa)/(xb-xa), q=1+m*m;
+        const ts=[0-oa,h-oa,0-oa-m*(xb-xa),h-oa-m*(xb-xa)], a=Math.min(...ts), b=Math.max(...ts);
+        o.push({d:rect(xa,0,xb-xa+.8,h),f:lin(xa-m*a/q,oa+a/q,xa-m*b/q,oa+b/q,wave(a,b,P))});
+      };
+      let x0=x;
+      if(i&&use&&Math.abs(off-prev)>h*.08){ piece(x,x+cw*sl,prev,off); x0=x+cw*sl; }
+      piece(x0,x+cw,off,off);
+      o.push({d:rect(x,0,cw,h),f:lin(x,0,x+cw,0,[[0,[255,255,255],.14],[.45,[255,255,255],0],[1,[96,24,170],.06]])});
+      x+=cw;
+    }
+  },
+  waves(o,{w,h,R,rand,den,mv,t,v}){
+    const L=Math.round(3+den*8), sp=h/L, K=3;
+    const f1=rand(.5,1.5), f2=rand(1.2,2.6), sense=R()<.5?1:-1, drift=rand(.3,1.1);
+    const P=Array.from({length:K},()=>({ph:rand(0,TAU),ph2:rand(0,TAU),a:rand(.7,1.35),tilt:rand(-.45,.45)}));
+    const A=h*(.02+mv*.13);
+    o.push({d:rect(0,0,w,h),f:lin(0,0,w*.3,h,wave(0,1,.9,.6))});
+    for(let j=-K*v-2;j<L+3;j++){
+      const q=P[mod(j,K)], y0=(j+t*v*K)*sp, pts=[];
+      for(let i=0;i<=72;i++){
+        const x=i/72*w, u=x/w*TAU;
+        pts.push([x,y0+A*q.a*Math.sin(u*f1+q.ph+sense*TAU*t*v+mod(j,K)*drift)+A*.45*Math.sin(u*f2+q.ph2-sense*TAU*t*v)]);
+      }
+      const top=y0-A*1.5, bot=y0+sp*1.6+A*1.5;
+      if(bot<-sp||top>h) continue;
+      pts.push([w,Math.max(h,bot)+sp],[0,Math.max(h,bot)+sp]);
+      const skew=q.tilt*(bot-top);
+      const C=cycle().map(([s,c])=>[s,c]);
+      o.push({d:poly(pts),f:lin(w/2-skew,top,w/2+skew,bot,C)});
+    }
+  },
+  arcs(o,{w,h,R,rand,den,mv,t,v}){
+    const cx=R()<.5?0:1, cy=R()<.7?1:0;
+    const C=[cx*w+(cx?1:-1)*rand(-.08,.3)*h, cy*h+(cy?1:-1)*rand(-.05,.3)*h];
+    const far=Math.max(...[[0,0],[w,0],[0,h],[w,h]].map(p=>Math.hypot(p[0]-C[0],p[1]-C[1])));
+    const K=3, n=Math.round(3+den*9), step=far/n, sense=R()<.7?1:-1;
+    const P=Array.from({length:K},(_,i)=>({a:rand(-.5,.5)+(i%2?Math.PI:0),p:rand(.8,1.25),ph:rand(0,1)}));
+    const mid=Math.atan2(h/2-C[1],w/2-C[0]);
+    const lo=-K*v-1, hi=n+K*v+2;
+    for(let j=hi;j>=lo;j--){
+      const i=mod(j,K), q=P[i], r=(j+sense*t*v*K+.3)*step;
+      if(r<=2||r>far+step*2) continue;
+      const ang=mid+Math.PI/2+q.a*.6+mv*.9*Math.sin(TAU*t*v+i*2.1);
+      const L=Math.min(r,far*.6), mx=C[0]+Math.cos(mid)*r*.7, my=C[1]+Math.sin(mid)*r*.7, dx=Math.cos(ang)*L, dy=Math.sin(ang)*L;
+      const d=circle(C[0],C[1],r);
+      o.push({d,f:lin(mx-dx,my-dy,mx+dx,my+dy,wave(0,1,q.p,q.ph))});
+      const inner=Math.max(0,(r-step)/r);
+      o.push({d,f:rad(C[0],C[1],r,[[0,PINK,.9],[inner,PINK,.85],[lerp(inner,1,.6),PINK,.1],[.985,VIO,.15],[1,VIO,.4]])});
+    }
+  },
+  circles(o,{w,h,R,rand,den,mv,t,v}){
+    const s=Math.min(w,h), n=Math.round(4+den*11);
+    o.push({d:rect(0,0,w,h),f:lin(0,0,w,h,wave(0,1,1.4,rand(0,1)+t*v))});
+    for(let i=0;i<n;i++){
+      const u=i/n, ph=rand(0,TAU), spin=R()<.5?1:-1, a0=rand(0,TAU);
+      const r=s*rand(.2,.62)*(1.25-u*.65)*(1+mv*.28*Math.sin(TAU*t*v+ph*2));
+      const x=rand(0,1)*w+mv*s*.25*Math.cos(TAU*t*v*spin+ph), y=rand(0,1)*h+mv*s*.25*Math.sin(TAU*t*v*spin+ph);
+      const a=a0+spin*TAU*t*v, dx=Math.cos(a)*r, dy=Math.sin(a)*r;
+      o.push({d:circle(x,y,r*1.35),f:rad(x,y,r*1.35,[[0,VIO,.25],[.7,VIO,.15],[1,VIO,0]])});
+      o.push({d:circle(x,y,r),f:lin(x-dx,y-dy,x+dx,y+dy,wave(0,1,rand(.9,1.3),rand(0,1)))});
+      o.push({d:circle(x,y,r),f:rad(x-dx*.3,y-dy*.3,r*1.3,[[0,[255,225,255],.28],[.5,PINK,0],[1,VIO,.25]])});
+    }
+  },
+  rays(o,{w,h,R,rand,den,mv,t,v}){
+    const F=[rand(-.1,1.1)*w, (R()<.65?rand(1.02,1.4):rand(-.4,-.02))*h];
+    const far=Math.max(...[[0,0],[w,0],[0,h],[w,h]].map(p=>Math.hypot(p[0]-F[0],p[1]-F[1])))*1.02;
+    const K=4, n=K*Math.round(5+den*9), da=TAU/n, sense=R()<.5?1:-1;
+    const P=far*rand(.55,.95), lobes=Math.round(rand(2,6)), amp=rand(.18,.4), ph=rand(0,TAU);
+    const q=Array.from({length:K},()=>rand(-.16,.16));
+    for(let j=0;j<n;j++){
+      const i=mod(j,K), a=(j+sense*t*v*K)*da, b=a+da*1.06;
+      const phase=q[i]+amp*Math.sin(a*lobes+ph)+mv*.2*Math.sin(TAU*t*v+a*2)-t*v;
+      const pt=x=>[F[0]+Math.cos(x)*far,F[1]+Math.sin(x)*far];
+      o.push({d:poly([F,pt(a),pt((a+b)/2),pt(b)]),f:rad(F[0],F[1],far,wave(0,far,P,phase))});
+      const m=(a+b)/2+Math.PI/2, e=far*da*.3;
+      o.push({d:poly([F,pt(a),pt(b)]),f:lin(F[0]+Math.cos(a)*far*.6,F[1]+Math.sin(a)*far*.6,F[0]+Math.cos(a)*far*.6+Math.cos(m)*e*2,F[1]+Math.sin(a)*far*.6+Math.sin(m)*e*2,[[0,[255,255,255],.13],[.6,[255,255,255],0],[1,[96,24,170],.09]])});
+    }
+  },
+  mist(o,{w,h,R,rand,den,mv,t,v}){
+    const s=Math.max(w,h), n=Math.round(7+den*13);
+    o.push({d:rect(0,0,w,h),f:lin(0,0,w,h,[[0,PINK],[.7,PINK],[1,VIO]])});
+    const cols=[ORG,PINK,RED,PINK,VIO,PINK,PINK];
+    for(let i=0;i<n;i++){
+      const c=cols[i%7], ph=rand(0,TAU), spin=R()<.5?1:-1, orbit=s*rand(.08,.3)*mv;
+      const x=rand(0,1)*w+orbit*Math.cos(TAU*t*v*spin+ph), y=rand(0,1)*h+orbit*Math.sin(TAU*t*v*spin+ph);
+      const r=s*rand(.2,.46)*(1.2-den*.35)*(1+mv*.3*Math.sin(TAU*t*v+ph*3));
+      const core=.55*(1-soft);
+      o.push({d:circle(x,y,r),f:rad(x,y,r,[[0,c,1],[core,c,.97],[lerp(core,1,.5),c,.55],[1,c,0]])});
+    }
+  }
+};
+const SIZES={'16:9':[1920,1080],'1:1':[1600,1600],'4:5':[1600,2000],'9:16':[1080,1920]};
+const state={shape:'stripes',dir:'v',fmt:'16:9',seed:null};
+let t=0, playing=false, raf=0, start=0, busy=false; const hist=[];
+const val=id=>$(id).value/100;
+const directional=()=>state.shape==='stripes'||state.shape==='waves';
+
+function scene(){
+  const [W,H]=SIZES[state.fmt], R=rng(state.seed), rand=(a,b)=>a+R()*(b-a);
+  soft=val('sua'); palette(val('cal'));
+  let w=W,h=H,m=[1,0,0,1,0,0];
+  const dir=directional()?state.dir:'v';
+  if(dir==='h'){ w=H; h=W; m=[0,1,-1,0,W,0]; }
+  if(dir==='d'){ const a=35*Math.PI/180, c=Math.cos(a), s=Math.sin(a);
+    w=W*c+H*s; h=W*s+H*c; m=[c,s,-s,c,W/2-(c*w/2-s*h/2),H/2-(s*w/2+c*h/2)]; }
+  const items=[];
+  FORMS[state.shape](items,{w,h,R,rand,den:val('den'),mv:val('mov'),t,v:+$('vel').value});
+  const k=W*.923/1200;
+  return {W,H,m,items,logo:[k,0,0,k,W*.0385,W*.0485]};
+}
+const rgba=(c,a=1)=>`rgba(${c.map(Math.round)},${a})`;
+function paint(scale){
+  const s=scene(), cw=Math.round(s.W*scale), ch=Math.round(s.H*scale);
+  if(cv.width!==cw||cv.height!==ch){cv.width=cw;cv.height=ch;}
+  const set=m=>ctx.setTransform(m[0]*scale,m[1]*scale,m[2]*scale,m[3]*scale,m[4]*scale,m[5]*scale);
+  ctx.setTransform(1,0,0,1,0,0); ctx.fillStyle=hex(PINK); ctx.fillRect(0,0,cw,ch);
+  set(s.m);
+  for(const {d,f} of s.items){
+    const c=f.c, g=f.t==='l'?ctx.createLinearGradient(...c):ctx.createRadialGradient(c[0],c[1],0,c[0],c[1],c[2]);
+    for(const [o,col,a] of f.s) g.addColorStop(Math.min(1,Math.max(0,o)),rgba(col,a));
+    ctx.fillStyle=g; ctx.fill(new Path2D(d));
+  }
+  set(s.logo); ctx.fillStyle='#fff';
+  for(const d of LOGO) ctx.fill(new Path2D(d));
+}
+function svg(){
+  const s=scene(), id='g'+state.seed[0].toString(36), n=v=>+v.toFixed(4);
+  let defs='', body='';
+  s.items.forEach(({d,f},i)=>{
+    const c=f.c.map(n), stops=f.s.map(([o,col,a])=>`<stop offset="${n(o)}" stop-color="${hex(col)}"${a!==undefined&&a<1?` stop-opacity="${n(a)}"`:''}/>`).join('');
+    defs+=f.t==='l'
+      ?`<linearGradient id="${id}-${i}" x1="${c[0]}" y1="${c[1]}" x2="${c[2]}" y2="${c[3]}" gradientUnits="userSpaceOnUse">${stops}</linearGradient>`
+      :`<radialGradient id="${id}-${i}" cx="${c[0]}" cy="${c[1]}" r="${c[2]}" gradientUnits="userSpaceOnUse">${stops}</radialGradient>`;
+    body+=`<path d="${d}" fill="url(#${id}-${i})"/>`;
+  });
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${s.W}" height="${s.H}" viewBox="0 0 ${s.W} ${s.H}" fill="none"><rect width="${s.W}" height="${s.H}" fill="${hex(PINK)}"/><g id="background" transform="matrix(${s.m.map(n).join(' ')})">${body}</g><g id="logo" transform="matrix(${s.logo.map(n).join(' ')})">${LOGO.map(d=>`<path d="${d}" fill="#ffffff"/>`).join('')}</g><defs>${defs}</defs></svg>`;
+}
+function fit(){
+  const box=cv.parentElement.getBoundingClientRect(), [W,H]=SIZES[state.fmt];
+  const cw=Math.min(box.width,box.height*W/H), ch=cw*H/W;
+  cv.style.width=cw+'px'; cv.style.height=ch+'px';
+  return Math.min(1,cw*Math.min(2,window.devicePixelRatio||1)/W);
+}
+let scale=.5;
+function show(){ scale=fit(); paint(scale); $('code').hidden=true; }
+function sync(){
+  for(const k of ['shape','dir','fmt']) for(const b of $(k).children){
+    b.setAttribute('aria-pressed',b.dataset.v===state[k]); b.disabled=k==='dir'&&!directional(); }
+  $('prev').disabled=!hist.length;
+}
+function play(on){
+  playing=on; cancelAnimationFrame(raf); $('anim').textContent=on?'Pause':'Animate';
+  if(!on) return;
+  const dur=LOOP; start=performance.now()-t*dur;
+  const tick=now=>{ if(!playing) return; t=mod(now-start,dur)/dur; paint(scale); raf=requestAnimationFrame(tick); };
+  raf=requestAnimationFrame(tick);
+}
+const snap=()=>({...state,sl:['den','mov','sua','cal','vel'].map(k=>$(k).value)});
+function gen(){
+  if(state.seed){ hist.push(snap()); if(hist.length>50) hist.shift(); }
+  state.seed=Array.from(crypto.getRandomValues(new Uint32Array(4)));
+  sync(); show(); $('msg').textContent='Press space for a new background.';
+}
+$('gen').onclick=()=>{ if(!busy) gen(); };
+$('anim').onclick=()=>{ if(!busy) play(!playing); };
+$('prev').onclick=()=>{ if(busy) return; const {sl,...s}=hist.pop(); Object.assign(state,s);
+  ['den','mov','sua','cal','vel'].forEach((k,i)=>$(k).value=sl[i]); sync(); show(); };
+for(const k of ['shape','dir','fmt']) $(k).onclick=e=>{ const v=e.target.dataset.v; if(!v||busy) return; state[k]=v; sync(); show(); };
+for(const k of ['den','mov','sua','cal','vel']) $(k).oninput=()=>{ if(!busy) show(); };
+addEventListener('keydown',e=>{ if(e.code==='Space'&&!e.repeat&&e.target.tagName!=='BUTTON'){ e.preventDefault(); if(!busy) gen(); } });
+$('copy').onclick=async()=>{
+  if(busy) return; play(false); const code=svg();
+  try{ await navigator.clipboard.writeText(code); $('msg').textContent='SVG copied. Paste into Figma with Ctrl+V or Cmd+V.'; }
+  catch(e){ $('code').hidden=false; $('code').value=code; $('code').select(); $('msg').textContent='Copy the selected code below and paste it into Figma.'; }
+};
+gen(); new ResizeObserver(()=>{ if(!busy) show(); }).observe(cv.parentElement);
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches) play(true);
+(async()=>{
+  const downloads=await window.claude?.use?.('downloads') || {save({filename,data}){
+    const url=URL.createObjectURL(data instanceof Blob?data:new Blob([data],{type:'image/svg+xml'}));
+    const link=Object.assign(document.createElement('a'),{href:url,download:filename});
+    document.body.append(link); link.click(); link.remove(); setTimeout(()=>URL.revokeObjectURL(url),10000);
+  }};
+  const name=ext=>`monyo-${state.shape}-${state.fmt.replace(':','x')}-${state.seed[0].toString(16)}.${ext}`;
+  const save=async(filename,data)=>{ try{ await downloads.save({filename,data}); }
+    catch(e){ $('msg').textContent='The file was not saved. Click download to try again.'; } };
+  $('dsvg').hidden=false; $('dpng').hidden=false;
+  $('dsvg').onclick=()=>{ if(!busy) save(name('svg'),svg()); };
+  $('dpng').onclick=()=>{ if(busy) return; const file=name('png'); paint(2);
+    cv.toBlob(async b=>{ paint(scale); await save(file,b); },'image/png'); };
+  const type=window.MediaRecorder&&cv.captureStream&&['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm'].find(x=>MediaRecorder.isTypeSupported(x));
+  if(!type) return;
+  $('vid').hidden=false;
+  $('vid').onclick=()=>{
+    if(busy) return; busy=true; play(false); t=0; const prev=scale; scale=1; paint(1);
+    const file=name(type.startsWith('video/mp4')?'mp4':'webm'), chunks=[];
+    const rec=new MediaRecorder(cv.captureStream(30),{mimeType:type,videoBitsPerSecond:18e6});
+    rec.ondataavailable=e=>chunks.push(e.data);
+    rec.onstop=async()=>{ busy=false; scale=prev; t=0; show(); play(true); await save(file,new Blob(chunks,{type})); };
+    $('msg').textContent='Recording the loop. Keep this tab visible for 6 seconds.';
+    rec.start(); play(true); setTimeout(()=>rec.stop(),LOOP);
+  };
+})();
+</script>
+</body>
+</html>
