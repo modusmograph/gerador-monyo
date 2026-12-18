@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>body{margin:0}[hidden]{display:none!important}</style>
 <title>Gradient generator</title>
-<meta name="claude:search" content="Gradient background generator for the monyo brand, with the logo fixed on top. Six animated looping shapes, controls for density, motion, gradient, heat and speed, and SVG, PNG or video output.">
+<meta name="claude:search" content="Gradient background generator for the monyo brand, with the logo fixed on top, plus rotation and turbulent distortion. Six animated looping shapes, controls for density, motion, gradient, heat and speed, and SVG, PNG or video output.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 /* layout: artwork fills the screen, compact controls below */
@@ -45,10 +45,14 @@ input[type=range]{width:90px;accent-color:var(--pink)}
     <label>Gradient <input type="range" id="sua" min="0" max="100" value="70"></label>
     <label>Heat <input type="range" id="cal" min="0" max="100" value="65"></label>
     <label>Speed <input type="range" id="vel" min="1" max="3" step="1" value="1"></label>
+    <label>Rotation <input type="range" id="rot" min="0" max="360" value="0"></label>
+    <label>Distortion <input type="range" id="dis" min="0" max="100" value="0"></label>
+    <label>Turbulence <input type="range" id="siz" min="0" max="100" value="50"></label>
   </div>
   <div class="bar">
     <button class="solid" id="prev" disabled>Previous</button>
     <button class="solid" id="gen">Generate</button>
+    <button class="solid" id="tlogo" aria-pressed="true">Logo</button>
     <button class="solid" id="anim">Pause</button>
     <button class="solid" id="copy">Copy SVG</button>
     <button class="solid" id="dsvg" hidden>Download SVG</button>
@@ -212,7 +216,7 @@ const FORMS={
   }
 };
 const SIZES={'16:9':[1920,1080],'1:1':[1600,1600],'4:5':[1600,2000],'9:16':[1080,1920]};
-const state={shape:'stripes',dir:'v',fmt:'16:9',seed:null};
+const state={shape:'stripes',dir:'v',fmt:'16:9',seed:null,logo:true};
 let t=0, playing=false, raf=0, start=0, busy=false; const hist=[];
 const val=id=>$(id).value/100;
 const directional=()=>state.shape==='stripes'||state.shape==='waves';
@@ -220,29 +224,78 @@ const directional=()=>state.shape==='stripes'||state.shape==='waves';
 function scene(){
   const [W,H]=SIZES[state.fmt], R=rng(state.seed), rand=(a,b)=>a+R()*(b-a);
   soft=val('sua'); palette(val('cal'));
-  let w=W,h=H,m=[1,0,0,1,0,0];
   const dir=directional()?state.dir:'v';
-  if(dir==='h'){ w=H; h=W; m=[0,1,-1,0,W,0]; }
-  if(dir==='d'){ const a=35*Math.PI/180, c=Math.cos(a), s=Math.sin(a);
-    w=W*c+H*s; h=W*s+H*c; m=[c,s,-s,c,W/2-(c*w/2-s*h/2),H/2-(s*w/2+c*h/2)]; }
+  const ang=({v:0,h:90,d:35}[dir]+(+$('rot').value))*Math.PI/180, c=Math.cos(ang), sn=Math.sin(ang);
+  const w=W*Math.abs(c)+H*Math.abs(sn), h=W*Math.abs(sn)+H*Math.abs(c);
+  const m=[c,sn,-sn,c,W/2-(c*w/2-sn*h/2),H/2-(sn*w/2+c*h/2)];
   const items=[];
   FORMS[state.shape](items,{w,h,R,rand,den:val('den'),mv:val('mov'),t,v:+$('vel').value});
   const k=W*.923/1200;
   return {W,H,m,items,logo:[k,0,0,k,W*.0385,W*.0485]};
 }
 const rgba=(c,a=1)=>`rgba(${c.map(Math.round)},${a})`;
+const FS=`precision highp float;
+uniform sampler2D tex; uniform vec2 res,off; uniform float amt,freq,evo;
+float hs(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float vn(vec2 p){vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f);
+  return mix(mix(hs(i),hs(i+vec2(1.,0.)),f.x),mix(hs(i+vec2(0.,1.)),hs(i+vec2(1.,1.)),f.x),f.y);}
+float fbm(vec2 p){float s=0.,a=.5; for(int i=0;i<3;i++){s+=a*vn(p);p=p*2.03+vec2(17.3,9.1);a*=.5;} return s;}
+void main(){
+  vec2 uv=gl_FragCoord.xy/res;
+  vec2 p=uv*vec2(res.x/res.y,1.)*freq+off, e=vec2(cos(evo),sin(evo))*1.3;
+  vec2 d=vec2(fbm(p+e),fbm(p+e.yx+vec2(5.2,1.3)))-.47;
+  vec2 q=(uv-.5)*(1.-amt*.24)+.5+d*amt*.26;
+  gl_FragColor=texture2D(tex,q);
+}`;
+const dstC=document.createElement('canvas'), tmpC=document.createElement('canvas'), GP={};
+let G=null, glFail=false;
+function glInit(){
+  if(G) return true; if(glFail) return false;
+  try{
+    const g=dstC.getContext('webgl',{preserveDrawingBuffer:true,alpha:false,antialias:false}); if(!g) throw new Error('no webgl');
+    const mk=(t,src)=>{const x=g.createShader(t); g.shaderSource(x,src); g.compileShader(x); if(!g.getShaderParameter(x,g.COMPILE_STATUS)) throw new Error(g.getShaderInfoLog(x)); return x;};
+    const pr=g.createProgram(); g.attachShader(pr,mk(g.VERTEX_SHADER,'attribute vec2 v;void main(){gl_Position=vec4(v,0.,1.);}')); g.attachShader(pr,mk(g.FRAGMENT_SHADER,FS));
+    g.linkProgram(pr); if(!g.getProgramParameter(pr,g.LINK_STATUS)) throw new Error('link failed'); g.useProgram(pr);
+    g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer()); g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);
+    g.enableVertexAttribArray(0); g.vertexAttribPointer(0,2,g.FLOAT,false,0,0);
+    for(const k of ['tex','res','off','amt','freq','evo']) GP[k]=g.getUniformLocation(pr,k);
+    g.bindTexture(g.TEXTURE_2D,g.createTexture());
+    for(const [a,b] of [[g.TEXTURE_MIN_FILTER,g.LINEAR],[g.TEXTURE_MAG_FILTER,g.LINEAR],[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE]]) g.texParameteri(g.TEXTURE_2D,a,b);
+    g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL,true); G=g; return true;
+  }catch(e){ glFail=true; $('dis').disabled=true; $('siz').disabled=true; console.error(e); return false; }
+}
+const distorting=()=>val('dis')>0&&glInit();
+function distort(src,w,h){
+  if(dstC.width!==w||dstC.height!==h){dstC.width=w;dstC.height=h;}
+  const g=G; g.viewport(0,0,w,h); g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,src);
+  g.uniform1i(GP.tex,0); g.uniform2f(GP.res,w,h); g.uniform2f(GP.off,(state.seed[1]%1000)/37,(state.seed[2]%1000)/37);
+  g.uniform1f(GP.amt,val('dis')); g.uniform1f(GP.freq,lerp(5,.6,val('siz'))); g.uniform1f(GP.evo,TAU*t*(+$('vel').value));
+  g.drawArrays(g.TRIANGLES,0,3); return dstC;
+}
+function drawBg(g,sc,s){
+  const set=m=>g.setTransform(m[0]*sc,m[1]*sc,m[2]*sc,m[3]*sc,m[4]*sc,m[5]*sc);
+  g.setTransform(1,0,0,1,0,0); g.fillStyle=hex(PINK); g.fillRect(0,0,Math.ceil(s.W*sc),Math.ceil(s.H*sc));
+  set(s.m);
+  for(const {d,f} of s.items){
+    const c=f.c, gr=f.t==='l'?g.createLinearGradient(...c):g.createRadialGradient(c[0],c[1],0,c[0],c[1],c[2]);
+    for(const [o,col,a] of f.s) gr.addColorStop(Math.min(1,Math.max(0,o)),rgba(col,a));
+    g.fillStyle=gr; g.fill(new Path2D(d));
+  }
+}
+/* background after displacement, or null when distortion is off */
+function bgCanvas(sc,s){
+  if(!distorting()) return null;
+  const w=Math.round(s.W*sc), h=Math.round(s.H*sc);
+  if(tmpC.width!==w||tmpC.height!==h){tmpC.width=w;tmpC.height=h;}
+  drawBg(tmpC.getContext('2d'),sc,s); return distort(tmpC,w,h);
+}
 function paint(scale){
   const s=scene(), cw=Math.round(s.W*scale), ch=Math.round(s.H*scale);
   if(cv.width!==cw||cv.height!==ch){cv.width=cw;cv.height=ch;}
-  const set=m=>ctx.setTransform(m[0]*scale,m[1]*scale,m[2]*scale,m[3]*scale,m[4]*scale,m[5]*scale);
-  ctx.setTransform(1,0,0,1,0,0); ctx.fillStyle=hex(PINK); ctx.fillRect(0,0,cw,ch);
-  set(s.m);
-  for(const {d,f} of s.items){
-    const c=f.c, g=f.t==='l'?ctx.createLinearGradient(...c):ctx.createRadialGradient(c[0],c[1],0,c[0],c[1],c[2]);
-    for(const [o,col,a] of f.s) g.addColorStop(Math.min(1,Math.max(0,o)),rgba(col,a));
-    ctx.fillStyle=g; ctx.fill(new Path2D(d));
-  }
-  set(s.logo); ctx.fillStyle='#fff';
+  const bg=bgCanvas(scale,s);
+  if(bg){ ctx.setTransform(1,0,0,1,0,0); ctx.drawImage(bg,0,0); } else drawBg(ctx,scale,s);
+  if(!state.logo) return;
+  ctx.setTransform(s.logo[0]*scale,0,0,s.logo[3]*scale,s.logo[4]*scale,s.logo[5]*scale); ctx.fillStyle='#fff';
   for(const d of LOGO) ctx.fill(new Path2D(d));
 }
 function svg(){
@@ -255,7 +308,10 @@ function svg(){
       :`<radialGradient id="${id}-${i}" cx="${c[0]}" cy="${c[1]}" r="${c[2]}" gradientUnits="userSpaceOnUse">${stops}</radialGradient>`;
     body+=`<path d="${d}" fill="url(#${id}-${i})"/>`;
   });
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${s.W}" height="${s.H}" viewBox="0 0 ${s.W} ${s.H}" fill="none"><rect width="${s.W}" height="${s.H}" fill="${hex(PINK)}"/><g id="background" transform="matrix(${s.m.map(n).join(' ')})">${body}</g><g id="logo" transform="matrix(${s.logo.map(n).join(' ')})">${LOGO.map(d=>`<path d="${d}" fill="#ffffff"/>`).join('')}</g><defs>${defs}</defs></svg>`;
+  let bgPart=`<g id="background" transform="matrix(${s.m.map(n).join(' ')})">${body}</g>`, baked=false;
+  if(distorting()){ const bg=bgCanvas(1,s);
+    if(bg){ bgPart=`<image id="background" width="${s.W}" height="${s.H}" xlink:href="${bg.toDataURL('image/jpeg',.93)}"/>`; baked=true; } }
+  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${s.W}" height="${s.H}" viewBox="0 0 ${s.W} ${s.H}" fill="none"><rect width="${s.W}" height="${s.H}" fill="${hex(PINK)}"/>${bgPart}${state.logo?`<g id="logo" transform="matrix(${s.logo.map(n).join(' ')})">${LOGO.map(d=>`<path d="${d}" fill="#ffffff"/>`).join('')}</g>`:''}<defs>${baked?'':defs}</defs></svg>`;
 }
 function fit(){
   const box=cv.parentElement.getBoundingClientRect(), [W,H]=SIZES[state.fmt];
@@ -268,7 +324,7 @@ function show(){ scale=fit(); paint(scale); $('code').hidden=true; }
 function sync(){
   for(const k of ['shape','dir','fmt']) for(const b of $(k).children){
     b.setAttribute('aria-pressed',b.dataset.v===state[k]); b.disabled=k==='dir'&&!directional(); }
-  $('prev').disabled=!hist.length;
+  $('tlogo').setAttribute('aria-pressed',state.logo); $('prev').disabled=!hist.length;
 }
 function play(on){
   playing=on; cancelAnimationFrame(raf); $('anim').textContent=on?'Pause':'Animate';
@@ -277,22 +333,23 @@ function play(on){
   const tick=now=>{ if(!playing) return; t=mod(now-start,dur)/dur; paint(scale); raf=requestAnimationFrame(tick); };
   raf=requestAnimationFrame(tick);
 }
-const snap=()=>({...state,sl:['den','mov','sua','cal','vel'].map(k=>$(k).value)});
+const snap=()=>({...state,sl:['den','mov','sua','cal','vel','rot','dis','siz'].map(k=>$(k).value)});
 function gen(){
   if(state.seed){ hist.push(snap()); if(hist.length>50) hist.shift(); }
   state.seed=Array.from(crypto.getRandomValues(new Uint32Array(4)));
   sync(); show(); $('msg').textContent='Press space for a new background.';
 }
 $('gen').onclick=()=>{ if(!busy) gen(); };
+$('tlogo').onclick=()=>{ if(busy) return; state.logo=!state.logo; sync(); show(); };
 $('anim').onclick=()=>{ if(!busy) play(!playing); };
 $('prev').onclick=()=>{ if(busy) return; const {sl,...s}=hist.pop(); Object.assign(state,s);
-  ['den','mov','sua','cal','vel'].forEach((k,i)=>$(k).value=sl[i]); sync(); show(); };
+  ['den','mov','sua','cal','vel','rot','dis','siz'].forEach((k,i)=>$(k).value=sl[i]); sync(); show(); };
 for(const k of ['shape','dir','fmt']) $(k).onclick=e=>{ const v=e.target.dataset.v; if(!v||busy) return; state[k]=v; sync(); show(); };
-for(const k of ['den','mov','sua','cal','vel']) $(k).oninput=()=>{ if(!busy) show(); };
+for(const k of ['den','mov','sua','cal','vel','rot','dis','siz']) $(k).oninput=()=>{ if(!busy) show(); };
 addEventListener('keydown',e=>{ if(e.code==='Space'&&!e.repeat&&e.target.tagName!=='BUTTON'){ e.preventDefault(); if(!busy) gen(); } });
 $('copy').onclick=async()=>{
   if(busy) return; play(false); const code=svg();
-  try{ await navigator.clipboard.writeText(code); $('msg').textContent='SVG copied. Paste into Figma with Ctrl+V or Cmd+V.'; }
+  try{ await navigator.clipboard.writeText(code); $('msg').textContent='SVG copied. Paste into Figma with Ctrl+V or Cmd+V.'+(distorting()?' With distortion on, the background is an image and the logo stays vector.':''); }
   catch(e){ $('code').hidden=false; $('code').value=code; $('code').select(); $('msg').textContent='Copy the selected code below and paste it into Figma.'; }
 };
 gen(); new ResizeObserver(()=>{ if(!busy) show(); }).observe(cv.parentElement);
